@@ -1,0 +1,76 @@
+{
+  "raw": 84833,
+  "gzip": 32229,
+  "files": [
+    {
+      "file": "app.mjs",
+      "bytes": 25764,
+      "gzip": 9704
+    },
+    {
+      "file": "art\\giraffe-ultimate.svg",
+      "bytes": 2870,
+      "gzip": 1247
+    },
+    {
+      "file": "art\\giraffe.svg",
+      "bytes": 1795,
+      "gzip": 826
+    },
+    {
+      "file": "art\\goat-ultimate.svg",
+      "bytes": 2837,
+      "gzip": 1309
+    },
+    {
+      "file": "art\\goat.svg",
+      "bytes": 1816,
+      "gzip": 885
+    },
+    {
+      "file": "art\\penguin-ultimate.svg",
+      "bytes": 2635,
+      "gzip": 1136
+    },
+    {
+      "file": "art\\penguin.svg",
+      "bytes": 1525,
+      "gzip": 709
+    },
+    {
+      "file": "art\\rabbit-ultimate.svg",
+      "bytes": 2854,
+      "gzip": 1165
+    },
+    {
+      "file": "art\\rabbit.svg",
+      "bytes": 1866,
+      "gzip": 778
+    },
+    {
+      "file": "index.html",
+      "bytes": 4561,
+      "gzip": 2048
+    },
+    {
+      "file": "render.mjs",
+      "bytes": 7890,
+      "gzip": 2948
+    },
+    {
+      "file": "shared\\game.mjs",
+      "bytes": 8971,
+      "gzip": 3856
+    },
+    {
+      "file": "style.css",
+      "bytes": 19070,
+      "gzip": 5415
+    },
+    {
+      "file": "_headers",
+      "bytes": 379,
+      "gzip": 203
+    }
+  ]
+}

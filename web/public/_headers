@@ -1,0 +1,14 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  X-Frame-Options: DENY
+/art/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*.mjs
+  Cache-Control: public, max-age=0, must-revalidate
+/shared/*
+  Cache-Control: public, max-age=0, must-revalidate
+/style.css
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: no-cache

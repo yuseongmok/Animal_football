@@ -1,0 +1,314 @@
+[
+  {
+    "name": "goat_Body",
+    "animal": "goat",
+    "part": "Body",
+    "pivot": [
+      0.45,
+      0.32499999999999996
+    ],
+    "anchor": [
+      72,
+      108
+    ]
+  },
+  {
+    "name": "goat_Head",
+    "animal": "goat",
+    "part": "Head",
+    "pivot": [
+      0.56875,
+      0.35
+    ],
+    "anchor": [
+      91,
+      104
+    ]
+  },
+  {
+    "name": "goat_BackLeg",
+    "animal": "goat",
+    "part": "BackLeg",
+    "pivot": [
+      0.29375,
+      0.25625
+    ],
+    "anchor": [
+      47,
+      119
+    ]
+  },
+  {
+    "name": "goat_FarLeg",
+    "animal": "goat",
+    "part": "FarLeg",
+    "pivot": [
+      0.575,
+      0.25625
+    ],
+    "anchor": [
+      92,
+      119
+    ]
+  },
+  {
+    "name": "goat_LeftFoot",
+    "animal": "goat",
+    "part": "LeftFoot",
+    "pivot": [
+      0.36875,
+      0.24375000000000002
+    ],
+    "anchor": [
+      59,
+      121
+    ]
+  },
+  {
+    "name": "goat_RightFoot",
+    "animal": "goat",
+    "part": "RightFoot",
+    "pivot": [
+      0.6375,
+      0.24375000000000002
+    ],
+    "anchor": [
+      102,
+      121
+    ]
+  },
+  {
+    "name": "penguin_Body",
+    "animal": "penguin",
+    "part": "Body",
+    "pivot": [
+      0.5,
+      0.3125
+    ],
+    "anchor": [
+      80,
+      110
+    ]
+  },
+  {
+    "name": "penguin_LeftArm",
+    "animal": "penguin",
+    "part": "LeftArm",
+    "pivot": [
+      0.3,
+      0.5
+    ],
+    "anchor": [
+      48,
+      80
+    ]
+  },
+  {
+    "name": "penguin_RightArm",
+    "animal": "penguin",
+    "part": "RightArm",
+    "pivot": [
+      0.7,
+      0.5
+    ],
+    "anchor": [
+      112,
+      80
+    ]
+  },
+  {
+    "name": "penguin_LeftFoot",
+    "animal": "penguin",
+    "part": "LeftFoot",
+    "pivot": [
+      0.34375,
+      0.16249999999999998
+    ],
+    "anchor": [
+      55,
+      134
+    ]
+  },
+  {
+    "name": "penguin_RightFoot",
+    "animal": "penguin",
+    "part": "RightFoot",
+    "pivot": [
+      0.65,
+      0.16249999999999998
+    ],
+    "anchor": [
+      104,
+      134
+    ]
+  },
+  {
+    "name": "rabbit_Body",
+    "animal": "rabbit",
+    "part": "Body",
+    "pivot": [
+      0.5,
+      0.25
+    ],
+    "anchor": [
+      80,
+      120
+    ]
+  },
+  {
+    "name": "rabbit_Head",
+    "animal": "rabbit",
+    "part": "Head",
+    "pivot": [
+      0.50625,
+      0.32499999999999996
+    ],
+    "anchor": [
+      81,
+      108
+    ]
+  },
+  {
+    "name": "rabbit_LeftFoot",
+    "animal": "rabbit",
+    "part": "LeftFoot",
+    "pivot": [
+      0.3625,
+      0.17500000000000004
+    ],
+    "anchor": [
+      58,
+      132
+    ]
+  },
+  {
+    "name": "rabbit_RightFoot",
+    "animal": "rabbit",
+    "part": "RightFoot",
+    "pivot": [
+      0.64375,
+      0.17500000000000004
+    ],
+    "anchor": [
+      103,
+      132
+    ]
+  },
+  {
+    "name": "rabbit_LeftArm",
+    "animal": "rabbit",
+    "part": "LeftArm",
+    "pivot": [
+      0.35,
+      0.29374999999999996
+    ],
+    "anchor": [
+      56,
+      113
+    ]
+  },
+  {
+    "name": "rabbit_RightArm",
+    "animal": "rabbit",
+    "part": "RightArm",
+    "pivot": [
+      0.65625,
+      0.29374999999999996
+    ],
+    "anchor": [
+      105,
+      113
+    ]
+  },
+  {
+    "name": "giraffe_Body",
+    "animal": "giraffe",
+    "part": "Body",
+    "pivot": [
+      0.45,
+      0.3125
+    ],
+    "anchor": [
+      72,
+      110
+    ]
+  },
+  {
+    "name": "giraffe_Neck",
+    "animal": "giraffe",
+    "part": "Neck",
+    "pivot": [
+      0.5625,
+      0.32499999999999996
+    ],
+    "anchor": [
+      90,
+      108
+    ]
+  },
+  {
+    "name": "giraffe_Head",
+    "animal": "giraffe",
+    "part": "Head",
+    "pivot": [
+      0.6,
+      0.5625
+    ],
+    "anchor": [
+      96,
+      70
+    ]
+  },
+  {
+    "name": "giraffe_BackLeg",
+    "animal": "giraffe",
+    "part": "BackLeg",
+    "pivot": [
+      0.3,
+      0.23750000000000004
+    ],
+    "anchor": [
+      48,
+      122
+    ]
+  },
+  {
+    "name": "giraffe_FarLeg",
+    "animal": "giraffe",
+    "part": "FarLeg",
+    "pivot": [
+      0.6,
+      0.23750000000000004
+    ],
+    "anchor": [
+      96,
+      122
+    ]
+  },
+  {
+    "name": "giraffe_LeftFoot",
+    "animal": "giraffe",
+    "part": "LeftFoot",
+    "pivot": [
+      0.36875,
+      0.23750000000000004
+    ],
+    "anchor": [
+      59,
+      122
+    ]
+  },
+  {
+    "name": "giraffe_RightFoot",
+    "animal": "giraffe",
+    "part": "RightFoot",
+    "pivot": [
+      0.66875,
+      0.23750000000000004
+    ],
+    "anchor": [
+      107,
+      122
+    ]
+  }
+]

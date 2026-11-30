@@ -1,0 +1,6 @@
+{
+  "name": "animal-football", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": {"dev":"node server/local.mjs", "build":"node scripts/build.mjs", "test":"node --test tests/*.test.mjs", "deploy":"node scripts/build.mjs && wrangler deploy", "cf:dev":"node scripts/build.mjs && wrangler dev"},
+  "dependencies": {"ws":"^8.18.0"},
+  "devDependencies": {"wrangler":"^4.0.0"}
+}

@@ -108,6 +108,7 @@ crashlytics-build.properties
 /[Aa]ssets/StreamingAssets/aa/
 /[Aa]ssets/StreamingAssets/aa.meta
 /ServerData/
+/.tmp/
 
 # EDM4U generated files
 /[Aa]ssets/GeneratedLocalRepo/

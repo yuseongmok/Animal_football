@@ -1,0 +1,19 @@
+import {player,createGame,input,tick,snapshot} from '../shared/game.mjs';
+export class Room{
+ constructor(code,reward,dispose=()=>{}){this.code=code;this.reward=reward;this.dispose=dispose;this.clients=new Map();this.game=null;this.id=crypto.randomUUID();this.created=Date.now();this.timer=setInterval(()=>this.step(),1000/30);this.finished=false;this.frame=0}
+ send(socket,data){try{if(socket.readyState===1)socket.send(JSON.stringify(data))}catch{}}
+ broadcast(data){for(const c of this.clients.values())this.send(c.socket,data)}
+ join(socket,u,animal){let c=this.clients.get(u.id);if(this.finished){this.send(socket,{type:'error',message:'종료된 방이에요. 새 방을 만들어주세요.'});socket.close(1000);return false}if(c){if(c.socket?.readyState===1){this.send(socket,{type:'error',message:'이 계정은 이미 이 방에 접속 중이에요.'});socket.close(1000);return false}c.socket=socket;c.disconnected=0;c.lastInput=Date.now()}
+ else{if(this.clients.size>=2||this.game){this.send(socket,{type:'error',message:'방이 가득 찼어요.'});socket.close(1000);return false}c={socket,u,animal,side:this.clients.size,lastInput:Date.now(),disconnected:0};this.clients.set(u.id,c)}
+ this.send(socket,{type:'welcome',id:u.id,side:c.side,code:this.code});
+ if(this.clients.size===2&&!this.game){this.game=createGame([...this.clients.values()].map(c=>player(c.u.id,c.animal,c.side,c.u.name)));this.game.phase='loading';this.broadcast({type:'prepare',animals:[...this.clients.values()].map(c=>c.animal)})}else if(this.game){if(this.game.phase==='loading')this.send(socket,{type:'prepare',animals:[...this.clients.values()].map(c=>c.animal)});else this.send(socket,{type:'start',state:snapshot(this.game)})}else this.broadcast({type:'waiting',code:this.code});return true;
+ }
+ message(uid,raw){if(String(raw).length>1024)return;const c=this.clients.get(uid);if(!c)return;try{const d=JSON.parse(String(raw));if(d.type==='ready'&&this.game?.phase==='loading'){c.ready=true;if([...this.clients.values()].every(c=>c.ready)){this.game.phase='playing';this.started=Date.now();this.broadcast({type:'start',state:snapshot(this.game)})}return}if(d.type==='ping'){this.send(c.socket,{type:'pong',at:d.at});return}if(d.type==='input'&&this.game){const now=Date.now();if(now-c.lastPacket<12&&!d.action)return;c.lastPacket=now;c.lastInput=now;input(this.game,uid,d)}}catch{}}
+ leave(uid,socket){const c=this.clients.get(uid);if(c&&c.socket===socket){c.disconnected=Date.now();if(this.game){input(this.game,uid,{x:0,y:0,action:'bump_cancel'});this.broadcast({type:'notice',message:'상대 연결이 끊겼어요. 12초 동안 재접속을 기다립니다.'})}else{this.clients.delete(uid);if(!this.clients.size)this.close()}}}
+ async finish(){if(this.finished)return;this.finished=true;this.finishedAt=Date.now();const eligible=(Date.now()-this.started)>15000;for(const [uid,c] of this.clients){let coins=0;try{coins=await this.reward(uid,this.id,this.game.winner===c.side,eligible)}catch{}this.send(c.socket,{type:'result',score:this.game.score,winner:this.game.winner,coins,reason:this.game.reason||'time'})}}
+ step(){if(this.finished){if(Date.now()-this.finishedAt>20000)this.close();return}if(Date.now()-this.created>600000){this.broadcast({type:'error',message:'대기 시간이 만료되었어요.'});this.close();return}if(!this.game)return;
+ for(const [uid,c] of this.clients){if(Date.now()-c.lastInput>350)input(this.game,uid,{x:0,y:0,action:'bump_cancel'});if(c.disconnected&&Date.now()-c.disconnected>12000){this.game.phase='finished';this.game.winner=1-c.side;this.game.reason='disconnect'}}
+ if(this.game.phase==='loading')return;tick(this.game,1/30);if(++this.frame%2===0)this.broadcast({type:'state',state:snapshot(this.game)});if(this.game.phase==='finished')void this.finish();
+ }
+ close(){clearInterval(this.timer);for(const c of this.clients.values())try{c.socket.close(1000,'Room closed')}catch{}this.clients.clear();this.dispose()}
+}

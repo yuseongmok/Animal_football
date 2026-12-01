@@ -24,7 +24,13 @@ const script=document.createElement('script');script.src=${JSON.stringify(loader
 script.onload=()=>createUnityInstance(canvas,config,progress=>{document.getElementById('progress').value=progress;document.getElementById('message').textContent=progress>.9?'경기장을 여는 중…':Math.round(progress*100)+'%'}).then(instance=>{
  const seconds=((performance.now()-start)/1000).toFixed(2);loading.style.display='none';canvas.focus();
  document.body.dataset.readySeconds=seconds;document.body.dataset.unityReady='true';
- if(new URLSearchParams(location.search).has('debug')){debug.style.display='block';debug.textContent='엔진 준비 '+seconds+'초 · 렌더 배율 '+config.devicePixelRatio}
+ if(new URLSearchParams(location.search).has('debug')){
+  debug.style.display='block';debug.style.whiteSpace='pre-line';
+  let frames=0,fps=0,stamp=performance.now(),lastFrame=stamp,maxFrame=0,framePeak=0,longTask=0;
+  function measure(now){frames++;maxFrame=Math.max(maxFrame,now-lastFrame);lastFrame=now;if(now-stamp>=1000){fps=Math.round(frames*1000/(now-stamp));framePeak=Math.round(maxFrame);frames=0;maxFrame=0;stamp=now}requestAnimationFrame(measure)}requestAnimationFrame(measure);
+  try{new PerformanceObserver(list=>{for(const e of list.getEntries())longTask=Math.max(longTask,Math.round(e.duration))}).observe({type:'longtask',buffered:false})}catch{}
+  setInterval(()=>{const n=window.afNetworkDiagnostics?.();debug.textContent='브라우저 갱신 '+fps+'회/s · 프레임 최대 '+framePeak+'ms · 긴 작업 최대 '+longTask+'ms'+(n?'\\n핑 '+n.rtt+'ms (최근 '+n.lastRtt+' / 최대 '+n.peakRtt+') · 수신 간격 '+n.stateGap+'ms (최대 '+n.peakStateGap+')\\n서버 틱 '+n.serverTickGap+'ms · 수신 대기 '+n.stateAge+'ms · 송신 대기 '+n.sendQueue+'B · '+n.kibPerSecond+' KiB/s':' · 엔진 준비 '+seconds+'초')},500);
+ }
 }).catch(fail);document.body.appendChild(script);
 </script></body></html>`);
 const report=[];for(const name of files){const stat=await fs.stat(path.join(root,'Build',name));report.push({name,bytes:stat.size})}

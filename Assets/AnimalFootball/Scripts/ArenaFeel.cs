@@ -8,11 +8,11 @@ namespace AnimalFootball
     public sealed class ArenaFeel : MonoBehaviour
     {
         ArenaController arena;
-        readonly SpriteRenderer[] dust = new SpriteRenderer[48], stars = new SpriteRenderer[6];
-        readonly SpriteRenderer[] chargeRings = new SpriteRenderer[2];
-        readonly float[] life = new float[48], step = new float[2];
+        readonly SpriteRenderer[] dust = new SpriteRenderer[48], stars = new SpriteRenderer[12];
+        readonly SpriteRenderer[] chargeRings = new SpriteRenderer[4];
+        readonly float[] life = new float[48], step = new float[4];
         readonly Vector3[] drift = new Vector3[48];
-        readonly int[] impacts = new int[2];
+        readonly int[] impacts = new int[4];
         int cursor, cutin;
         float shake, previousClock, lastVibration = -1;
         Vector3 cameraRest;
@@ -24,20 +24,20 @@ namespace AnimalFootball
             arena = GetComponent<ArenaController>(); cameraRest = arena.gameCamera.transform.localPosition;
             for (int i = 0; i < dust.Length; i++) dust[i] = Make("Foot dust " + i, 30);
             for (int i = 0; i < stars.Length; i++) stars[i] = Make("Stun orbit " + i, 1700);
-            for (int i = 0; i < 2; i++) { chargeRings[i] = Make("Charge ready ring " + i, 80); chargeRings[i].sprite = arena.ringSprite; }
+            for (int i = 0; i < 4; i++) { chargeRings[i] = Make("Charge ready ring " + i, 80); chargeRings[i].sprite = arena.ringSprite; }
         }
         SpriteRenderer Make(string name, int order)
         {
             var go = new GameObject(name); go.transform.SetParent(arena.effectsRoot);
             var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = arena.circleSprite; sr.sharedMaterial = arena.spriteMaterial; sr.sortingOrder = order; sr.enabled = false; return sr;
         }
-        void Impact(bool vibrate, float strength)
+        public void Impact(bool vibrate, float strength, int milliseconds = 70)
         {
             shake = Mathf.Max(shake, strength);
             if (!vibrate || Time.unscaledTime - lastVibration < .25f) return;
             lastVibration = Time.unscaledTime;
 #if UNITY_WEBGL && !UNITY_EDITOR
-            AF_Vibrate(70);
+            AF_Vibrate(milliseconds);
 #elif UNITY_ANDROID || UNITY_IOS
             Handheld.Vibrate();
 #endif
@@ -45,13 +45,14 @@ namespace AnimalFootball
         void LateUpdate()
         {
             var match = arena.Match; if (match == null) return;
-            if (match.clock < previousClock) { cutin = 0; impacts[0] = impacts[1] = 0; }
+            if (match.clock < previousClock) { cutin = 0; System.Array.Clear(impacts, 0, impacts.Length); }
             previousClock = match.clock;
             float dt = Time.unscaledDeltaTime;
             if (arena.InMatch && match.cutin != null && match.freeze > 0 && match.cutin.id != cutin)
             { cutin = match.cutin.id; Impact(match.cutin.side == arena.LocalSide, .12f); }
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < 4; i++)
             {
+                if (i >= match.players.Count) { chargeRings[i].enabled = false; for (int j = 0; j < 3; j++) stars[i * 3 + j].enabled = false; continue; }
                 var p = match.players[i];
                 if (p.impactId > impacts[i]) { impacts[i] = p.impactId; if (arena.InMatch) Impact(i == arena.LocalSide, .22f); }
                 Vector3 feet = ArenaSimulation.World(p.x, p.y) + Vector3.down * .15f;
@@ -60,7 +61,7 @@ namespace AnimalFootball
                 float pulse = full ? 1 + Mathf.Sin(match.clock * 12) * .08f : .65f + p.bumpCharge * .35f;
                 chargeRing.transform.position = feet; chargeRing.transform.localScale = new Vector3(pulse, pulse * .4f, 1);
                 chargeRing.color = full ? new Color(1, .85f, .08f, .95f) : new Color(.2f, .9f, 1, .35f + p.bumpCharge * .4f);
-                if (arena.InMatch && match.freeze <= 0 && match.goalDelay <= 0 && p.stun <= 0 && p.runSpeed > 100)
+                if (arena.InMatch && match.freeze <= 0 && match.goalDelay <= 0 && match.kickoff <= 0 && p.stun <= 0 && p.runSpeed > 100)
                 {
                     step[i] -= dt;
                     if (step[i] <= 0)

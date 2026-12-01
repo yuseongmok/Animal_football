@@ -1,0 +1,7 @@
+2026-12-02 Rabbit ultimate independent character layer
+Mode: built-in image_gen, transparent reference-based pose
+Reference: Assets/AnimalFootball/Art/rabbit.png
+Asset: Assets/AnimalFootball/Resources/Cutins/rabbit-character.png
+Prompt:
+Create one standalone transparent PNG character layer for this exact cute rabbit's jump-kick ultimate comic cut-in in a casual animal soccer game. Reference is identity guide: cream-white rabbit, long pink inner ears, small pink nose, peach-pink cheeks, tiny two front teeth, teal neck scarf, thin dark warm outlines. New confident dynamic pose facing right: head and upper body enlarged, one bent hind leg lifted ready to kick with rounded rabbit paw visible, compact foreshortened pose, one ear upright and one slightly swept back. Mischievous determined eyes, small confident grin, preserve cute friendly character. Entire ears, lifted paw and scarf fit safely inside transparent margins. Clean hand-drawn 2D cartoon cel shading, restrained 2-3 flat shades, no heavy black outlines, no glossy 3D or photorealism. Only ONE rabbit, no ball, no lightning, no effects, no lettering, no panel, no ground or scene, no drop shadow. Genuine transparent alpha background. Independent character art layer; effects and typography will be rendered separately by Unity. Keep the reference scarf, teeth and recognizable face.
+Implementation: native text, continuous mesh ribbon and lightning. Shared 0.7s timing. No gameplay/range changes.

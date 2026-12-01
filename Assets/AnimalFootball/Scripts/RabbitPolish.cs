@@ -5,9 +5,9 @@ namespace AnimalFootball
     public sealed class RabbitPolish : MonoBehaviour
     {
         ArenaController arena;
-        readonly LineRenderer[] ranges = new LineRenderer[2];
+        readonly LineRenderer[] ranges = new LineRenderer[4];
         readonly SpriteRenderer[] trails = new SpriteRenderer[24];
-        readonly float[] lives = new float[24], emit = new float[2];
+        readonly float[] lives = new float[24], emit = new float[4];
         SpriteRenderer landing;
         float landingLife, previousClock;
         int cursor;
@@ -15,7 +15,7 @@ namespace AnimalFootball
         void Awake()
         {
             arena = GetComponent<ArenaController>();
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < 4; i++)
             {
                 var go = new GameObject("Rabbit aim range"); go.transform.SetParent(arena.effectsRoot, false);
                 var line = go.AddComponent<LineRenderer>(); line.sharedMaterial = arena.spriteMaterial;
@@ -39,8 +39,9 @@ namespace AnimalFootball
             bool active = arena.InMatch && m.phase == "playing" && m.goalDelay <= 0;
             if (!active || m.clock < previousClock) { System.Array.Clear(lives, 0, lives.Length); flightTarget = null; landingLife = 0; emit[0] = emit[1] = 0; }
             previousClock = m.clock;
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < 4; i++)
             {
+                if (i >= m.players.Count) { ranges[i].enabled = false; continue; }
                 var p = m.players[i]; bool rabbit = p.animal == "rabbit";
                 ranges[i].enabled = active && rabbit && p.mode == "aim";
                 ranges[i].transform.position = ArenaSimulation.World(p.x, p.y);

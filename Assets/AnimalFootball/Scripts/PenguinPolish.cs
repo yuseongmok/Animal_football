@@ -5,12 +5,12 @@ namespace AnimalFootball
     public sealed class PenguinPolish : MonoBehaviour
     {
         ArenaController arena;
-        readonly SpriteRenderer[] shards = new SpriteRenderer[48], wakes = new SpriteRenderer[2];
-        readonly float[] life = new float[48], clocks = new float[2];
+        readonly SpriteRenderer[] shards = new SpriteRenderer[48], wakes = new SpriteRenderer[4];
+        readonly float[] life = new float[48], clocks = new float[4];
         readonly Vector3[] drift = new Vector3[48];
-        readonly AnimalView[] views = new AnimalView[2];
-        readonly Transform[] leftWing = new Transform[2], rightWing = new Transform[2];
-        readonly bool[] casting = new bool[2];
+        readonly AnimalView[] views = new AnimalView[4];
+        readonly Transform[] leftWing = new Transform[4], rightWing = new Transform[4];
+        readonly bool[] casting = new bool[4];
         int cursor;
         float previousClock, trailClock;
         Texture2D texture;
@@ -23,7 +23,7 @@ namespace AnimalFootball
                 texture.SetPixel(x, y, Mathf.Abs(x - 7.5f) / 7.5f + Mathf.Abs(y - 11.5f) / 11.5f < 1 ? Color.white : Color.clear);
             texture.Apply(); crystal = Sprite.Create(texture, new Rect(0, 0, 16, 24), new Vector2(.5f, .5f), 24);
             for (int i = 0; i < shards.Length; i++) shards[i] = Make("Penguin ice shard", crystal, 1350);
-            for (int i = 0; i < 2; i++) wakes[i] = Make("Penguin slide wake", arena.ringSprite, 40);
+            for (int i = 0; i < 4; i++) wakes[i] = Make("Penguin slide wake", arena.ringSprite, 40);
         }
         SpriteRenderer Make(string name, Sprite sprite, int order)
         {
@@ -46,8 +46,9 @@ namespace AnimalFootball
                 System.Array.Clear(life, 0, life.Length); casting[0] = casting[1] = false; clocks[0] = clocks[1] = trailClock = 0;
             }
             previousClock = match.clock;
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < 4; i++)
             {
+                if (i >= match.players.Count) { wakes[i].enabled = false; continue; }
                 var view = arena.scenePlayers[i]; var p = match.players[i]; wakes[i].enabled = false;
                 if (view != views[i])
                 {

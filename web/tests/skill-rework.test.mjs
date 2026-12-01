@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {player,createGame,action,tick,LEFT,RIGHT} from '../shared/game.mjs';
+const advance=(g,n)=>{for(let i=0;i<n;i++)tick(g,.02)};
+function setup(animal,other='giraffe'){const g=createGame([player('a',animal,0,'A'),player('b',other,1,'B')]);g.ball.x=700;g.ball.y=100;g.players[0].x=400;g.players[1].x=500;return g}
+function ult(g,p){p.energy=100;assert.equal(action(g,p,'ult'),true);advance(g,36)}
+for(const animal of ['goat','giraffe'])test(animal+' normal skill rolls and knocks back opponent',()=>{const g=setup(animal),[a,b]=g.players;assert.ok(action(g,a,'skill'));advance(g,3);assert.ok(b.tumble>0);assert.ok(b.stun>0);assert.ok(b.vx>0)});
+for(const sign of [-1,1])for(const reverse of [false,true])test(`goat horizontal carry to ${sign}, player order ${reverse}`,()=>{const g=setup('goat'),[a,b]=g.players;a.x=700;a.y=b.y=380;a.fx=sign*.2;a.fy=.98;b.x=a.x+sign*100;if(reverse)g.players.reverse();ult(g,a);assert.equal(a.fy,0);advance(g,4);assert.equal(b.carriedBy,a.id);assert.equal(b.y,a.y);assert.equal(action(g,b,'dash'),false);advance(g,50);assert.equal(b.carriedBy,null);assert.equal(b.x,sign>0?RIGHT-24:LEFT+24);assert.equal(a.y,380)});
+for(const animal of ['goat','penguin','rabbit','giraffe'])test(animal+' ultimate resists stun and knockback',()=>{const g=setup(animal),[a,b]=g.players;g.ball.x=a.x;g.ball.y=a.y;b.y=650;ult(g,a);b.x=a.x+80;b.y=a.y;b.fx=-1;b.fy=0;const mode=a.mode,x=a.x,y=a.y;assert.ok(action(g,b,'skill'));assert.equal(a.mode,mode);assert.equal(a.stun,0);assert.equal(a.vx,0);assert.equal(a.vy,0);assert.equal(a.x,x);assert.equal(a.y,y);if(animal==='rabbit')assert.equal(g.ball.held,a.id)});
+test('penguin slide lays bounded expiring ice trail',()=>{const g=setup('penguin'),a=g.players[0];g.players[1].y=650;assert.ok(action(g,a,'skill'));advance(g,60);assert.ok(g.ice.length>=8);assert.ok(g.ice.at(-1).x>g.ice[0].x+200);advance(g,200);assert.ok(g.ice.length>0);advance(g,220);assert.equal(g.ice.length,0)});
+test('rabbit uses only dash, three stocks then nine second refill',()=>{const g=setup('rabbit'),a=g.players[0];g.players[1].y=650;assert.equal(action(g,a,'skill'),false);for(let i=0;i<3;i++){assert.ok(action(g,a,'dash'));assert.equal(a.charges,2-i);advance(g,13)}assert.equal(action(g,a,'dash'),false);assert.ok(a.cd.skill>8);advance(g,450);assert.equal(a.charges,3);assert.ok(action(g,a,'dash'))});
+test('team goat captures enemies only and carries multiple targets',()=>{const g=createGame([player('a','goat',0,'A'),player('b','giraffe',1,'B'),player('c','penguin',2,'C'),player('d','rabbit',3,'D')],120,'teams');const [a,b,c,d]=g.players;a.x=400;a.y=380;a.fx=1;a.fy=0;for(const p of [b,c,d]){p.x=500;p.y=380}g.ball.y=100;ult(g,a);advance(g,4);assert.equal(b.carriedBy,a.id);assert.equal(d.carriedBy,a.id);assert.equal(c.carriedBy,null)});
+
+test('own penguin ice boosts movement; foreign ice slows; ownership survives snapshot',()=>{
+ const run=(animal,owner,mode='',overlap=false)=>{const g=setup(animal),p=g.players[0];g.players[1].y=650;p.input={x:1,y:0};p.mode=mode;p.modeTime=1.6;if(owner)g.ice.push({x:p.x,y:p.y,r:1000,life:7,owner});if(overlap)g.ice.push({x:p.x,y:p.y,r:1000,life:7,owner:'enemy'});const x=p.x;advance(g,20);return p.x-x};
+ const normal=run('penguin',null),own=run('penguin','a');assert.ok(Math.abs(own/normal-1.35)<.001);assert.ok(run('penguin','b')<normal);assert.equal(run('penguin','a','',true),own);assert.ok(run('goat','a')<normal);assert.ok(run('penguin','a','slide')>run('penguin','b','slide'));
+ const g=setup('penguin'),p=g.players[0];action(g,p,'skill');advance(g,5);assert.ok(g.ice.every(i=>i.owner===p.id));assert.equal(JSON.parse(JSON.stringify(g)).ice[0].owner,p.id);
+ const u=setup('penguin');ult(u,u.players[0]);advance(u,10);assert.ok(u.ice.length>0&&u.ice.every(i=>i.owner==='a'&&i.life>6));
+});

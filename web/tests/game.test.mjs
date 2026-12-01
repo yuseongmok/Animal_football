@@ -32,7 +32,7 @@ test('being hit preserves charge, release during stun waits for recovery',()=>{
  action(g,b,'bump_start');advance(g,.5);const before=b.bumpCharge;action(g,a,'skill');
  assert.ok(b.stun>0);assert.equal(b.mode,'charge');assert.equal(b.bumpCharge,before);
  action(g,b,'bump_release');tick(g,1/60);assert.equal(b.mode,'charge');assert.ok(b.bumpCharge>=before);
- advance(g,.24);assert.equal(b.mode,'headbutt');assert.equal(b.bumpReleaseQueued,false);
+ advance(g,.95);assert.equal(b.mode,'headbutt');assert.equal(b.bumpReleaseQueued,false);
 });
 test('charged headbutt stays stationary and hits harder, capped at one second',()=>{
  const run=hold=>{const g=game(),p=g.players[0];g.players[1].y=600;action(g,p,'bump_start');advance(g,hold);assert.equal(p.mode,'charge');assert.ok(p.bumpCharge<=1);const x=p.x;action(g,p,'bump_release');advance(g,.4);return p.x-x};
@@ -58,7 +58,7 @@ test('running accelerates to a cap, respects analog input and resets on release'
  input(g,'a',{x:0,y:0});tick(g,1/60);assert.equal(p.runSpeed,0);
 });
 test('ultimate hit rolls, prevents actions, releases held ball and cannot chain stun',()=>{
- const g=game(),p=g.players[0],q=g.players[1];p.mode='satan';p.modeTime=2;q.x=p.x+55;q.mode='aim';g.ball.held=q.id;g.ball.z=60;
+ const g=game('giraffe'),p=g.players[0],q=g.players[1];p.mode='spin';p.modeTime=2;q.x=p.x+55;q.mode='aim';g.ball.held=q.id;g.ball.z=60;
  tick(g,1/60);assert.ok(q.tumble>.5);assert.ok(q.stun>.9);assert.equal(q.mode,'');assert.equal(g.ball.held,undefined);assert.equal(action(g,q,'dash'),false);
  const hit=q.impactId,stun=q.stun;q.x=p.x+30;tick(g,1/60);assert.equal(q.impactId,hit);assert.ok(q.stun<stun);
  p.mode='';p.x=150;g.ball.x=700;g.ball.vx=0;advance(g,1.3);assert.equal(q.stun,0);assert.equal(q.tumble,0);assert.equal(action(g,q,'dash'),true);
@@ -67,20 +67,20 @@ test('stun prevents ice steering and freeze pauses recovery',()=>{
  const g=game(),q=g.players[1];q.stun=.8;q.tumble=.4;g.ice.push({x:q.x,y:q.y,r:100,life:4});input(g,q.id,{x:1,y:0});const x=q.x;tick(g,1/60);assert.equal(q.x,x);
  const stun=q.stun,roll=q.tumble;g.freeze=.5;advance(g,.2);assert.equal(q.stun,stun);assert.equal(q.tumble,roll);
 });
-test('all four ultimates produce a heavy hit, ordinary skills do not roll',()=>{
+test('ultimates produce heavy hits or capture; neck slice also rolls',()=>{
  for(const animal of ['goat','penguin','giraffe','rabbit']){
   const g=game(animal),p=g.players[0],q=g.players[1];q.x=650;q.y=380;p.energy=100;g.ball.x=p.x+30;
   assert.equal(action(g,p,'ult'),true);advance(g,.72);
   if(animal==='rabbit'){input(g,p.id,{x:0,y:0,aim:{x:q.x,y:q.y}});action(g,p,'ult')}
   for(let frame=0;frame<100&&!q.impactId;frame++)tick(g,1/60);
-  assert.ok(q.impactId>0,animal);assert.ok(q.tumble>0,animal);
+  assert.ok(q.impactId>0,animal);assert.ok(animal==='goat'?q.carriedBy===p.id:q.tumble>0,animal);
  }
- const g=game('giraffe');g.players[1].x=640;action(g,g.players[0],'skill');assert.equal(g.players[1].tumble,0);
+ const g=game('giraffe');g.players[1].x=640;action(g,g.players[0],'skill');assert.ok(g.players[1].tumble>0);
 });
 test('input is normalized and players stay inside the field',()=>{const g=game();input(g,'a',{x:900,y:900});advance(g,20);assert.ok(g.players[0].x<=RIGHT-24);assert.ok(g.players[0].y<=681)});
 test('only crossing the goal mouth scores; goals reset positions',()=>{const g=game();g.ball.x=RIGHT-10;g.ball.y=100;g.ball.vx=600;tick(g,1/60);assert.deepEqual(g.score,[0,0]);assert.ok(g.ball.vx<0);g.ball.x=RIGHT-10;g.ball.y=380;g.ball.vx=600;tick(g,1/60);assert.deepEqual(g.score,[1,0]);advance(g,2);assert.equal(g.ball.x,700)});
 test('ultimate freezes all game timers and ball motion then starts goat rush',()=>{const g=game(),p=g.players[0];p.energy=100;p.cd.dash=2;g.ball.vx=100;assert.equal(action(g,p,'ult'),true);const remaining=g.remaining;advance(g,.3);assert.equal(g.remaining,remaining);assert.equal(p.cd.dash,2);assert.equal(g.ball.x,700);assert.equal(p.energy,0);advance(g,.5);assert.equal(p.mode,'satan');assert.ok(p.x>530)});
-test('rabbit has exactly three chained dashes then a cooldown',()=>{const g=game('rabbit'),p=g.players[0];for(let i=0;i<3;i++){assert.equal(action(g,p,'skill'),true);advance(g,.3)}assert.equal(p.charges,0);assert.ok(p.cd.skill>8);assert.equal(action(g,p,'skill'),false)});
+test('rabbit has exactly three chained dashes then a cooldown',()=>{const g=game('rabbit'),p=g.players[0];for(let i=0;i<3;i++){assert.equal(action(g,p,'dash'),true);advance(g,.3)}assert.equal(p.charges,0);assert.ok(p.cd.skill>8);assert.equal(action(g,p,'skill'),false)});
 test('rabbit requires nearby ball and exposes target before flight',()=>{const g=game('rabbit'),p=g.players[0];p.energy=100;assert.equal(action(g,p,'ult'),false);g.ball.x=p.x+30;assert.equal(action(g,p,'ult'),true);advance(g,.8);assert.equal(p.mode,'aim');assert.equal(g.ball.held,'a');input(g,'a',{x:0,y:0,aim:{x:1200,y:350}});assert.ok(Math.hypot(p.aim.x-p.x,p.aim.y-p.y)<=RABBIT_RANGE+1e-6);assert.equal(action(g,p,'ult'),true);assert.ok(g.ball.flight);advance(g,.8);assert.equal(g.ball.z,0);assert.ok(g.ball.x<1200)});
 test('penguin ultimate launches two projectiles with persistent ice',()=>{const g=game('penguin'),p=g.players[0];p.energy=100;action(g,p,'ult');advance(g,.9);assert.equal(g.projectiles.length,2);assert.ok(g.ice.length>0);assert.equal(p.stun,0)});
 test('giraffe neck slice knocks a wide target back',()=>{const g=game('giraffe'),p=g.players[0],q=g.players[1];q.x=p.x+115;action(g,p,'skill');assert.ok(q.vx>0);assert.ok(q.stun>0)});

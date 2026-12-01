@@ -21,9 +21,10 @@ namespace AnimalFootball
     [Serializable] public class PlayerState
     {
         public string id, animal, name, mode = "", motion = "Idle";
-        public int side, charges, motionId, impactId;
-        public float runSpeed, tumble, knockGuard, bumpCharge;
-        public bool bumpReleaseQueued;
+        public int side, charges, motionId, impactId, inputAck;
+        public float runSpeed, tumble, knockGuard, bumpCharge, ultGuard, slideTrail;
+        public string carriedBy;
+        public bool bumpReleaseQueued, forfeited;
         public float x, y, vx, vy, fx = 1, fy, energy = 25, modeTime, stun, chain;
         public Cooldowns cd = new Cooldowns();
         public V2 input = new V2(), aim = new V2();
@@ -32,11 +33,12 @@ namespace AnimalFootball
     [Serializable] public class FlightState { public V2 from, to; public float t; public string owner; }
     [Serializable] public class BallState
     {
+        public int lastTouch = -1;
         public float x = 700, y = 380, vx, vy, z;
         public string held;
         public FlightState flight;
     }
-    [Serializable] public class IceState { public float x, y, r = 43, life = 4.5f; }
+    [Serializable] public class IceState { public string owner; public float x, y, r = 43, life = 7f; }
     [Serializable] public class ProjectileState
     {
         public float x, y, vx, vy, life = 2.2f, trail;
@@ -44,14 +46,19 @@ namespace AnimalFootball
         public int side;
         [NonSerialized] public Dictionary<string, float> hits = new Dictionary<string, float>();
     }
-    [Serializable] public class EffectState { public int id, side; public string type, color; public float x, y, life = .55f, angle; }
+    [Serializable] public class EffectState { public int id, side; public string type, color, quality; public float x, y, life = .55f, angle; }
     [Serializable] public class CutinState { public int id, side; public string animal, name, playerId; }
+    [Serializable] public class RankingEntry { public int side, rank, goals, conceded; public string name; public bool forfeited; }
     [Serializable] public class MatchState
     {
         public List<PlayerState> players = new List<PlayerState>();
         public BallState ball = new BallState();
         public int[] score = new int[2];
-        public float remaining = 120, freeze, clock, goalDelay;
+        public string mode = "duel";
+        public int[] conceded;
+        public RankingEntry[] ranking;
+        public int goalId, lastScorer = -1, lastGoal = -1, goalToucher = -1;
+        public float remaining = 120, freeze, clock, goalDelay, kickoff;
         public string phase = "playing", pending, reason;
         public int winner = -1, eventId;
         public CutinState cutin;
@@ -79,7 +86,7 @@ namespace AnimalFootball
         }
         static PlayerState NewPlayer(string id, AnimalKind kind, int side, string name)
         {
-            return new PlayerState { id = id, animal = AnimalInfo.Ids[(int)kind], name = name, side = side, x = side == 0 ? 530 : 870, y = 380, fx = side == 0 ? 1 : -1 };
+            return new PlayerState { id = id, animal = AnimalInfo.Ids[(int)kind], name = name, side = side, charges = kind == AnimalKind.Rabbit ? 3 : 0, x = side == 0 ? 530 : 870, y = 380, fx = side == 0 ? 1 : -1 };
         }
         public static Vector3 World(float x, float y) { return new Vector3((x - 700) / 50, (380 - y) / 50, 0); }
         public static V2 Field(Vector3 world) { return new V2(world.x * 50 + 700, 380 - world.y * 50); }
@@ -100,13 +107,15 @@ namespace AnimalFootball
             var g = State; var p = g.players[side];
             if (action == "bump_cancel") { if (p.mode == "charge") { p.mode = ""; p.bumpReleaseQueued = false; p.bumpCharge = 0; } return true; }
             if (action == "bump_release" && p.mode == "charge" && (g.freeze > 0 || p.stun > 0)) { p.bumpReleaseQueued = true; return true; }
-            if (g.phase != "playing" || g.freeze > 0 || g.goalDelay > 0 || p.stun > 0) return false;
+            if (g.phase != "playing" || g.freeze > 0 || g.goalDelay > 0 || g.kickoff > 0 || p.stun > 0) return false;
             if (p.mode == "aim") { if (action != "ult") return false; LaunchRabbit(p); return true; }
             int animal = AnimalInfo.Index(p.animal);
             if (action == "ult")
             {
                 if (p.energy < 100 || p.mode != "") return false;
                 if (animal == 2 && (Distance(p.x, p.y, g.ball.x, g.ball.y) > 100 || g.ball.z > 0 || !string.IsNullOrEmpty(g.ball.held))) return false;
+                p.ultGuard = .1f; p.vx = p.vy = p.stun = p.tumble = 0;
+                if (animal == 0) { p.fx = p.fx < 0 ? -1 : p.fx > 0 ? 1 : p.side % 2 == 1 ? -1 : 1; p.fy = 0; }
                 p.energy = 0; g.freeze = .7f; g.pending = p.id;
                 g.cutin = new CutinState { id = ++g.eventId, animal = p.animal, name = p.name, side = side, playerId = p.id };
                 Motion(p, "Cast"); return true;
@@ -122,19 +131,15 @@ namespace AnimalFootball
             if (action == "dash")
             {
                 if (p.cd.dash > 0) return false;
-                p.cd.dash = 3; p.mode = "dash"; p.modeTime = .19f; Motion(p, "Dash"); return true;
+                if (animal == 2) { if (p.charges <= 0) return false; p.charges--; p.cd.dash = p.charges > 0 ? .24f : 9; if (p.charges == 0) p.cd.skill = 9; } else p.cd.dash = 3; p.mode = "dash"; p.modeTime = .19f; Motion(p, "Dash"); return true;
             }
-            if (action != "skill" || p.cd.skill > 0) return false;
+            if (action != "skill" || animal == 2 || p.cd.skill > 0) return false;
             Motion(p, "Skill");
             switch (animal)
             {
                 case 0: p.mode = "ram"; p.modeTime = .28f; break;
-                case 1: p.mode = "slide"; p.modeTime = 1.6f; break;
-                case 2:
-                    if (p.charges == 0) { p.charges = 3; p.chain = 2.5f; }
-                    p.charges--; p.mode = "dash"; p.modeTime = .18f;
-                    p.cd.skill = p.charges > 0 ? .24f : 9; return true;
-                case 3: Push(p, p.x + p.fx * 30, p.y + p.fy * 30, 130, 800); Effect("sweep", p.x, p.y, Mathf.Atan2(p.fy, p.fx)); break;
+                case 1: p.mode = "slide"; p.modeTime = 1.6f; p.slideTrail = 0; break;
+                case 3: Push(p, p.x + p.fx * 30, p.y + p.fy * 30, 130, 800, null, true); Effect("sweep", p.x, p.y, Mathf.Atan2(p.fy, p.fx)); break;
             }
             p.cd.skill = AnimalInfo.Cooldowns[animal]; return true;
         }
@@ -149,19 +154,34 @@ namespace AnimalFootball
             State.effects.Add(new EffectState { id = ++State.eventId, type = type, x = x, y = y, angle = angle });
             if (State.effects.Count > 40) State.effects.RemoveAt(0);
         }
+        public static string BumpQuality(PlayerState p, float x, float y)
+        {
+            Vector2 d = Unit(x - p.x - p.fx * 24, y - p.y - p.fy * 24);
+            float alignment = d.x * p.fx + d.y * p.fy;
+            if (alignment < .85f) return "glance";
+            return p.bumpCharge >= .7f ? "clean" : "light";
+        }
+        void Contact(PlayerState p, float x, float y)
+        {
+            Effect("hit", x, y);
+            if (p.mode != "headbutt") return;
+            var e = State.effects[State.effects.Count - 1]; e.type = "bump_hit";
+            e.side = p.side; e.quality = BumpQuality(p, x, y); e.angle = Mathf.Atan2(p.fy, p.fx);
+        }
         void Push(PlayerState owner, float x, float y, float radius, float power, Dictionary<string, float> hitTimes = null, bool heavy = false)
         {
             var hits = hitTimes ?? owner.hits;
             foreach (var p in State.players)
             {
-                if (p.knockGuard > 0 || p.id == owner.id || Distance(x, y, p.x, p.y) > radius + 25) continue;
+                if (p.ultGuard > 0 || !string.IsNullOrEmpty(p.carriedBy) || p.knockGuard > 0 || p.id == owner.id || Distance(x, y, p.x, p.y) > radius + 25) continue;
                 if (hits.TryGetValue(p.id, out float until) && until > State.clock) continue;
                 hits[p.id] = State.clock + (owner.mode == "headbutt" ? .6f : .22f);
+                if (owner.mode == "satan") p.carriedBy = owner.id;
                 Vector2 d = Unit(p.x - x, p.y - y); p.vx = d.x * power; p.vy = d.y * power; p.stun = Mathf.Max(p.stun, heavy ? .95f : .24f);
                 p.runSpeed = 0; if (p.mode != "charge") { p.mode = ""; p.modeTime = 0; }
                 if (State.ball.held == p.id) { State.ball.held = null; State.ball.z = 0; State.ball.x = p.x; State.ball.y = p.y; }
                 if (heavy) { p.tumble = .55f; p.knockGuard = 1.2f; p.impactId = ++State.eventId; }
-                Motion(p, "Hit"); Effect("hit", p.x, p.y);
+                Motion(p, "Hit"); Contact(owner, p.x, p.y);
             }
             var b = State.ball;
             if (b.z > 0 || !string.IsNullOrEmpty(b.held) || Distance(x, y, b.x, b.y) > radius + BallRadius) return;
@@ -169,15 +189,15 @@ namespace AnimalFootball
             hits["ball"] = State.clock + (owner.mode == "headbutt" ? .6f : .22f);
             Vector2 direction = Unit(b.x - x, b.y - y);
             if (owner.mode == "satan") { direction = Unit(owner.fx, owner.fy); power = 1900; b.x = owner.x + direction.x * 70; b.y = owner.y + direction.y * 70; }
-            b.vx = direction.x * power; b.vy = direction.y * power;
-            owner.energy = Mathf.Min(100, owner.energy + 5); Effect("hit", b.x, b.y);
+            b.vx = direction.x * power; b.vy = direction.y * power; b.lastTouch = owner.side;
+            owner.energy = Mathf.Min(100, owner.energy + 5); Contact(owner, b.x, b.y);
         }
         void Ultimate(PlayerState p)
         {
-            p.hits.Clear(); Motion(p, "Ultimate");
+            p.hits.Clear(); p.stun = p.tumble = p.vx = p.vy = 0; p.ultGuard = new float[] { 2, 2.2f, 2.55f, 2.3f }[AnimalInfo.Index(p.animal)]; Motion(p, "Ultimate");
             switch (AnimalInfo.Index(p.animal))
             {
-                case 0: p.mode = "satan"; p.modeTime = 2; break;
+                case 0: p.mode = "satan"; p.modeTime = 2; p.fx = p.fx < 0 ? -1 : 1; p.fy = 0; break;
                 case 1:
                     float angle = Mathf.Atan2(p.fy, p.fx);
                     for (int i = -1; i <= 1; i += 2)
@@ -192,8 +212,9 @@ namespace AnimalFootball
         }
         void LaunchRabbit(PlayerState p)
         {
+            p.ultGuard = .75f;
             p.aim = RabbitTarget(p, p.aim.x, p.aim.y);
-            p.mode = ""; p.modeTime = 0; Motion(p, "Kick"); State.ball.held = null;
+            p.mode = ""; p.modeTime = 0; Motion(p, "Kick"); State.ball.held = null; State.ball.lastTouch = p.side;
             State.ball.flight = new FlightState { from = new V2(State.ball.x, State.ball.y), to = new V2(p.aim.x, p.aim.y), owner = p.id };
         }
         public void Tick(float dt)
@@ -205,19 +226,21 @@ namespace AnimalFootball
                 if (g.freeze == 0) { var p = g.players.Find(v => v.id == g.pending); if (p != null) Ultimate(p); g.pending = null; }
                 return;
             }
-            if (g.goalDelay > 0) { g.goalDelay -= dt; if (g.goalDelay <= 0) ResetPositions(); return; }
+            if (g.goalDelay > 0) { g.goalDelay -= dt; if (g.goalDelay <= 0) { ResetPositions(); g.kickoff = 3; } return; }
+            if (g.kickoff > 0) { g.kickoff = Mathf.Max(0, g.kickoff - dt); return; }
             g.clock += dt; g.remaining = Mathf.Max(0, g.remaining - dt);
             if (g.remaining == 0) { g.phase = "finished"; g.winner = g.score[0] == g.score[1] ? -1 : g.score[0] > g.score[1] ? 0 : 1; return; }
             foreach (var p in g.players) UpdatePlayer(p, dt);
+            SyncCarried();
             if (g.players.Count == 2)
             {
                 var a = g.players[0]; var p = g.players[1]; float dist = Distance(a.x, a.y, p.x, p.y);
-                if (dist < 48) { var n = Unit(p.x - a.x, p.y - a.y); float push = (48 - dist) / 2; a.x -= n.x * push; a.y -= n.y * push; p.x += n.x * push; p.y += n.y * push; }
+                if (dist < 48 && string.IsNullOrEmpty(a.carriedBy) && string.IsNullOrEmpty(p.carriedBy) && a.ultGuard <= 0 && p.ultGuard <= 0) { var n = Unit(p.x - a.x, p.y - a.y); float push = (48 - dist) / 2; a.x -= n.x * push; a.y -= n.y * push; p.x += n.x * push; p.y += n.y * push; }
             }
             foreach (var s in g.projectiles)
             {
                 s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; s.trail -= dt;
-                if (s.trail <= 0) { g.ice.Add(new IceState { x = s.x, y = s.y }); s.trail = .12f; }
+                if (s.trail <= 0) { g.ice.Add(new IceState { x = s.x, y = s.y, owner = s.owner }); s.trail = .12f; }
                 var owner = g.players.Find(p => p.id == s.owner); if (owner != null) Push(owner, s.x, s.y, 35, 900, s.hits, true);
                 if (s.x < Left || s.x > Right || s.y < Top || s.y > Bottom) s.life = 0;
             }
@@ -230,18 +253,20 @@ namespace AnimalFootball
         void UpdatePlayer(PlayerState p, float dt)
         {
             p.cd.dash = Mathf.Max(0, p.cd.dash - dt); p.cd.bump = Mathf.Max(0, p.cd.bump - dt); p.cd.skill = Mathf.Max(0, p.cd.skill - dt);
-            p.stun = Mathf.Max(0, p.stun - dt); p.tumble = Mathf.Max(0, p.tumble - dt); p.knockGuard = Mathf.Max(0, p.knockGuard - dt); p.energy = Mathf.Min(100, p.energy + dt * 3.4f); p.chain -= dt;
-            if (p.charges > 0 && p.chain <= 0) { p.charges = 0; p.cd.skill = 9; }
+            p.stun = Mathf.Max(0, p.stun - dt); p.tumble = Mathf.Max(0, p.tumble - dt); p.knockGuard = Mathf.Max(0, p.knockGuard - dt); p.energy = Mathf.Min(100, p.energy + dt * 3.4f); p.ultGuard = Mathf.Max(0, p.ultGuard - dt);
+            if (p.animal == "rabbit" && p.charges == 0 && p.cd.skill <= 0) { p.charges = 3; p.cd.dash = 0; }
+            if (!string.IsNullOrEmpty(p.carriedBy)) return;
             if ((p.input.x != 0 || p.input.y != 0) && p.mode != "satan" && p.mode != "ram" && p.mode != "headbutt") { var n = Unit(p.input.x, p.input.y); p.fx = n.x; p.fy = n.y; }
             bool icy = State.ice.Exists(i => Distance(i.x, i.y, p.x, p.y) < i.r);
-            float damping = Mathf.Exp(-(p.tumble > 0 ? 3.2f : icy ? 1.3f : 9) * dt); p.vx *= damping; p.vy *= damping;
-            bool running = p.stun <= 0 && p.mode == "" && (p.input.x != 0 || p.input.y != 0);
+            bool ownIce = p.animal == "penguin" && State.ice.Exists(i => i.owner == p.id && Distance(i.x, i.y, p.x, p.y) < i.r);
+            float damping = Mathf.Exp(-(p.tumble > 0 ? 3.2f : icy && !ownIce ? 1.3f : 9) * dt); p.vx *= damping; p.vy *= damping;
+            bool running = p.stun <= 0 && (p.mode == "" || p.mode == "charge") && (p.input.x != 0 || p.input.y != 0);
             p.runSpeed = running ? Mathf.Min(340, Mathf.Max(220, p.runSpeed) + 240 * dt) : 0;
             float speed = p.stun > 0 ? 0 : p.runSpeed, mx = p.input.x, my = p.input.y;
             if (p.mode == "charge" && p.bumpReleaseQueued && p.stun <= 0) ReleaseBump(p);
             switch (p.mode)
             {
-                case "charge": p.bumpCharge = Mathf.Min(1, p.bumpCharge + dt); speed = 80; break;
+                case "charge": p.bumpCharge = Mathf.Min(1, p.bumpCharge + dt); break;
                 case "headbutt": speed = 0; mx = my = 0; break;
                 case "dash": speed = 730; mx = p.fx; my = p.fy; break;
                 case "ram": speed = 850; mx = p.fx; my = p.fy; break;
@@ -250,17 +275,30 @@ namespace AnimalFootball
                 case "spin": speed = 330; mx = p.fx; my = p.fy; break;
                 case "aim": speed = 0; State.ball.x = p.x; State.ball.y = p.y - 25; State.ball.z = 60; break;
             }
-            if (icy && p.mode == "" && p.stun <= 0) { p.vx += mx * 480 * dt; p.vy += my * 480 * dt; speed = 60; }
+            if (icy && !ownIce && (p.mode == "" || p.mode == "charge") && p.stun <= 0) { p.vx += mx * 240 * dt; p.vy += my * 240 * dt; speed = 30; }
+            if (ownIce && (p.mode == "" || p.mode == "charge" || p.mode == "slide")) speed *= 1.35f;
             if (p.stun > 0) { speed = 0; mx = my = 0; }
             p.x += (mx * speed + p.vx) * dt; p.y += (my * speed + p.vy) * dt;
             bool wall = p.x < Left + 24 || p.x > Right - 24 || p.y < Top + 24 || p.y > Bottom - 24;
             p.x = Mathf.Clamp(p.x, Left + 24, Right - 24); p.y = Mathf.Clamp(p.y, Top + 24, Bottom - 24);
             if (p.mode == "headbutt") Push(p, p.x + p.fx * 24, p.y + p.fy * 24, 48, 400 + 650 * p.bumpCharge);
-            if (p.mode == "ram" || p.mode == "satan" || p.mode == "spin") Push(p, p.x, p.y, p.mode == "spin" ? 100 : 40, p.mode == "satan" ? 1250 : 800, null, p.mode == "satan" || p.mode == "spin");
+            if (p.mode == "ram" || p.mode == "satan" || p.mode == "spin") Push(p, p.x, p.y, p.mode == "spin" ? 100 : 40, p.mode == "satan" ? 1250 : 800, null, p.mode == "ram" || p.mode == "satan" || p.mode == "spin");
+            if (p.mode == "slide") { p.slideTrail -= dt; if (p.slideTrail <= 0) { State.ice.Add(new IceState { x = p.x, y = p.y, owner = p.id }); p.slideTrail = .1f; } }
             if (p.mode != "" && p.mode != "charge")
             {
                 p.modeTime -= dt;
                 if (p.modeTime <= 0 || (wall && p.mode == "satan")) { if (p.mode == "aim") LaunchRabbit(p); else p.mode = ""; }
+            }
+        }
+        void SyncCarried()
+        {
+            foreach(var p in State.players)
+            {
+                if(string.IsNullOrEmpty(p.carriedBy)) continue;
+                var owner=State.players.Find(q=>q.id==p.carriedBy&&!q.forfeited);
+                if(owner!=null){p.x=Mathf.Clamp(owner.x+owner.fx*52,Left+24,Right-24);p.y=owner.y;p.vx=p.vy=p.runSpeed=0;}
+                if(owner==null||owner.mode!="satan"){p.carriedBy=null;p.stun=.6f;p.tumble=.55f;p.knockGuard=1.2f;p.impactId=++State.eventId;}
+                else{p.stun=.1f;p.tumble=0;}
             }
         }
         void UpdateBall(float dt)
@@ -278,25 +316,26 @@ namespace AnimalFootball
             if (b.y < Top + BallRadius || b.y > Bottom - BallRadius) { b.y = Mathf.Clamp(b.y, Top + BallRadius, Bottom - BallRadius); b.vy = b.y <= Top + BallRadius ? Mathf.Abs(b.vy) * .9f : -Mathf.Abs(b.vy) * .9f; }
             if (b.x < Left + BallRadius || b.x > Right - BallRadius)
             {
-                if (b.y > 280 + BallRadius && b.y < 480 - BallRadius) { int side = b.x < 700 ? 1 : 0; g.score[side]++; g.goalDelay = 1.6f; Effect("goal", b.x, b.y); return; }
+                if (b.y > 280 + BallRadius && b.y < 480 - BallRadius) { int side = b.x < 700 ? 1 : 0; g.score[side]++; g.goalToucher=b.lastTouch; g.lastScorer=side; g.lastGoal=1-side; g.goalId++; g.goalDelay = 1.6f; Effect("goal", b.x, b.y); return; }
                 b.x = Mathf.Clamp(b.x, Left + BallRadius, Right - BallRadius); b.vx = b.x <= Left + BallRadius ? Mathf.Abs(b.vx) * .9f : -Mathf.Abs(b.vx) * .9f;
             }
             foreach (var p in g.players)
             {
-                if (Distance(b.x, b.y, p.x, p.y) >= 24 + BallRadius) continue;
+                if (!string.IsNullOrEmpty(p.carriedBy) || Distance(b.x, b.y, p.x, p.y) >= 24 + BallRadius) continue;
                 var n = Unit(b.x - p.x, b.y - p.y); b.x = p.x + n.x * (24 + BallRadius); b.y = p.y + n.y * (24 + BallRadius);
                 float speed = Mathf.Max(180, new Vector2(b.vx, b.vy).magnitude * .75f); b.vx = n.x * speed + p.input.x * 140; b.vy = n.y * speed + p.input.y * 140;
+                b.lastTouch=p.side;
                 float bx = b.x, by = b.y;
                 b.y = Mathf.Clamp(b.y, Top + BallRadius, Bottom - BallRadius);
                 if (!(b.y > 280 + BallRadius && b.y < 480 - BallRadius)) b.x = Mathf.Clamp(b.x, Left + BallRadius, Right - BallRadius);
                 if (bx != b.x) b.vx = b.x <= Left + BallRadius ? Mathf.Abs(b.vx) * .9f : -Mathf.Abs(b.vx) * .9f;
                 if (by != b.y) b.vy = b.y <= Top + BallRadius ? Mathf.Abs(b.vy) * .9f : -Mathf.Abs(b.vy) * .9f;
-                if (bx != b.x || by != b.y) { p.x = Mathf.Clamp(b.x - n.x * (24 + BallRadius), Left + 24, Right - 24); p.y = Mathf.Clamp(b.y - n.y * (24 + BallRadius), Top + 24, Bottom - 24); }
+                if ((bx != b.x || by != b.y) && p.ultGuard <= 0) { p.x = Mathf.Clamp(b.x - n.x * (24 + BallRadius), Left + 24, Right - 24); p.y = Mathf.Clamp(b.y - n.y * (24 + BallRadius), Top + 24, Bottom - 24); }
             }
         }
         void ResetPositions()
         {
-            foreach (var p in State.players) { p.x = p.side == 0 ? 530 : 870; p.y = 380; p.vx = p.vy = 0; p.mode = ""; p.stun = p.tumble = p.knockGuard = p.runSpeed = p.bumpCharge = 0; p.bumpReleaseQueued = false; p.input = new V2(); Motion(p, "Idle"); }
+            foreach (var p in State.players) { p.x = p.side == 0 ? 530 : 870; p.y = 380; p.vx = p.vy = 0; p.mode = ""; p.stun = p.tumble = p.knockGuard = p.runSpeed = p.bumpCharge = 0; p.bumpReleaseQueued = false; p.ultGuard = 0; p.carriedBy = null; p.slideTrail = 0; p.input = new V2(); Motion(p, "Idle"); }
             State.ball = new BallState(); State.ice.Clear(); State.projectiles.Clear();
         }
         public void Bot(int side)
@@ -312,3 +351,4 @@ namespace AnimalFootball
         }
     }
 }
+

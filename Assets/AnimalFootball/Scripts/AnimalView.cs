@@ -7,6 +7,69 @@ namespace AnimalFootball
     {
         public AnimalKind kind;
         public Transform facing;
+        public SpriteRenderer groundPose, transitionPose;
+        SpriteRenderer[] standingParts;
+        float groundAngle, entryClock, exitClock;
+        bool wasGroundActive, recovering;
+        public float GroundWeight { get; private set; }
+        public float TransitionWeight { get; private set; }
+        public float StandingWeight { get; private set; } = 1;
+        public void PresentGroundPose(PlayerState p, MatchState match, float dt)
+        {
+            if (groundPose == null || transitionPose == null) return;
+            if (standingParts == null) standingParts = facing.GetComponentsInChildren<SpriteRenderer>(true);
+            bool active = (kind == AnimalKind.Penguin && p.mode == "slide") || (kind == AnimalKind.Giraffe && p.mode == "spin");
+            bool interrupted = match.phase != "playing" || match.goalDelay > 0 || p.stun > 0 || (!active && !string.IsNullOrEmpty(p.mode));
+            dt = match.freeze > 0 ? 0 : Mathf.Max(0, dt);
+            if (interrupted) { active = recovering = wasGroundActive = false; entryClock = exitClock = 0; }
+            if (active && !wasGroundActive)
+            { entryClock = 0; recovering = false; groundAngle = p.fx < 0 ? 180 : 0; }
+            if (!active && wasGroundActive)
+            {
+                recovering = true; exitClock = 0;
+                // Restore upright rig while the dedicated recovery art remains visible.
+                if (animator != null && animator.enabled) Play("Idle", 0);
+            }
+            float prone = 0, transition = 0, standing = 1;
+            if (active)
+            {
+                entryClock += dt;
+                standing = 1 - Mathf.Clamp01(entryClock / .07f);
+                prone = Mathf.Clamp01((entryClock - .10f) / .12f);
+                transition = 1 - standing - prone;
+                if (kind == AnimalKind.Giraffe) groundAngle += dt * 650 * Mathf.SmoothStep(0, 1, entryClock / .25f);
+            }
+            else if (recovering)
+            {
+                exitClock += dt;
+                float lift = Mathf.Clamp01((exitClock - .10f) / .12f);
+                standing = Mathf.Clamp01((exitClock - .22f) / .10f);
+                prone = 1 - lift; transition = lift * (1 - standing);
+                if (kind == AnimalKind.Giraffe) groundAngle += dt * 650 * Mathf.Clamp01(1 - exitClock / .10f);
+                if (exitClock >= .32f) recovering = false;
+            }
+            wasGroundActive = active;
+            GroundWeight = prone; TransitionWeight = transition; StandingWeight = standing;
+            groundPose.enabled = prone > 0; transitionPose.enabled = transition > 0;
+            groundPose.color = new Color(1, 1, 1, prone); transitionPose.color = new Color(1, 1, 1, transition);
+            foreach (var part in standingParts) { var color = part.color; color.a = standing; part.color = color; }
+            float sign = p.fx < 0 ? -1 : 1;
+            transitionPose.transform.localScale = new Vector3(sign, 1, 1);
+            transitionPose.transform.localPosition = new Vector3(0, kind == AnimalKind.Penguin ? .36f : .18f, 0);
+            transitionPose.transform.localRotation = Quaternion.identity;
+            if (kind == AnimalKind.Giraffe)
+            {
+                groundPose.transform.localRotation = Quaternion.Euler(0, 0, groundAngle);
+                groundPose.transform.localScale = Vector3.one;
+                groundPose.transform.localPosition = new Vector3(0, .12f, 0);
+            }
+            else
+            {
+                groundPose.transform.localRotation = Quaternion.Euler(0, 0, -p.fy * p.fx * 12);
+                groundPose.transform.localScale = new Vector3(sign, 1, 1);
+                groundPose.transform.localPosition = new Vector3(0, .25f, 0);
+            }
+        }
         public Animator animator;
         public SpriteRenderer teamRing, aura;
         public SortingGroup sortingGroup;
@@ -17,15 +80,15 @@ namespace AnimalFootball
         bool previousCasting;
         string previousMode;
 
-        public void Present(PlayerState p, MatchState match, bool smooth)
+        public void Present(PlayerState p, MatchState match, bool smooth, Vector2? predicted = null)
         {
-            Vector3 target = ArenaSimulation.World(p.x, p.y);
+            Vector3 target = predicted.HasValue ? ArenaSimulation.World(predicted.Value.x, predicted.Value.y) : ArenaSimulation.World(p.x, p.y);
             bool moving = Vector3.Distance(target, previousPosition) > .008f;
             previousPosition = target;
-            transform.position = smooth ? Vector3.Lerp(transform.position, target, 1 - Mathf.Exp(-28 * Time.unscaledDeltaTime)) : target;
+            transform.position = smooth && !predicted.HasValue ? Vector3.Lerp(transform.position, target, 1 - Mathf.Exp(-28 * Time.unscaledDeltaTime)) : target;
             if (Mathf.Abs(p.fx) > .12f) facing.localScale = new Vector3(p.fx < 0 ? -1 : 1, 1, 1);
             sortingGroup.sortingOrder = 100 + Mathf.RoundToInt(p.y);
-            teamRing.color = p.side == 0 ? new Color(.65f, 1, .85f, .9f) : new Color(1, .6f, .52f, .9f);
+            teamRing.color = FourPlayerPresentation.SeatColor(match.mode == "teams" ? p.side % 2 : p.side);
             bool frozen = match.freeze > 0;
             bool casting = frozen && match.cutin != null && match.cutin.playerId == p.id;
             float roll = p.tumble > 0 ? (1 - p.tumble / .55f) * 720 * (p.vx < 0 ? 1 : -1) : 0;
@@ -55,6 +118,7 @@ namespace AnimalFootball
                     if (CurrentMotion != locomotion) Play(locomotion, 0);
                 }
             }
+            PresentGroundPose(p, match, Time.unscaledDeltaTime);
             previousBump = p.cd.bump; previousSkill = p.cd.skill; previousStun = p.stun;
             previousCasting = casting; previousMode = p.mode;
             if (kind == AnimalKind.Goat && !frozen && CurrentMotion == "Run") animator.speed = Mathf.Lerp(.9f, 1.4f, Mathf.InverseLerp(220, 340, p.runSpeed));

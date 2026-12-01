@@ -137,3 +137,6 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Generated Unity assets for the isolated matchmaking/load-test deployment
+/web/loadtest-public/unity/

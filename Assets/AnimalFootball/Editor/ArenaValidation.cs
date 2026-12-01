@@ -83,7 +83,7 @@ namespace AnimalFootball.Editor
             EditorSceneManager.OpenScene(ArenaSceneBuilder.ScenePath);
             Debug.Log("ANIMAL_FOOTBALL_PREVIEWS_READY: Validation/Unity-Lobby.png, Unity-Match.png, Unity-Motions.png");
         }
-        public static void CaptureRuntime(ArenaController arena, string name)
+        public static void CaptureRuntime(ArenaController arena, string name, int width = 1400, int height = 760)
         {
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;
             Directory.CreateDirectory("Validation");
@@ -91,7 +91,7 @@ namespace AnimalFootball.Editor
             var oldMode = canvas.renderMode; var oldCamera = canvas.worldCamera; float oldDistance = canvas.planeDistance; int oldOrder = canvas.sortingOrder;
             canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = arena.gameCamera; canvas.planeDistance = 1;
             canvas.sortingOrder = 5000;
-            try { Capture(arena.gameCamera, "Validation/" + name + ".png", 1400, 760); }
+            try { Capture(arena.gameCamera, "Validation/" + name + ".png", width, height); }
             finally { canvas.renderMode = oldMode; canvas.worldCamera = oldCamera; canvas.planeDistance = oldDistance; canvas.sortingOrder = oldOrder; }
         }
         public static void RenderGiraffeSpin()

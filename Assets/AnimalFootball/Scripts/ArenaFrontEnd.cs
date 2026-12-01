@@ -21,14 +21,14 @@ namespace AnimalFootball
         float openedAt;
         int storeAnimal;
         bool busy, wasInMatch;
-        Vector2[] starts;
+        OpeningPresentation openingPresentation;
         float selectedAt, celebrationUntil;
         static readonly string[] Roles = { "돌진형 · 공과 상대를 강하게 밀쳐요", "방해형 · 얼음 길로 움직임을 흔들어요", "기동형 · 세 번의 대쉬와 조준 슛", "범위형 · 긴 목으로 넓게 쳐내요" };
         void Start()
         {
+            EnlargeAccountForm();
             openedAt = Time.unscaledTime;
-            starts = new Vector2[openingAnimals.Length];
-            for (int i = 0; i < starts.Length; i++) starts[i] = openingAnimals[i].anchoredPosition;
+            openingPresentation = new OpeningPresentation(this);
             continueButton.onClick.AddListener(Continue);
             skip.onClick.AddListener(() => openedAt = Time.unscaledTime - 4.5f);
             purchase.onClick.AddListener(Buy);
@@ -46,7 +46,7 @@ namespace AnimalFootball
         public void Continue()
         {
             if (Time.unscaledTime - openedAt < 4.2f) { openedAt = Time.unscaledTime - 4.5f; return; }
-            Show(arena.network.Profile == null ? FrontScreen.Account : FrontScreen.Lobby);
+            Show(arena.network.Profile == null || !arena.network.Profile.nicknameSet ? FrontScreen.Account : FrontScreen.Lobby);
         }
         public void Select(int animal) { selectedAt = Time.unscaledTime; arena.SelectAnimal(animal); Refresh(); }
         public void ShowTitle() { openedAt = Time.unscaledTime - 4.5f; Show(FrontScreen.Opening); }
@@ -110,28 +110,13 @@ namespace AnimalFootball
             if (wasInMatch) { wasInMatch = false; Show(arena.network.Profile == null ? FrontScreen.Account : FrontScreen.Lobby); }
             if (Screen == FrontScreen.Account)
             {
-                authNotice.text = arena.ui.onlineStatus.text;
-                if (arena.network.Profile != null) Show(FrontScreen.Lobby);
+                authNotice.text = arena.ui.AuthStatus;
+                if (arena.network.Profile != null && arena.network.Profile.nicknameSet) Show(FrontScreen.Lobby);
             }
             if (Screen == FrontScreen.Opening)
             {
                 float t = Time.unscaledTime - openedAt;
-                for (int i = 0; i < openingAnimals.Length; i++)
-                {
-                    float side = i % 2 == 0 ? -1 : 1;
-                    float arrival = Mathf.SmoothStep(0, 1, Mathf.Clamp01((t - i * .42f) / .65f));
-                    float action = Mathf.Sin(Mathf.Clamp01((t - .65f - i * .55f) / .6f) * Mathf.PI);
-                    openingAnimals[i].anchoredPosition = starts[i] + new Vector2(side * 650 * (1 - arrival) - side * action * 90, i == 2 ? action * 145 : Mathf.Sin(t * 4 + i * 2) * 8);
-                    openingAnimals[i].localRotation = Quaternion.Euler(0, 0, i == 1 ? -action * 65 : side * action * 15);
-                }
-                float bx = t < 1 ? Mathf.Lerp(-700, -340, t) : t < 1.65f ? Mathf.Lerp(-340, 340, (t - 1) / .65f) : t < 2.4f ? Mathf.Lerp(340, -150, (t - 1.65f) / .75f) : Mathf.Lerp(-150, 0, Mathf.Clamp01((t - 2.4f) / .6f));
-                openingBall.anchoredPosition = new Vector2(bx, 120 + (t > 1.65f && t < 3 ? Mathf.Sin((t - 1.65f) / 1.35f * Mathf.PI) * 160 : 0));
-                openingBall.localScale = Vector3.one * (t > 2.8f && t < 3.35f ? 1 + Mathf.Sin((t - 2.8f) / .55f * Mathf.PI) * 2 : 1);
-                openingBall.localRotation = Quaternion.Euler(0, 0, -Mathf.Min(t, 3.4f) * 240);
-                float title = Mathf.Clamp01((t - 3.3f) / .55f);
-                logo.gameObject.SetActive(title > 0);
-                logo.localScale = Vector3.one * (title < 1 ? Mathf.Lerp(2.4f, 1, title) + Mathf.Sin(title * Mathf.PI) * .14f : 1);
-                prompt.gameObject.SetActive(t > 4.2f); prompt.color = new Color(1, 1, .9f, .65f + .35f * Mathf.Sin(t * 3));
+                openingPresentation.Render(t);
                 if (t > .3f && Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) Continue();
             }
             if (home.activeSelf)
@@ -142,5 +127,37 @@ namespace AnimalFootball
             }
             shopHero.rectTransform.localScale = Vector3.one * (Time.unscaledTime < celebrationUntil ? 1 + .07f * Mathf.Sin((celebrationUntil - Time.unscaledTime) * 12) : 1);
         }
+        void EnlargeAccountForm()
+        {
+            // Give the form the central safe area instead of shrinking a two-column layout.
+            var root = account.transform;
+            foreach (string name in new[] { "Brand", "Welcome goat", "Welcome" })
+                root.Find(name).gameObject.SetActive(false);
+            var form = (RectTransform)root.Find("Account card");
+            Layout(form, Vector2.zero, new Vector2(1000, 690));
+            SetText(form.Find("Heading"), new Vector2(0, 275), new Vector2(900, 65), 46);
+            SetText(form.Find("Hint"), new Vector2(0, 210), new Vector2(900, 50), 30);
+            Layout((RectTransform)arena.ui.username.transform, new Vector2(0, 120), new Vector2(880, 92));
+            Layout((RectTransform)arena.ui.password.transform, new Vector2(0, 10), new Vector2(880, 92));
+            foreach (var field in new[] { arena.ui.username, arena.ui.password })
+                foreach (var text in field.GetComponentsInChildren<Text>(true)) { text.fontSize = 36; text.resizeTextForBestFit = false; }
+            Layout((RectTransform)arena.ui.login.transform, new Vector2(-230, -105), new Vector2(420, 94));
+            Layout((RectTransform)arena.ui.register.transform, new Vector2(230, -105), new Vector2(420, 94));
+            foreach (var button in new[] { arena.ui.login, arena.ui.register })
+                button.GetComponentInChildren<Text>().fontSize = 36;
+            SetText(authNotice.transform, new Vector2(0, -240), new Vector2(880, 130), 30);
+            var back = (RectTransform)root.Find("Return title");
+            Layout(back, new Vector2(-610, 315), new Vector2(155, 70));
+            back.GetComponentInChildren<Text>().fontSize = 28;
+        }
+        static void Layout(RectTransform target, Vector2 at, Vector2 size)
+        {
+            target.anchoredPosition = at; target.sizeDelta = size;
+            if (target.GetComponent<Selectable>() != null)
+                foreach (RectTransform child in target)
+                { child.anchoredPosition = Vector2.zero; child.sizeDelta = size - new Vector2(24, 8); }
+        }
+        static void SetText(Transform target, Vector2 at, Vector2 size, int fontSize)
+        { Layout((RectTransform)target, at, size); var text = target.GetComponent<Text>(); text.fontSize = fontSize; text.resizeTextForBestFit = false; }
     }
 }

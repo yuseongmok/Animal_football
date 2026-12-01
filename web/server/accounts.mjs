@@ -6,7 +6,7 @@ async function digest(s){return hex(await crypto.subtle.digest('SHA-256',enc.enc
 async function passwordHash(password,salt){const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},key,256))}
 const safeEqual=(a,b)=>{let v=a.length^b.length;for(let i=0;i<a.length;i++)v|=a.charCodeAt(i)^(b.charCodeAt(i)||0);return v===0};
 export function json(value,status=200,headers={}){return new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers}})}
-const profile=u=>({id:u.id,name:u.name,username:u.username,coins:u.coins,unlocked:u.unlocked,played:u.played,wins:u.wins});
+const profile=u=>({id:u.id,name:u.name,nicknameSet:u.nicknameSet===true,username:u.username,coins:u.coins,unlocked:u.unlocked,played:u.played,wins:u.wins});
 export class AccountService{
  constructor(store){this.store=store;this.queue=Promise.resolve()}
  run(fn){const p=this.queue.then(fn);this.queue=p.catch(()=>{});return p}
@@ -29,6 +29,12 @@ export class AccountService{
   const u=await this.user(request);
   if(path==='/api/me')return json({user:u?profile(u):null});
   if(!u)return json({error:'로그인이 필요해요.'},401);
+  if(path==='/api/profile/nickname'&&request.method==='POST'){
+   const name=String(body.name||'').trim().normalize('NFC');
+   if(!/^[\p{L}\p{N}_]{2,10}$/u.test(name))throw Error('닉네임은 한글·영문·숫자·밑줄 2~10자로 입력해주세요.');
+   if(u.nicknameSet&&u.name!==name)return json({error:'이미 닉네임을 설정했어요.'},409);
+   u.name=name;u.nicknameSet=true;await this.store.put('user:'+u.id,u);return json({user:profile(u)});
+  }
   if(path==='/api/auth/logout'&&request.method==='POST'){const token=(request.headers.get('cookie')||'').match(/af_session=([a-f0-9-]+)/)?.[1];if(token)await this.store.delete('session:'+await digest(token));return json({ok:true},200,{'set-cookie':'af_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'})}
   if(path==='/api/unlock'&&request.method==='POST'){const animal=ANIMALS[body.animal];if(!animal)throw Error('동물을 찾지 못했어요.');if(u.unlocked.includes(body.animal))return json({user:profile(u)});if(u.coins<animal.cost)throw Error('코인이 부족해요. 경기에 참여하거나 체험 상점을 이용해주세요.');u.coins-=animal.cost;u.unlocked.push(body.animal);await this.store.put('user:'+u.id,u);await this.event(u,'animal_unlock',{animal:body.animal});return json({user:profile(u)})}
   if(path==='/api/demo/start'&&request.method==='POST'){if(!['ad','payment'].includes(body.kind))throw Error('잘못된 체험이에요.');if(Date.now()-(u.lastDemo||0)<15000)throw Error('체험 보상은 15초 후 다시 받을 수 있어요.');const receipt=random();await this.store.put('demo:'+receipt,{uid:u.id,kind:body.kind,at:Date.now(),claimed:false});return json({receipt,seconds:body.kind==='ad'?5:0,amount:body.kind==='ad'?50:300})}

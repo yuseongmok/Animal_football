@@ -8,12 +8,14 @@ namespace AnimalFootball
     {
         public ArenaController arena;
         public string action;
+        public bool displayOnly;
         public Image cooldown;
         public Image icon;
         public Text status;
         int heldPointer = int.MinValue;
         public void OnPointerDown(PointerEventData e)
         {
+            if (displayOnly) return;
             if (action != "bump") { arena.Act(action); return; }
             if (heldPointer != int.MinValue) return;
             heldPointer = e.pointerId; arena.Act("bump_start");

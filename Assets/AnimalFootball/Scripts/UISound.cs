@@ -10,11 +10,14 @@ namespace AnimalFootball
         readonly Dictionary<string, AudioClip> cues = new Dictionary<string, AudioClip>();
         void Awake()
         {
-            instance = this; source = gameObject.AddComponent<AudioSource>(); source.playOnAwake = false; source.volume = .16f;
+            instance = this; if(GetComponent<GameAudio>()==null)gameObject.AddComponent<GameAudio>(); source = gameObject.AddComponent<AudioSource>(); source.playOnAwake = false; source.volume = .16f;
             click = Tone(false); win = Tone(true);
             MakeCue("swing", .12f, 320, 90, .12f);
             MakeCue("heavy", .22f, 160, 45, .3f);
             MakeCue("hit", .1f, 220, 75, .4f);
+            MakeCue("bump_clean", .22f, 440, 95, .22f);
+            MakeCue("bump_glance", .11f, 1100, 550, .55f);
+            MakeCue("bump_light", .08f, 280, 170, .08f);
             MakeCue("ready", .2f, 880, 1320, 0);
             MakeCue("ultimate", .48f, 90, 560, .15f);
             MakeCue("ice", .28f, 1500, 650, .18f);
@@ -44,6 +47,7 @@ namespace AnimalFootball
         }
         public static void Cue(string name)
         {
+            if(GameAudio.Play(name))return;
             if (instance != null && instance.cues.TryGetValue(name, out var clip)) instance.source.PlayOneShot(clip);
         }
         static AudioClip Tone(bool success)
@@ -56,7 +60,7 @@ namespace AnimalFootball
             }
             var clip = AudioClip.Create(success ? "Success chime" : "Button pop", count, 1, 24000, false); clip.SetData(samples, 0); return clip;
         }
-        public static void Play(bool success) { if (instance != null) instance.source.PlayOneShot(success ? instance.win : instance.click); }
+        public static void Play(bool success) { if(!success&&GameAudio.Play("click"))return; if (instance != null) instance.source.PlayOneShot(success ? instance.win : instance.click); }
         void OnDestroy() { if (instance == this) instance = null; Destroy(click); Destroy(win); foreach (var clip in cues.Values) Destroy(clip); }
     }
 }

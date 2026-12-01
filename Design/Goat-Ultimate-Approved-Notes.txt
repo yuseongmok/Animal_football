@@ -1,0 +1,31 @@
+염소 사탄화 컷인 확정 시안
+확정일: 2026-12-01
+사용자 승인: 좋아 이걸로 확정하자
+파일: Goat-Ultimate-Approved-Concept.png
+상태: 디자인 승인 완료. 런타임 적용 및 배포 전.
+
+유지할 기준
+- 크림색 염소, 갈색 뿔, 얇은 갈색 외곽선.
+- 황금빛 홍채 안의 검은 가로 직사각형 동공. 눈 전체를 가로 막대로 표현하지 않는다.
+- 코 아래 짧게 갈라진 작은 입술과 입선.
+- 얼굴/상체 클로즈업, 대각선 붉은 패널, 사탄화 글자.
+- 게임 적용 시 캐릭터/글자/효과 레이어 분리와 실제 경기장 배경 연결은 별도 작업.
+
+제작 방식: built-in image_gen, 기존 시안 국소 편집.
+최종 편집 원본: exec-5bdaa6a9-e892-48d1-be81-98397e93d9f5.png
+최종 프롬프트:
+Make a very localized edit to this image: change ONLY the goat's mouth and immediately adjacent tiny muzzle area to look more like a goat. Remove the current big U-shaped smiling mouth. Draw a small closed goat mouth: short central philtrum below the existing nose, subtly split upper lip, two very short nearly horizontal gently curved lip lines, and a tiny understated lower lip. A compact natural caprine muzzle, slightly projecting, with a reserved confident expression, not a cat's curled W smile, not a human grin. Keep it cute simplified cartoon drawing using thin brown lines and restrained flat cel shading. Preserve the existing pink nose as much as possible. Absolutely preserve both golden eyes with BLACK HORIZONTAL RECTANGULAR pupils, eyelids, head shape, horns, cheeks, ears, beard, thin outline style, colors, diagonal crimson panel, soccer background, exact Korean text 사탄화, overall composition and dimensions. No teeth, tongue, open mouth, extra facial hair, photoreal details, or changes elsewhere. This is the next iteration of a concept art mockup.
+2026-12-01 적용: 확정 합성 이미지 그대로 Unity 컷인에 연결. 공개 배포 b6607ec9-cc9e-4971-9d67-d5f49b456e26. 개별 레이어 분리 없이 전체 이미지 등장/퇴장 방식.
+
+2026-12-02 사용자 최종 연출 승인
+사용자: 좋아 이거야 이걸 원했어 이걸 기준으로 삼자
+기준 배포: 47b7bf2b-eef0-4716-9af1-ac68d3ac7ab3
+궁극기 공통 디자인 기준:
+- 실제 경기장과 UI를 유지하고 뒤쪽만 잠시 암전한다.
+- 붉은 패널은 이음새 없는 단일 도형으로 화면 밖까지 이어진다.
+- 캐릭터, 스킬명, 패널, 속도 효과는 독립 레이어다.
+- 패널 펼침 -> 캐릭터 등장/안착 -> 스킬명 강조 -> 퇴장 순서를 유지한다.
+- 캐릭터와 글자는 원본 비율을 유지한다. 합성 이미지 전체를 늘리거나 양끝을 붙이지 않는다.
+- 다른 동물은 같은 구조를 사용하되 고유 색, 전용 포즈, 스킬명, 효과를 달리한다.
+- 기존 0.7초 정지 시간과 상대 클라이언트 표시를 유지한다.
+이번 승인은 기준 확정이며 다른 캐릭터 제작/배포는 아직 수행하지 않았다.

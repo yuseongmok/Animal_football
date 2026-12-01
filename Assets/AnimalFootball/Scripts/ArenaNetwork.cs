@@ -14,21 +14,26 @@ using System.Threading.Tasks;
 
 namespace AnimalFootball
 {
-    [Serializable] public class AccountProfile { public string id, username, name; public int coins, played, wins; public string[] unlocked; }
+    [Serializable] public class AccountProfile { public string id, username, name; public bool nicknameSet; public int coins, played, wins; public string[] unlocked; }
     [Serializable] public class ApiResult { public AccountProfile user; public string error, code, receipt; public int amount, seconds; }
     [Serializable] public class NetworkEnvelope
     {
-        public string type, id, code, message, reason;
+        public string type, id, code, message, reason, mode;
+        public int count, capacity;
+        public RankingEntry[] ranking;
+        public PlayerState[] roster;
         public int side, winner, coins;
+        public float at, introSeconds;
         public int[] score;
         public string[] animals;
         public MatchState state;
     }
+    [Serializable] class RoomBody { public string mode; }
     [Serializable] class LoginBody { public string username, password, name; }
     [Serializable] class AnimalBody { public string animal; }
     [Serializable] class DemoBody { public string kind, receipt; }
     [Serializable] class EventBody { public string type, value; }
-    [Serializable] class InputMessage { public string type = "input", action; public float x, y; public V2 aim; }
+    [Serializable] class InputMessage { public string type = "input", action; public int seq; public float x, y; public V2 aim; }
 
     /// <summary>Uses the existing authoritative backend. No client-side coin minting.</summary>
     public sealed class ArenaNetwork : MonoBehaviour
@@ -39,12 +44,28 @@ namespace AnimalFootball
         public event Action<NetworkEnvelope> Received;
         public event Action<string> Failed;
         string cookie;
-        bool intentionalClose;
+        bool intentionalClose, connected;
+        int inputSequence;
+        Coroutine readyRoutine;
+        float nextPing, lastStateAt, pendingPing = -1;
+        public float PingMs { get; private set; }
+        public float SnapshotIntervalMs { get; private set; }
+        public float SnapshotAge
+        {
+            get {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                return AF_NetworkMetric(1);
+#else
+                return lastStateAt > 0 ? Time.realtimeSinceStartup - lastStateAt : 0;
+#endif
+            }
+        }
         readonly ConcurrentQueue<string> incoming = new ConcurrentQueue<string>();
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")] static extern void AF_Connect(string url, string receiver);
         [DllImport("__Internal")] static extern void AF_Send(string data);
         [DllImport("__Internal")] static extern void AF_Close();
+        [DllImport("__Internal")] static extern float AF_NetworkMetric(int metric);
 #else
         ClientWebSocket socket;
         CancellationTokenSource cancellation;
@@ -58,12 +79,38 @@ namespace AnimalFootball
         }
         void Update()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (connected) { PingMs = AF_NetworkMetric(0); SnapshotIntervalMs = AF_NetworkMetric(2); }
+#else
+            if (connected && Time.realtimeSinceStartup >= nextPing)
+            {
+                pendingPing = Time.realtimeSinceStartup; nextPing = pendingPing + 2;
+                Send("{\"type\":\"ping\",\"at\":" + pendingPing.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + "}");
+            }
+#endif
             while (incoming.TryDequeue(out string raw))
             {
                 try
                 {
                     var message = JsonUtility.FromJson<NetworkEnvelope>(raw);
-                    if (message.type == "prepare") Send("{\"type\":\"ready\"}");
+                    if (message.type == "welcome") { connected = true; nextPing = 0; }
+                    if (message.type == "closed") connected = false;
+                    if (message.type == "result") { intentionalClose = true; connected = false; }
+                    if (message.type == "pong" && Mathf.Abs(message.at - pendingPing) < .01f)
+                    { float sample = (Time.realtimeSinceStartup - pendingPing) * 1000; PingMs = PingMs == 0 ? sample : Mathf.Lerp(PingMs, sample, .3f); continue; }
+                    if (message.type == "state")
+                    {
+                        float now = Time.realtimeSinceStartup;
+#if !UNITY_WEBGL || UNITY_EDITOR
+                        if (lastStateAt > 0) SnapshotIntervalMs = (now - lastStateAt) * 1000;
+#endif
+                        lastStateAt = now;
+                    }
+                    if (message.type == "prepare")
+                    {
+                        if (readyRoutine != null) StopCoroutine(readyRoutine);
+                        readyRoutine = StartCoroutine(ReadyAfterIntro(message.introSeconds));
+                    }
                     if (message.type == "error") Failed?.Invoke(message.message);
                     else if (message.type == "closed") { if (!intentionalClose) Failed?.Invoke("연결이 끊겼어요. 같은 코드로 다시 입장하면 12초 안에 복귀할 수 있어요."); }
                     else Received?.Invoke(message);
@@ -76,8 +123,14 @@ namespace AnimalFootball
             StartCoroutine(Request(register ? "/auth/register" : "/auth/login", JsonUtility.ToJson(new LoginBody { username = username, password = password, name = username }), done));
         }
         public void Refresh(Action<ApiResult> done) { StartCoroutine(Request("/me", null, done)); }
+        public void SetNickname(string name, Action<ApiResult> done) { StartCoroutine(Request("/profile/nickname", JsonUtility.ToJson(new LoginBody { name = name }), done)); }
+        IEnumerator ReadyAfterIntro(float seconds)
+        {
+            yield return new WaitForSecondsRealtime(Mathf.Clamp(seconds, 0, 5));
+            Send("{\"type\":\"ready\"}"); readyRoutine = null;
+        }
         public void Logout(Action<ApiResult> done) { StartCoroutine(Request("/auth/logout", "{}", result => { if (result.error == null) { Profile = null; cookie = null; } done?.Invoke(result); })); }
-        public void CreateRoom(Action<ApiResult> done) { StartCoroutine(Request("/room", "{}", done)); }
+        public void CreateRoom(Action<ApiResult> done, string mode = "duel") { StartCoroutine(Request("/room", JsonUtility.ToJson(new RoomBody { mode = mode }), done)); }
         public void Unlock(string animal, Action<ApiResult> done) { StartCoroutine(Request("/unlock", JsonUtility.ToJson(new AnimalBody { animal = animal }), done)); }
         public void StartDemo(string kind, Action<ApiResult> done) { StartCoroutine(Request("/demo/start", JsonUtility.ToJson(new DemoBody { kind = kind }), done)); }
         public void CompleteDemo(string receipt, Action<ApiResult> done) { StartCoroutine(Request("/demo/complete", JsonUtility.ToJson(new DemoBody { receipt = receipt }), done)); }
@@ -112,9 +165,12 @@ namespace AnimalFootball
             done?.Invoke(result);
         }
         public void Connect(string code, AnimalKind animal)
+        { OpenSocket("/ws/" + code.Trim().ToUpperInvariant(), animal); }
+        public void Matchmake(AnimalKind animal) { OpenSocket("/ws/match", animal); }
+        void OpenSocket(string path, AnimalKind animal)
         {
             Disconnect(); intentionalClose = false;
-            string url = serverOrigin.Replace("https://", "wss://").Replace("http://", "ws://").TrimEnd('/') + "/ws/" + code.Trim().ToUpperInvariant() + "?animal=" + AnimalInfo.Ids[(int)animal];
+            string url = serverOrigin.Replace("https://", "wss://").Replace("http://", "ws://").TrimEnd('/') + path + "?animal=" + AnimalInfo.Ids[(int)animal];
 #if UNITY_WEBGL && !UNITY_EDITOR
             AF_Connect(url, gameObject.name);
 #else
@@ -150,7 +206,12 @@ namespace AnimalFootball
             finally { sendLock.Release(); }
         }
 #endif
-        public void Input(Vector2 move, V2 aim, string action = null) { Send(JsonUtility.ToJson(new InputMessage { x = move.x, y = move.y, aim = aim, action = action })); }
+        public int Input(Vector2 move, V2 aim, string action = null)
+        {
+            int sequence = action == null ? ++inputSequence : 0;
+            Send(JsonUtility.ToJson(new InputMessage { seq = sequence, x = move.x, y = move.y, aim = aim, action = action }));
+            return sequence;
+        }
         void Send(string text)
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -163,7 +224,8 @@ namespace AnimalFootball
         public void OnSocketData(string data) { incoming.Enqueue(data); }
         public void Disconnect()
         {
-            intentionalClose = true;
+            if (readyRoutine != null) { StopCoroutine(readyRoutine); readyRoutine = null; }
+            intentionalClose = true; connected = false; inputSequence = 0; PingMs = SnapshotIntervalMs = lastStateAt = 0;
 #if UNITY_WEBGL && !UNITY_EDITOR
             AF_Close();
 #else

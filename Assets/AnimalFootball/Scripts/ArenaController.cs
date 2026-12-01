@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace AnimalFootball
 {
-    public enum ArenaMode { Lobby, Practice, MotionLab, LocalVersus, Online }
+    public enum ArenaMode { Lobby, Practice, MotionLab, LocalVersus, Online, Tutorial }
 
     public sealed class ArenaController : MonoBehaviour
     {
@@ -37,6 +37,9 @@ namespace AnimalFootball
         float accumulator, inputClock, hudClock;
         bool resultShown;
         V2 aim;
+        readonly OnlineMovement onlineMovement = new OnlineMovement();
+        Vector2 lastSentMovement;
+        bool forceOnlineSnap;
         SpriteRenderer playerMarker;
         Texture2D markerTexture;
         Sprite markerSprite;
@@ -53,11 +56,11 @@ namespace AnimalFootball
             markerTexture.Apply(); markerSprite = Sprite.Create(markerTexture, new Rect(0, 0, 32, 24), new Vector2(.5f, .5f), 60);
             var marker = new GameObject("Your player arrow"); marker.transform.SetParent(actorsRoot); playerMarker = marker.AddComponent<SpriteRenderer>(); playerMarker.sprite = markerSprite; playerMarker.sharedMaterial = spriteMaterial; playerMarker.sortingOrder = 1600;
             CreatePool(icePool, 90, circleSprite, 2);
-            CreatePool(projectilePool, 4, penguinSprite, 1300);
+            CreatePool(projectilePool, 8, penguinSprite, 1300);
             CreatePool(effectPool, 40, ringSprite, 1500);
-            CreatePool(aimPool, 2, ringSprite, 1400);
-            aimLines = new LineRenderer[2];
-            for (int i = 0; i < 2; i++)
+            CreatePool(aimPool, 4, ringSprite, 1400);
+            aimLines = new LineRenderer[4];
+            for (int i = 0; i < 4; i++)
             {
                 var go = new GameObject("Aim direction " + i); go.transform.SetParent(effectsRoot);
                 var line = go.AddComponent<LineRenderer>(); line.sharedMaterial = spriteMaterial; line.positionCount = 2;
@@ -65,10 +68,14 @@ namespace AnimalFootball
             }
             ResetPreview();
             gameObject.AddComponent<ArenaFeel>();
+            gameObject.AddComponent<BumpPresentation>();
+            gameObject.AddComponent<FourPlayerPresentation>();
             gameObject.AddComponent<MatchPresentation>();
+            gameObject.AddComponent<KickoffPresentation>();
             gameObject.AddComponent<GoatPolish>();
             gameObject.AddComponent<PenguinPolish>();
             gameObject.AddComponent<RabbitPolish>();
+            gameObject.AddComponent<StadiumLobby>();
         }
         void ResetPreview()
         {
@@ -85,13 +92,18 @@ namespace AnimalFootball
         }
         void SpawnPlayers()
         {
-            if (scenePlayers == null || scenePlayers.Length != 2) scenePlayers = new AnimalView[2];
-            for (int i = 0; i < 2; i++)
+            if (scenePlayers == null) scenePlayers = new AnimalView[4];
+            else if (scenePlayers.Length != 4) Array.Resize(ref scenePlayers, 4);
+            for (int i = 0; i < 4; i++)
+            {
+                if (i >= Match.players.Count && scenePlayers[i] != null) { Destroy(scenePlayers[i].gameObject); scenePlayers[i] = null; }
+            }
+            for (int i = 0; i < Match.players.Count; i++)
             {
                 var kind = (AnimalKind)AnimalInfo.Index(Match.players[i].animal);
                 if (scenePlayers[i] != null && scenePlayers[i].kind != kind) { Destroy(scenePlayers[i].gameObject); scenePlayers[i] = null; }
                 if (scenePlayers[i] == null) scenePlayers[i] = Instantiate(animalPrefabs[(int)kind], actorsRoot);
-                scenePlayers[i].name = (i == 0 ? "Player 1 - " : "Player 2 - ") + kind;
+                scenePlayers[i].name = "Player " + (i + 1) + " - " + kind;
                 scenePlayers[i].transform.position = ArenaSimulation.World(Match.players[i].x, Match.players[i].y);
             }
         }
@@ -104,7 +116,7 @@ namespace AnimalFootball
         public void StartMatch(ArenaMode mode)
         {
             network.Disconnect(); Mode = mode; LocalSide = 0; resultShown = false; accumulator = 0; aim = null;
-            simulation = new ArenaSimulation(selectedAnimal, opponentAnimal, mode == ArenaMode.MotionLab ? 9999 : matchSeconds); Match = simulation.State;
+            simulation = new ArenaSimulation(selectedAnimal, opponentAnimal, mode == ArenaMode.MotionLab ? 9999 : matchSeconds); Match = simulation.State; Match.kickoff = mode == ArenaMode.MotionLab ? 0 : 3;
             Match.players[0].name = network.Profile?.name ?? "PLAYER 1";
             Match.players[1].name = mode == ArenaMode.Practice ? "PENGUIN AI" : mode == ArenaMode.MotionLab ? "TRAINING PARTNER" : "PLAYER 2";
             if (mode == ArenaMode.MotionLab) Match.players[0].energy = 100;
@@ -114,6 +126,7 @@ namespace AnimalFootball
         public void Home()
         {
             network.Disconnect(); Mode = ArenaMode.Lobby; RoomCode = null; LocalSide = 0; resultShown = false; ui.joystick.ResetInput();
+            ui.room.text = ""; ui.onlineStatus.text = "모드를 선택해 방을 만들거나 친구의 코드를 입력하세요.";
             ResetPreview(); if (network.Profile != null) network.Refresh(_ => ui.UpdateAccount());
         }
         public void Connect(string code)
@@ -127,16 +140,20 @@ namespace AnimalFootball
         {
             switch (message.type)
             {
-                case "welcome": LocalSide = message.side; ui.SetRoom(message.code); break;
+                case "welcome": if (message.mode != "queue") { LocalSide = message.side; ui.SetRoom(message.code); } break;
+                case "waiting": ui.SetWaiting(message); break;
                 case "start":
-                    Mode = ArenaMode.Online; Match = message.state; resultShown = false; SpawnPlayers(); ui.ShowMatch(Mode);
+                    Mode = ArenaMode.Online; Match = message.state; onlineMovement.Receive(Match, LocalSide, Time.realtimeSinceStartup, network.PingMs / 1000, true); forceOnlineSnap = true; inputClock = 0; resultShown = false; SpawnPlayers(); ui.ShowMatch(Mode);
                     GetComponent<MatchPresentation>()?.ResetMatch();
                     network.Track("match_start", AnimalInfo.Ids[(int)selectedAnimal]); break;
-                case "state": Match = message.state; break;
+                case "state":
+                    if (Mode != ArenaMode.Online) break;
+                    forceOnlineSnap |= Match == null || message.state.goalDelay > 0 || message.state.kickoff > 0 || message.state.freeze > 0 || message.state.phase != "playing";
+                    Match = message.state; onlineMovement.Receive(Match, LocalSide, Time.realtimeSinceStartup, network.PingMs / 1000); break;
                 case "notice": ui.Notify(message.message); break;
                 case "result":
-                    resultShown = true; if (Match != null) Match.phase = "finished";
-                    ui.ShowResult(message.winner, message.score, message.coins, true); network.Refresh(_ => ui.UpdateAccount()); break;
+                    resultShown = true; if (Match != null) { Match.phase = "finished"; Match.ranking = message.ranking; Match.winner = message.winner; }
+                    ui.ShowResult(message.winner, message.score, message.coins, true); network.Refresh(result => { ui.UpdateAccount(); ui.GetComponent<RoundResults>()?.RefreshProgress(string.IsNullOrEmpty(result.error)); }); break;
             }
         }
         void Update()
@@ -154,8 +171,14 @@ namespace AnimalFootball
                 if (!block) ReadAim();
                 if (Mode == ArenaMode.Online)
                 {
-                    inputClock += dt;
-                    if (inputClock >= 1f / 30) { inputClock = 0; network.Input(first, aim); }
+                    inputClock = Mathf.Min(inputClock + dt, .1f);
+                    while (inputClock >= OnlineMovement.Tick)
+                    {
+                        inputClock -= OnlineMovement.Tick;
+                        int sequence = network.Input(first, aim);
+                        onlineMovement.Submit(sequence, first, Time.realtimeSinceStartup - inputClock);
+                    }
+                    onlineMovement.Step(first, dt, Time.realtimeSinceStartup);
                 }
                 else
                 {
@@ -172,7 +195,7 @@ namespace AnimalFootball
                         if (Mode == ArenaMode.Practice) simulation.Bot(1);
                         simulation.Tick(1f / 60); accumulator -= 1f / 60;
                     }
-                    if (Mode == ArenaMode.MotionLab) Match.remaining = 9999;
+                    if (Mode == ArenaMode.MotionLab || Mode == ArenaMode.Tutorial) Match.remaining = 9999;
                     if (Match.phase == "finished") { resultShown = true; ui.ShowResult(Match.winner, Match.score, 0, false); }
                 }
                 if (!block && keyboard != null)
@@ -193,7 +216,8 @@ namespace AnimalFootball
                 }
             }
             Present();
-            hudClock += dt; if (hudClock > .06f) { hudClock = 0; ui.UpdateHud(Match, scenePlayers); }
+            hudClock += dt; if (hudClock > .06f) { hudClock = 0; ui.UpdateHud(Match, scenePlayers);
+                if (Mode == ArenaMode.Online) ui.modeLabel.text = Match.phase == "finished" ? "경기 종료" : network.SnapshotAge > .5f ? "연결 지연 · 응답 대기" : $"{FourPlayerPresentation.ModeName(Match.mode)} · {network.PingMs:0} ms"; }
         }
         Vector2 ReadMovement(bool second)
         {
@@ -225,7 +249,9 @@ namespace AnimalFootball
             if (Mode == ArenaMode.Online) { network.Input(ReadMovement(false), aim, action); return; }
             var p = Match.players[0];
             if (Mode == ArenaMode.MotionLab && Match.freeze == 0) { p.cd.bump = p.cd.dash = p.cd.skill = 0; p.energy = 100; }
-            if (!simulation.Action(0, action) && action == "ult" && p.animal == "rabbit" && p.energy >= 100) ui.Notify("쩜프킥은 공 가까이에서 사용할 수 있어요.");
+            bool accepted = simulation.Action(0, action);
+            if (accepted) ui.GetComponent<OptionalTutorial>()?.ActionAccepted(action);
+            if (!accepted && action == "ult" && p.animal == "rabbit" && p.energy >= 100) ui.Notify("쩜프킥은 공 가까이에서 사용할 수 있어요.");
         }
         public void BringBall()
         {
@@ -238,9 +264,19 @@ namespace AnimalFootball
         }
         void Present()
         {
-            if (playerMarker != null) { playerMarker.enabled = InMatch; var local = Match.players[LocalSide]; playerMarker.transform.position = ArenaSimulation.World(local.x, local.y) + new Vector3(0, 1.8f + Mathf.Sin(Time.unscaledTime * 4) * .06f, 0); }
-            for (int i = 0; i < 2; i++) scenePlayers[i].Present(Match.players[i], Match, Mode == ArenaMode.Online);
-            var b = Match.ball; ballRoot.position = ArenaSimulation.World(b.x, b.y);
+            if (playerMarker != null) { playerMarker.enabled = InMatch; var local = Match.players[Mathf.Clamp(LocalSide, 0, Match.players.Count - 1)]; playerMarker.transform.position = ArenaSimulation.World(local.x, local.y) + new Vector3(0, 1.8f + Mathf.Sin(Time.unscaledTime * 4) * .06f, 0); }
+            for (int i = 0; i < Match.players.Count; i++)
+            {
+                Vector2? predicted = Mode == ArenaMode.Online && i == LocalSide && onlineMovement.Predicting ? onlineMovement.Position : (Vector2?)null;
+                scenePlayers[i].gameObject.SetActive(!Match.players[i].forfeited);
+                scenePlayers[i].Present(Match.players[i], Match, Mode == ArenaMode.Online && !forceOnlineSnap, predicted);
+            }
+            if (Mode == ArenaMode.Online && playerMarker != null) playerMarker.transform.position = scenePlayers[LocalSide].transform.position + new Vector3(0, 1.8f, 0);
+            for (int i = Match.players.Count; i < 4; i++) aimPool[i].enabled = aimLines[i].enabled = false;
+            var b = Match.ball; var ballTarget = ArenaSimulation.World(b.x, b.y);
+            ballRoot.position = Mode == ArenaMode.Online && !forceOnlineSnap && Vector3.Distance(ballRoot.position, ballTarget) < 3.6f
+                ? Vector3.Lerp(ballRoot.position, ballTarget, 1 - Mathf.Exp(-35 * Time.unscaledDeltaTime)) : ballTarget;
+            forceOnlineSnap = false;
             ballGraphic.localPosition = new Vector3(0, b.z / 75 + .15f, 0);
             if (!string.IsNullOrEmpty(b.held)) ballGraphic.localPosition += new Vector3(.75f, .65f, 0);
             ballGraphic.localScale = Vector3.one * 2 * (1 + b.z / 400);
@@ -263,9 +299,12 @@ namespace AnimalFootball
                 var sr = effectPool[i]; sr.enabled = i < Match.effects.Count;
                 if (!sr.enabled) continue; var e = Match.effects[i]; sr.enabled = e.type != "goal"; sr.transform.position = ArenaSimulation.World(e.x, e.y);
                 float size = e.type == "sweep" ? 3.4f : e.type == "burst" ? (1 - e.life) * 3 : (1 - e.life) * 1.5f;
-                sr.transform.localScale = new Vector3(size, size * .65f, 1); sr.color = new Color(1, .94f, .6f, Mathf.Clamp01(e.life * 2));
+                if (e.type == "bump_hit") size *= e.quality == "clean" ? 1.8f : e.quality == "glance" ? .75f : .55f;
+                sr.transform.localScale = new Vector3(size, size * .65f, 1);
+                Color tint = e.type != "bump_hit" ? new Color(1, .94f, .6f) : BumpPresentation.HitColor(e.quality);
+                tint.a = Mathf.Clamp01(e.life * 2); sr.color = tint;
             }
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < Match.players.Count; i++)
             {
                 var p = Match.players[i]; aimPool[i].enabled = aimLines[i].enabled = p.mode == "aim";
                 if (p.mode != "aim") continue;

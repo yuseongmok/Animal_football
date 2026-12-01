@@ -1,0 +1,9 @@
+2026-12-02 궁극기 독립 레이어
+방식: built-in image_gen, 원본 참조 투명 추출
+참조: Design/Goat-Ultimate-Approved-Concept.png
+출력: Assets/AnimalFootball/Resources/Cutins/goat-character.png, goat-title.png
+캐릭터 프롬프트:
+Extract ONLY the exact goat character from the supplied approved concept, as a transparent PNG animation layer. Preserve its exact face, golden eyes with horizontal black rectangular pupils, small goat lips, thin brown contours, cream fur, pink ears, brown horns, head angle and chest silhouette. Remove ALL background soccer field, red banner, borders, lettering, sparks and red speed streaks, including any streaks crossing its chest. Complete the small obscured cream chest areas naturally. Output only this goat head and upper chest, cropped with safe transparent margins around horns and ears. No redesign, no extra legs, no scenery or text, no shadow rectangle. Match reference character faithfully. This will be placed above a separately drawn diagonal banner.
+글자 프롬프트:
+Extract ONLY the Korean title lettering '사탄화' from reference, as isolated transparent PNG. Preserve the exact cream fill, thin dark brown outline, bold slightly italic cartoon typography and upward dynamic tilt. No character, no panel, no red effects, no field, no stars, no other objects or words. Fit all three letters completely in a wide tight composition with small even transparent margins. True alpha transparency including holes inside letters. This is an independent animated title layer for the approved game cut-in. Do not alter spelling or add a background.
+패널 및 속도선: Unity UI mesh로 직접 작성, 하나의 연속 패널.

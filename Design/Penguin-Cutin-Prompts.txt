@@ -1,0 +1,8 @@
+2026-12-02 펭귄 궁극기 캐릭터 레이어
+방식: built-in image_gen, 참조 기반 신규 포즈
+참조: Assets/AnimalFootball/Art/penguin.png
+게임 자산: Assets/AnimalFootball/Resources/Cutins/penguin-character.png
+프롬프트:
+Create a standalone transparent PNG character layer for this exact cute penguin's ultimate ability comic cut-in. Reference is identity guide. Preserve navy-blue rounded penguin body, white face and belly, small orange beak, pink cheeks, thin dark navy outlines, clean restrained cel shading. NEW dedicated confident emperor pose: close-up upper body three-quarter facing right, chin/beak raised a little, narrow determined eyes with simple black pupils, one flipper dramatically pointing forward right and the other swept outward. Cute mischievous confidence, recognizable original penguin, not aggressive realism. Head large relative to body, compact round silhouette, chest visible, no feet required. Match casual 2D goat cut-in clean aesthetic: thin varied outlines, flat restrained 2-3 shade colors, no glossy 3D, no excessive highlights. No crown, no clothes, no weapons, no text, no ice shards, no panel or scenery. All around subject genuinely transparent. Entire head and flippers fit comfortably within margins. This is one independent character layer; effects added separately in Unity.
+글자 이미지 초안은 외곽 광택이 강해 게임에는 사용하지 않았다. 최종 스킬명은 Unity Text 황제펭귄(줄바꿈)슛으로 표시하며 그림과 분리된 모션/외곽선을 적용한다.
+패널/얼음 결정/속도선은 Unity mesh, 분신은 캐릭터 스프라이트를 청색으로 재사용.

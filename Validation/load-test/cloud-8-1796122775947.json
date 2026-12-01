@@ -1,0 +1,119 @@
+{
+  "origin": "https://animal-football-loadtest.ragon--ower.workers.dev",
+  "players": 8,
+  "rooms": 2,
+  "seconds": 210,
+  "fullMatch": true,
+  "startedAt": "2026-12-01T10:56:45.377Z",
+  "errors": [],
+  "metrics": {
+    "registerMs": {
+      "n": 8,
+      "p50": 882.7,
+      "p95": 908,
+      "p99": 908,
+      "max": 908
+    },
+    "setupMs": {
+      "n": 12,
+      "p50": 93.4,
+      "p95": 175.9,
+      "p99": 175.9,
+      "max": 175.9
+    },
+    "loginBurstMs": {
+      "n": 8,
+      "p50": 416,
+      "p95": 441.3,
+      "p99": 441.3,
+      "max": 441.3
+    },
+    "createRoomMs": {
+      "n": 2,
+      "p50": 520.3,
+      "p95": 520.3,
+      "p99": 520.3,
+      "max": 520.3
+    },
+    "joinStartMs": {
+      "n": 8,
+      "p50": 691.3,
+      "p95": 745,
+      "p99": 745,
+      "max": 745
+    },
+    "serverTickMs": {
+      "n": 39376,
+      "p50": 33,
+      "p95": 33,
+      "p99": 33,
+      "max": 33
+    },
+    "stateGapMs": {
+      "n": 39368,
+      "p50": 33,
+      "p95": 34.9,
+      "p99": 37.3,
+      "max": 415.7
+    },
+    "pingMs": {
+      "n": 1276,
+      "p50": 43.8,
+      "p95": 122.7,
+      "p99": 128.7,
+      "max": 164.4
+    },
+    "inputAckMs": {
+      "n": 37998,
+      "p50": 67.7,
+      "p95": 152.1,
+      "p99": 155.3,
+      "max": 475.7
+    }
+  },
+  "coverage": {
+    "animals": [
+      "rabbit",
+      "giraffe",
+      "penguin",
+      "goat"
+    ],
+    "ultimates": [
+      "goat",
+      "giraffe",
+      "penguin",
+      "rabbit"
+    ],
+    "modes": [
+      "dash",
+      "charge",
+      "slide",
+      "headbutt",
+      "ram",
+      "satan",
+      "spin",
+      "aim"
+    ],
+    "effects": [
+      "arc",
+      "bump_hit",
+      "goal",
+      "hit",
+      "sweep",
+      "burst"
+    ]
+  },
+  "activeSeconds": 168,
+  "pass": true,
+  "generatorLoopMs": {
+    "p95": 21.9,
+    "max": 25.7
+  },
+  "started": 8,
+  "maxActive": 8,
+  "results": 8,
+  "unexpectedCloses": 0,
+  "stateMismatches": 0,
+  "receivedMiB": 92.6,
+  "wallSeconds": 171
+}

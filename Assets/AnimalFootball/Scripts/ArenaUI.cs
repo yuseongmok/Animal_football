@@ -21,17 +21,20 @@ namespace AnimalFootball
         ArenaController arena;
         float noticeUntil;
         bool requestBusy;
-        public bool BlocksInput => onlinePanel.activeSelf || shopPanel.activeSelf || helpPanel.activeSelf || resultPanel.activeSelf;
+        public string AuthStatus { get; private set; } = "아이디와 비밀번호를 입력해주세요.";
+        public string selectedMode = "duel";
+        public bool ControlsOpen { get; set; }
+        public bool BlocksInput => ControlsOpen || onlinePanel.activeSelf || shopPanel.activeSelf || helpPanel.activeSelf || resultPanel.activeSelf;
 
         public void Bind(ArenaController controller)
         {
             arena = controller;
             if (Application.isPlaying && cutin.GetComponent<UltimateCutinFX>() == null) cutin.AddComponent<UltimateCutinFX>();
             for (int i = 0; i < animalButtons.Length; i++) { int captured = i; animalButtons[i].onClick.AddListener(() => arena.SelectAnimal(captured)); }
-            practice.onClick.AddListener(() => arena.StartMatch(ArenaMode.Practice));
+            practice.onClick.AddListener(() => GetComponent<OptionalTutorial>().OpenPractice());
             motionLab.onClick.AddListener(() => arena.StartMatch(ArenaMode.MotionLab));
             localVersus.onClick.AddListener(() => arena.StartMatch(ArenaMode.LocalVersus));
-            online.onClick.AddListener(() => { onlinePanel.SetActive(true); UpdateAccount(); });
+            online.onClick.AddListener(() => GetComponent<MatchmakingUI>().QuickMatch());
             back.onClick.AddListener(arena.Home); charge.onClick.AddListener(arena.Charge); bringBall.onClick.AddListener(arena.BringBall);
             help.onClick.AddListener(() => helpPanel.SetActive(true)); helpClose.onClick.AddListener(() => helpPanel.SetActive(false));
             accountClose.onClick.AddListener(() => { onlinePanel.SetActive(false); if (arena.Mode == ArenaMode.Lobby) arena.network.Disconnect(); });
@@ -39,7 +42,7 @@ namespace AnimalFootball
             createRoom.onClick.AddListener(() =>
             {
                 if (requestBusy) return; requestBusy = true;
-                arena.network.CreateRoom(response => { requestBusy = false; if (Error(response)) return; room.text = response.code; arena.Connect(response.code); });
+                arena.network.CreateRoom(response => { requestBusy = false; if (Error(response)) return; room.text = response.code; arena.Connect(response.code); }, selectedMode);
             });
             joinRoom.onClick.AddListener(() => arena.Connect(room.text));
             logout.onClick.AddListener(() => arena.network.Logout(response => { if (!Error(response)) { password.text = ""; UpdateAccount(); } }));
@@ -50,6 +53,11 @@ namespace AnimalFootball
             resultHome.onClick.AddListener(arena.Home);
             dash.arena = bump.arena = skill.arena = ultimate.arena = arena;
             UpdateSelection(); UpdateAccount();
+            FourPlayerPresentation.BuildModePicker(this, arena);
+            gameObject.AddComponent<IdentityAndMatchIntro>().Build(arena);
+            gameObject.AddComponent<MobileCombatUI>().Build(arena);
+            gameObject.AddComponent<RoundResults>().Build(arena);
+            gameObject.AddComponent<OptionalTutorial>().Build(arena);
         }
         bool Error(ApiResult result)
         {
@@ -58,10 +66,10 @@ namespace AnimalFootball
         }
         void Login(bool creating)
         {
-            if (requestBusy) return; requestBusy = true; login.interactable = register.interactable = false; onlineStatus.text = creating ? "계정을 만드는 중…" : "로그인 중…";
+            if (requestBusy) return; requestBusy = true; login.interactable = register.interactable = false; AuthStatus = onlineStatus.text = creating ? "계정을 만드는 중…" : "로그인 중…";
             arena.network.Login(username.text, password.text, creating, result =>
             {
-                requestBusy = false; login.interactable = register.interactable = true; if (Error(result)) return; password.text = ""; UpdateAccount();
+                requestBusy = false; login.interactable = register.interactable = true; if (Error(result)) { AuthStatus = result.error; return; } password.text = ""; AuthStatus = "아이디와 비밀번호를 입력해주세요."; UpdateAccount();
                 onlineStatus.text = "로그인 완료! 방을 만들거나 코드를 입력하세요.";
                 arena.network.Track("load", Mathf.RoundToInt(Time.realtimeSinceStartup * 1000).ToString());
             });
@@ -103,7 +111,7 @@ namespace AnimalFootball
             {
                 0 => "뿔을 뒤로 젖혔다가 강하게 들이받아요.\n사탄화하면 맵 끝까지 직선으로 돌진해요.",
                 1 => "날개를 펼치고 배로 미끄러져요.\n회전하는 얼음 펭귄 두 마리가 얼음 길을 만들어요.",
-                2 => "몸을 낮추며 연속으로 세 번 대쉬해요.\n쩜프킥은 표시된 원 안에서 조준한 뒤 다시 R!",
+                2 => "대쉬 버튼으로 세 번! 모두 쓰면 9초 후 충전돼요.\n쩜프킥은 표시된 원 안에서 조준한 뒤 다시 R!",
                 _ => "목을 크게 휘둘러 넓은 범위를 쳐내요.\n궁극기는 목과 다리를 펼쳐 회전하며 전진해요."
             };
             bool owned = i < 2 || (arena.network.Profile?.unlocked != null && Array.IndexOf(arena.network.Profile.unlocked, AnimalInfo.Ids[i]) >= 0);
@@ -126,25 +134,33 @@ namespace AnimalFootball
             controlsHint.text = mode == ArenaMode.LocalVersus ? "P1  WASD · Q / SPACE / E / R     |     P2  방향키 · J / K / L / U" : "이동 WASD / 방향키     박치기 Q     대쉬 SPACE     스킬 E     궁극기 R";
         }
         public void SetRoom(string code) { onlineStatus.text = "방 코드  " + code + "\n친구가 같은 코드를 입력하면 시작합니다."; }
+        public void SetWaiting(NetworkEnvelope message)
+        {
+            string text = FourPlayerPresentation.ModeName(message.mode) + " · 방 " + message.code + " · " + message.count + "/" + message.capacity + "명\n";
+            if (message.roster != null) foreach (var p in message.roster) text += FourPlayerPresentation.SeatName(message.mode, p.side) + " " + p.name + "  ";
+            onlineStatus.supportRichText = false; onlineStatus.text = text + "\n모두 입장하면 자동으로 시작합니다.";
+        }
         public void Notify(string message, float seconds = 4) { status.text = message; noticeUntil = Time.unscaledTime + seconds; }
         public void UpdateHud(MatchState match, AnimalView[] players)
         {
             if (Time.unscaledTime > noticeUntil) status.text = "";
             portraitWarning.SetActive(Screen.height > Screen.width && arena.InMatch);
             if (!arena.InMatch) return;
-            score.text = match.score[0] + "   :   " + match.score[1];
+            score.text = match.mode == "royale" ? "서" + match.score[0] + " 동" + match.score[1] + " 북" + match.score[2] + " 남" + match.score[3] : match.score[0] + "   :   " + match.score[1];
+            score.fontSize = match.mode == "royale" ? 23 : 36; score.verticalOverflow = VerticalWrapMode.Overflow;
             int seconds = Mathf.CeilToInt(match.remaining); timer.text = arena.Mode == ArenaMode.MotionLab ? "연습" : (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00");
             var p = match.players[arena.LocalSide];
             if (skill.icon != null) skill.icon.sprite = portraits[AnimalInfo.Index(p.animal)];
             if (ultimate.icon != null) ultimate.icon.sprite = portraits[AnimalInfo.Index(p.animal)];
-            bool touch = Application.isMobilePlatform;
+            bool touch = GetComponent<MobileCombatUI>()?.Compact ?? Application.isMobilePlatform;
             controlsHint.gameObject.SetActive(!touch);
-            dash.Show(p.cd.dash / 3, p.cd.dash > 0 ? p.cd.dash.ToString("0.0") : touch ? "" : "SPACE");
+            bool rabbit = p.animal == "rabbit"; skill.displayOnly = rabbit;
+            dash.Show(p.cd.dash / (rabbit ? (p.charges > 0 ? .24f : 9) : 3), rabbit ? (p.charges > 0 ? p.charges + "/3" : p.cd.skill.ToString("0.0")) : p.cd.dash > 0 ? p.cd.dash.ToString("0.0") : touch ? "" : "SPACE");
             bump.Show(p.mode == "charge" ? p.bumpCharge : p.cd.bump / .65f, p.mode == "charge" ? Mathf.RoundToInt(p.bumpCharge * 100) + "%" : touch ? "길게 누르기" : "Q 길게");
-            skill.Show(p.cd.skill / AnimalInfo.Cooldowns[AnimalInfo.Index(p.animal)], p.charges > 0 ? "연속 " + p.charges + "회" : AnimalInfo.Skills[AnimalInfo.Index(p.animal)]);
+            skill.Show(p.cd.skill / AnimalInfo.Cooldowns[AnimalInfo.Index(p.animal)], rabbit ? (p.cd.skill > 0 ? p.cd.skill.ToString("0.0") + "초" : "준비") : touch ? (p.cd.skill > 0 ? p.cd.skill.ToString("0.0") : "") : AnimalInfo.Skills[AnimalInfo.Index(p.animal)]);
             ultimate.Show(p.mode == "aim" ? 0 : 1 - p.energy / 100, p.mode == "aim" ? "다시 눌러 발사" : p.energy >= 100 ? "READY!" : Mathf.FloorToInt(p.energy) + "%");
             motionLabel.text = arena.Mode == ArenaMode.MotionLab ? "현재 모션: " + players[0].CurrentMotion + "  ·  로비에서 동물을 바꿔 체험하세요" : "";
-            if (p.mode == "aim") status.text = "원 안에서 착지 지점 지정 · R 또는 궁극기로 발사";
+            if (p.mode == "aim") status.text = touch ? "원 안에서 위치 지정 · 궁극기로 발사" : "원 안에서 착지 지점 지정 · R 또는 궁극기로 발사";
             status.rectTransform.anchoredPosition = new Vector2(0, p.mode == "aim" ? 210 : -320);
             bool show = match.freeze > 0 && match.cutin != null;
             cutin.SetActive(show);
@@ -156,9 +172,11 @@ namespace AnimalFootball
         public void ShowResult(int winner, int[] scores, int reward, bool onlineMatch)
         {
             resultPanel.SetActive(true); cutin.SetActive(false);
-            resultTitle.text = winner == -1 ? "무승부!" : winner == arena.LocalSide ? "우리 팀의 승리!" : "다음 판은 우리 차례!";
+            resultTitle.text = winner == -1 ? "무승부!" : winner == (arena.Match.mode == "teams" ? arena.LocalSide % 2 : arena.LocalSide) ? "우리 팀의 승리!" : "다음 판은 우리 차례!";
             resultScore.text = scores[0] + " : " + scores[1]; resultReward.text = onlineMatch ? "경기 보상 +" + reward + " C" : "연습 경기 · 온라인 대전에서 코인을 모아요";
             arena.GetComponent<MatchPresentation>()?.Result(winner, reward, onlineMatch);
+            arena.GetComponent<FourPlayerPresentation>()?.ShowRanking();
+            GetComponent<RoundResults>()?.Show(winner,reward,onlineMatch);
         }
     }
 }

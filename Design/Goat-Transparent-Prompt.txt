@@ -1,0 +1,7 @@
+투명 컷인 제작 기록
+2026-12-01
+방식: built-in image_gen, background-extraction
+입력: Design/Goat-Ultimate-Approved-Concept.png
+출력: Assets/AnimalFootball/Resources/Cutins/goat-approved.png
+최종 프롬프트:
+Precise background extraction of this approved game cut-in image. Remove ONLY all the green soccer field, white soccer field markings, goals, trees and foliage behind the diagonal banner and behind the goat horns. Make those removed areas genuinely transparent alpha. Retain exactly the cream goat head, horns, ears, chest, thin brown outlines, golden eyes with black horizontal pupils, small goat mouth; retain exactly the crimson diagonal banner, its cream border, red streaks, spark stars, and Korean text 사탄화. Preserve their original positions, proportions, colors, style, canvas aspect and layout. The goat horns extending above banner must remain opaque; spaces around them transparent. Do not redraw, redesign, add any background, checkerboard pixels, shadow rectangle, grass or field. Output is a transparent PNG overlay for placing above the LIVE game screen. The entire green field outside the banner must be transparent, while the diagonal banner remains solid.

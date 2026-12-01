@@ -1,0 +1,8 @@
+Mode: built-in image_gen; transparent_background=true.
+References: Assets/AnimalFootball/Art/penguin.png and giraffe.png.
+
+Penguin prompt:
+Create ONE isolated full-body game sprite, exact cute penguin character from reference with dark navy thick outlines, white face/belly, orange feet/beak, blush. A TRANSITION crouch between standing and belly sliding: side three-quarter view facing RIGHT, both feet planted under its rear, knees crouched, body leaning forward at 40 degrees, belly just above ground, head raised, flippers out for balance. NOT lying flat and NOT rotated standing art. Flat simple clean casual game illustration. Actual transparent background, no shadow, glow, text or effects. Square canvas, whole character centered, 15% margins. This crouch also serves pushing up to stand.
+
+Giraffe prompt:
+ONE transition pose game sprite of exact cute giraffe in reference. Keep pale golden coat brown polygon patches thick dark brown outlines friendly face two ossicones. Crouching LOW on four bent knees, belly hovering just above ground, long neck reaching forward horizontally to RIGHT but head slightly raised. All four legs visibly folded beneath and out beside body ready to spread flat, NOT standing and NOT already fully sprawled. Elevated three-quarter top-down perspective. Fits transition from upright to belly-down spin and reverse rising. Simple flat colors minimal shading. Fully isolated actual transparent background with NO shadow glow haze grass text or motion effects. Whole body centered with padding, landscape canvas.

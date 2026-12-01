@@ -106,6 +106,17 @@ namespace AnimalFootball.Editor
                 settings.spriteAlignment = (int)SpriteAlignment.Center; settings.spritePivot = new Vector2(.5f, .5f);
                 var part = Array.Find(parts, p => p.name == name);
                 if (part != null) { settings.spriteAlignment = (int)SpriteAlignment.Custom; settings.spritePivot = new Vector2(part.pivot[0], part.pivot[1]); }
+                if (name.EndsWith("-pose"))
+                {
+                    importer.maxTextureSize = 512; settings.spritePixelsPerUnit = name.StartsWith("giraffe") ? 450 : 500;
+                    settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                    settings.spritePivot = name.StartsWith("giraffe") ? new Vector2(.36f, .47f) : new Vector2(.5f, .45f);
+                    if (name.EndsWith("-transition-pose"))
+                    {
+                        settings.spritePixelsPerUnit = name.StartsWith("giraffe") ? 470 : 550;
+                        settings.spritePivot = name.StartsWith("giraffe") ? new Vector2(.36f, .40f) : new Vector2(.5f, .32f);
+                    }
+                }
                 importer.SetTextureSettings(settings); importer.SaveAndReimport();
             }
         }
@@ -117,6 +128,13 @@ namespace AnimalFootball.Editor
             view.teamRing = MakeSprite("Team ring", root.transform, ring, new Vector3(0, -.04f), -9); view.teamRing.transform.localScale = new Vector3(.64f, .23f, 1); view.teamRing.color = new Color(.6f, 1, .8f, .9f);
             view.aura = MakeSprite("Ultimate aura", root.transform, ring, new Vector3(0, .1f), -8); view.aura.enabled = false;
             view.facing = Child("Facing", root.transform);
+            if (animal == AnimalKind.Penguin || animal == AnimalKind.Giraffe)
+            {
+                view.groundPose = MakeSprite("Dedicated prone pose", root.transform, Sprite(id + (animal == AnimalKind.Penguin ? "-slide-pose" : "-spin-pose")), Vector3.zero, 6);
+                view.groundPose.enabled = false;
+                view.transitionPose = MakeSprite("Crouch and rise pose", root.transform, Sprite(id + "-transition-pose"), Vector3.zero, 7);
+                view.transitionPose.enabled = false;
+            }
             var plane = animal == AnimalKind.Giraffe || animal == AnimalKind.Penguin ? Child("Ground plane", view.facing) : view.facing;
             var motion = Child("Motion", plane);
             var bones = new Dictionary<string, Transform>();
@@ -362,6 +380,14 @@ namespace AnimalFootball.Editor
         static Transform Child(string name, Transform parent)
         {
             var go = new GameObject(name); if (parent != null) go.transform.SetParent(parent, false); return go.transform;
+        }
+        [MenuItem("Animal Football/Rebuild Dedicated Ground Poses")]
+        public static void RebuildGroundPoses()
+        {
+            AssetDatabase.Refresh();
+            parts = JsonUtility.FromJson<RigManifest>("{\"items\":" + File.ReadAllText(Root + "/Art/rig-manifest.json") + "}").items;
+            ImportArt(); material = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/SpriteUnlit.mat"); circle = Sprite("circle"); ring = Sprite("ring");
+            BuildAnimal(AnimalKind.Penguin); BuildAnimal(AnimalKind.Giraffe); AssetDatabase.SaveAssets();
         }
         static Sprite Sprite(string name) { return AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/" + name + ".png"); }
         static SpriteRenderer MakeSprite(string name, Transform parent, Sprite sprite, Vector3 position, int order)

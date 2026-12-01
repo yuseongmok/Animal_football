@@ -6,14 +6,14 @@ namespace AnimalFootball
     public sealed class GoatPolish : MonoBehaviour
     {
         ArenaController arena;
-        readonly AnimalView[] views = new AnimalView[2];
-        readonly Transform[] heads = new Transform[2], bodies = new Transform[2], paws = new Transform[2];
-        readonly SpriteRenderer[][] parts = new SpriteRenderer[2][];
-        readonly SpriteRenderer[] eyes = new SpriteRenderer[4], particles = new SpriteRenderer[40], echoes = new SpriteRenderer[8];
+        readonly AnimalView[] views = new AnimalView[4];
+        readonly Transform[] heads = new Transform[4], bodies = new Transform[4], paws = new Transform[4];
+        readonly SpriteRenderer[][] parts = new SpriteRenderer[4][];
+        readonly SpriteRenderer[] eyes = new SpriteRenderer[8], particles = new SpriteRenderer[40], echoes = new SpriteRenderer[8];
         readonly Vector3[] velocity = new Vector3[40];
         readonly float[] life = new float[40], duration = new float[40], size = new float[40], echoLife = new float[8];
-        readonly float[] spawn = new float[2], previousStun = new float[2], flash = new float[2];
-        readonly string[] previousMode = new string[2];
+        readonly float[] spawn = new float[4], previousStun = new float[4], flash = new float[4];
+        readonly string[] previousMode = new string[4];
         int particleCursor, echoCursor;
         float previousClock;
         void Awake()
@@ -52,11 +52,12 @@ namespace AnimalFootball
             if (!playing || match.clock < previousClock)
             {
                 System.Array.Clear(life, 0, life.Length); System.Array.Clear(echoLife, 0, echoLife.Length);
-                for (int i = 0; i < 2; i++) { spawn[i] = flash[i] = 0; previousMode[i] = ""; previousStun[i] = 0; }
+                for (int i = 0; i < 4; i++) { spawn[i] = flash[i] = 0; previousMode[i] = ""; previousStun[i] = 0; }
             }
             previousClock = match.clock;
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < 4; i++)
             {
+                if (i >= match.players.Count) { eyes[i * 2].enabled = eyes[i * 2 + 1].enabled = false; continue; }
                 var view = arena.scenePlayers[i];
                 if (views[i] != view) Bind(i, view);
                 eyes[i * 2].enabled = eyes[i * 2 + 1].enabled = false;

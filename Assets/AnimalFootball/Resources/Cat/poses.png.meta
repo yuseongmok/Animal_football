@@ -1,0 +1,374 @@
+fileFormatVersion: 2
+guid: 6b5901a5afdfb374ca4a94159b31bdc9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4597420016675803119
+    second: poses_0
+  - first:
+      213: 3670290726506685596
+    second: poses_1
+  - first:
+      213: 146533546788488589
+    second: poses_2
+  - first:
+      213: 5515846339038471425
+    second: poses_3
+  - first:
+      213: 3482482879155962473
+    second: poses_4
+  - first:
+      213: -7071211512157296922
+    second: poses_5
+  - first:
+      213: 2034495264124033680
+    second: poses_6
+  - first:
+      213: 5205525323888288345
+    second: poses_7
+  - first:
+      213: 4328734978537511558
+    second: poses_8
+  - first:
+      213: 5211589386608924564
+    second: poses_9
+  - first:
+      213: -2117619573359314009
+    second: poses_10
+  - first:
+      213: 921920939852870784
+    second: poses_11
+  - first:
+      213: -5001657689492638081
+    second: poses_12
+  - first:
+      213: -4469581611299452413
+    second: poses_13
+  - first:
+      213: 7551290274135473401
+    second: poses_14
+  - first:
+      213: 7986030843026737680
+    second: poses_15
+  - first:
+      213: 4588163512212349177
+    second: poses_16
+  - first:
+      213: -7122518711056724427
+    second: poses_17
+  - first:
+      213: -6271214799859866877
+    second: poses_18
+  - first:
+      213: 9132011833465160042
+    second: poses_19
+  - first:
+      213: 5929403904845418617
+    second: poses_20
+  - first:
+      213: -2475127293812729949
+    second: poses_21
+  - first:
+      213: 4672405960088374916
+    second: cat-idle
+  - first:
+      213: -4228645222295395931
+    second: cat-crouch
+  - first:
+      213: 3039446492516640541
+    second: cat-pounce
+  - first:
+      213: 1345440274806690395
+    second: cat-punch-left
+  - first:
+      213: -4202490836928982724
+    second: cat-punch-right
+  - first:
+      213: -166140127922300557
+    second: cat-finish
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 182.85715
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cat-idle
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.55, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e4c791778b7d040800000000000000
+      internalID: 4672405960088374916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-crouch
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.55, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a12eeb1395d055c0800000000000000
+      internalID: -4228645222295395931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-pounce
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.55, y: 0.19}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17e2443b784e2a20800000000000000
+      internalID: 3039446492516640541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-punch-left
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.55, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b525b5e2dc6fba210800000000000000
+      internalID: 1345440274806690395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-punch-right
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.55, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31930d79d0cda5c0800000000000000
+      internalID: -4202490836928982724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-finish
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.55, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379d0441f60c1bdf0800000000000000
+      internalID: -166140127922300557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cat-crouch: -4228645222295395931
+      cat-finish: -166140127922300557
+      cat-idle: 4672405960088374916
+      cat-pounce: 3039446492516640541
+      cat-punch-left: 1345440274806690395
+      cat-punch-right: -4202490836928982724
+      poses_0: -4597420016675803119
+      poses_1: 3670290726506685596
+      poses_10: -2117619573359314009
+      poses_11: 921920939852870784
+      poses_12: -5001657689492638081
+      poses_13: -4469581611299452413
+      poses_14: 7551290274135473401
+      poses_15: 7986030843026737680
+      poses_16: 4588163512212349177
+      poses_17: -7122518711056724427
+      poses_18: -6271214799859866877
+      poses_19: 9132011833465160042
+      poses_2: 146533546788488589
+      poses_20: 5929403904845418617
+      poses_21: -2475127293812729949
+      poses_3: 5515846339038471425
+      poses_4: 3482482879155962473
+      poses_5: -7071211512157296922
+      poses_6: 2034495264124033680
+      poses_7: 5205525323888288345
+      poses_8: 4328734978537511558
+      poses_9: 5211589386608924564
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

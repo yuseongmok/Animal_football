@@ -9,7 +9,7 @@ namespace AnimalFootball
     {
         ArenaController arena; ArenaFrontEnd front; ArenaUI ui;
         RectTransform root; GameObject picker, extras; Sprite rounded, pill; Image avatar;
-        Text record; readonly Text[] ownership=new Text[4];
+        Text record; readonly Text[] ownership=new Text[AnimalInfo.Ids.Length];
         bool built; RectTransform ball, pennantA, pennantB;
         static readonly Color Ink=new Color(.23f,.13f,.07f), Cream=new Color(1,.96f,.83f), Gold=new Color(1,.79f,.12f);
         void Start(){Build(GetComponent<ArenaController>());}
@@ -106,11 +106,11 @@ namespace AnimalFootball
         }
         void BuildPicker()
         {
-            picker=Modal("선수 선택",new Vector2(1020,430),out var card);front.selection=new Image[4];
-            for(int i=0;i<4;i++){
-                int index=i;var b=Button(card,"",new Vector2(-360+i*240,-15),new Vector2(220,260),()=>{front.Select(index);Refresh();},24);front.selection[i]=b.GetComponent<Image>();
-                Picture(b.transform,"Portrait",ui.portraits[i],new Vector2(0,35),new Vector2(150,150));
-                Text(b.transform,AnimalInfo.Names[i],28,new Vector2(0,-61),new Vector2(200,40));ownership[i]=Text(b.transform,"",18,new Vector2(0,-100),new Vector2(200,35));
+            picker=Modal("선수 선택",new Vector2(1100,430),out var card);front.selection=new Image[AnimalInfo.Ids.Length];
+            for(int i=0;i<AnimalInfo.Ids.Length;i++){
+                int index=i;var b=Button(card,"",new Vector2((i-(AnimalInfo.Ids.Length-1)*.5f)*80,-15),new Vector2(74,260),()=>{front.Select(index);Refresh();},24);front.selection[i]=b.GetComponent<Image>();
+                Picture(b.transform,"Portrait",ui.portraits[i],new Vector2(0,35),new Vector2(78,135));
+                Text(b.transform,AnimalInfo.Names[i],24,new Vector2(0,-61),new Vector2(130,40));ownership[i]=Text(b.transform,"",14,new Vector2(0,-100),new Vector2(80,35));
             }
             Text(card,"미보유 선수는 상점에서 해금할 수 있어요",20,new Vector2(0,-177),new Vector2(800,38));
         }
@@ -121,13 +121,13 @@ namespace AnimalFootball
             Button(card,"스킬 · 모션 자유 연습",new Vector2(0,-35),new Vector2(560,85),()=>{extras.SetActive(false);arena.StartMatch(ArenaMode.MotionLab);},29);
             Button(card,"매칭 연출 미리보기",new Vector2(0,-135),new Vector2(560,85),()=>{extras.SetActive(false);ui.GetComponent<IdentityAndMatchIntro>().ShowPreview("teams");},29);
         }
-        void Cycle(int direction){front.Select(((int)arena.selectedAnimal+direction+4)%4);Refresh();}
+        void Cycle(int direction){front.Select(((int)arena.selectedAnimal+direction+AnimalInfo.Ids.Length)%AnimalInfo.Ids.Length);Refresh();}
         void Refresh()
         {
             front.Refresh();var p=arena.network.Profile;
             front.identity.text=p?.name??"나의 라커룸";record.text=p==null?"선수 프로필":p.played+"전 · "+p.wins+"승";
             front.balance.text=(p?.coins??0).ToString("N0");avatar.sprite=ui.portraits[(int)arena.selectedAnimal];
-            for(int i=0;i<4;i++)ownership[i].text=p?.unlocked!=null&&Array.IndexOf(p.unlocked,AnimalInfo.Ids[i])>=0?((int)arena.selectedAnimal==i?"선택 중":"보유"):i<2?"기본 선수":i==2?"해금 · 300 C":"해금 · 450 C";
+            for(int i=0;i<AnimalInfo.Ids.Length;i++)ownership[i].text=p?.unlocked!=null&&Array.IndexOf(p.unlocked,AnimalInfo.Ids[i])>=0?((int)arena.selectedAnimal==i?"선택 중":"보유"):i<2?"기본 선수":"해금 · "+AnimalInfo.Costs[i]+" C";
         }
         float refreshAt;
         static Sprite Round(int radius)

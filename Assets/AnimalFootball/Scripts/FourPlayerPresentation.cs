@@ -70,7 +70,7 @@ namespace AnimalFootball
             standings.gameObject.SetActive(royale); standings.text = "내 골대: " + SeatName(m.mode, arena.LocalSide) + " · 득점 / 실점";
             for (int i = 0; i < 4; i++)
             {
-                bool visible = arena.InMatch && i < m.players.Count && !m.players[i].forfeited;
+                bool visible = arena.InMatch && i < m.players.Count && !FoxView.Hidden(m,m.players[i],arena.LocalSide) && !m.players[i].forfeited && !m.players.Exists(owner=>owner.animal=="trex"&&owner.mode=="mawhold"&&owner.id==m.players[i].grabbedBy);
                 names[i].gameObject.SetActive(visible); goalNames[i].gameObject.SetActive(arena.InMatch && (i < 2 || royale));
                 goals[i].color = PlayerColor(m.mode, i);
                 goalNames[i].text = GoalLabel(m, i, arena.LocalSide); goalNames[i].color = PlayerColor(m.mode, i);

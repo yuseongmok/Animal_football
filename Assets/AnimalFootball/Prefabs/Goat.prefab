@@ -507,6 +507,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalFootball.AnimalView
   kind: 0
   facing: {fileID: 2118282833440397934}
+  groundPose: {fileID: 0}
+  transitionPose: {fileID: 0}
   animator: {fileID: 5440233810541020490}
   teamRing: {fileID: 1406015652213667317}
   aura: {fileID: 969259050212718159}

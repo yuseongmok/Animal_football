@@ -1,0 +1,1300 @@
+fileFormatVersion: 2
+guid: 71ee42fdbda464040a38938eb3aa4b67
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9198438054416458578
+    second: turtle-character_0
+  - first:
+      213: 7736693299587881135
+    second: turtle-character_1
+  - first:
+      213: -3488724784807367282
+    second: turtle-character_2
+  - first:
+      213: -9081823620137718550
+    second: turtle-character_3
+  - first:
+      213: 8465192110408645722
+    second: turtle-character_4
+  - first:
+      213: 3620310475451082702
+    second: turtle-character_5
+  - first:
+      213: -1281709041002435039
+    second: turtle-character_6
+  - first:
+      213: -4929162746441461167
+    second: turtle-character_7
+  - first:
+      213: 2661707576607081783
+    second: turtle-character_8
+  - first:
+      213: -560287392965809927
+    second: turtle-character_9
+  - first:
+      213: -3180641605272608956
+    second: turtle-character_10
+  - first:
+      213: -2649807544014994477
+    second: turtle-character_11
+  - first:
+      213: 8953157073284705508
+    second: turtle-character_12
+  - first:
+      213: -8230857096602251463
+    second: turtle-character_13
+  - first:
+      213: 2825824299609155297
+    second: turtle-character_14
+  - first:
+      213: 249564937135886817
+    second: turtle-character_15
+  - first:
+      213: 7086533348813275678
+    second: turtle-character_16
+  - first:
+      213: 6525894050617709366
+    second: turtle-character_17
+  - first:
+      213: -8221330406932148397
+    second: turtle-character_18
+  - first:
+      213: 6896324885324075749
+    second: turtle-character_19
+  - first:
+      213: 7691492362307927755
+    second: turtle-character_20
+  - first:
+      213: -1910840995731992897
+    second: turtle-character_21
+  - first:
+      213: 2730296227257818967
+    second: turtle-character_22
+  - first:
+      213: 7924666319180688596
+    second: turtle-character_23
+  - first:
+      213: -2954546725717163195
+    second: turtle-character_24
+  - first:
+      213: 3184526686554437662
+    second: turtle-character_25
+  - first:
+      213: 3424313097131899245
+    second: turtle-character_26
+  - first:
+      213: 8763600887165981066
+    second: turtle-character_27
+  - first:
+      213: -879475622220964320
+    second: turtle-character_28
+  - first:
+      213: 8243090104975736262
+    second: turtle-character_29
+  - first:
+      213: 825251147819344820
+    second: turtle-character_30
+  - first:
+      213: -219729350843933393
+    second: turtle-character_31
+  - first:
+      213: -6276130480990420714
+    second: turtle-character_32
+  - first:
+      213: 3658982123554210402
+    second: turtle-character_33
+  - first:
+      213: 549692966994110741
+    second: turtle-character_34
+  - first:
+      213: -3421509479337591472
+    second: turtle-character_35
+  - first:
+      213: 518255966480767788
+    second: turtle-character_36
+  - first:
+      213: 1428802063452592944
+    second: turtle-character_37
+  - first:
+      213: 6389453466353946516
+    second: turtle-character_38
+  - first:
+      213: 1408323260403175325
+    second: turtle-character_39
+  - first:
+      213: 7554405453077273572
+    second: turtle-character_40
+  - first:
+      213: 4721564680086357017
+    second: turtle-character_41
+  - first:
+      213: 5526431433347356380
+    second: turtle-character_42
+  - first:
+      213: 3077726946531852465
+    second: turtle-character_43
+  - first:
+      213: 5631911165187137969
+    second: turtle-character_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: turtle-character_0
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 1130
+        width: 150
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253ade1dcaa67af70800000000000000
+      internalID: 9198438054416458578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_1
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 1132
+        width: 186
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa89412b0914e5b60800000000000000
+      internalID: 7736693299587881135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_2
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 1102
+        width: 67
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8da472da4f859fc0800000000000000
+      internalID: -3488724784807367282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_3
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 25
+        width: 679
+        height: 1097
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aec60f8f881e6f180800000000000000
+      internalID: -9081823620137718550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_4
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 1092
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5cb858bf576a7570800000000000000
+      internalID: 8465192110408645722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_5
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 1080
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec723e9323ded3230800000000000000
+      internalID: 3620310475451082702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_6
+      rect:
+        serializedVersion: 2
+        x: 1138
+        y: 1066
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ea4a10b64763ee0800000000000000
+      internalID: -1281709041002435039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_7
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 1077
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15294421998189bb0800000000000000
+      internalID: -4929162746441461167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_8
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 953
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73581a740f840f420800000000000000
+      internalID: 2661707576607081783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_9
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 893
+        width: 94
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f8a42aa5957938f0800000000000000
+      internalID: -560287392965809927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_10
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 931
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44fd5efcf471cd3d0800000000000000
+      internalID: -3180641605272608956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_11
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 835
+        width: 86
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d306d7f31ef93bd0800000000000000
+      internalID: -2649807544014994477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_12
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 929
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec296b1ce0004c70800000000000000
+      internalID: 8953157073284705508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_13
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 915
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f0500641f16cd80800000000000000
+      internalID: -8230857096602251463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_14
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 869
+        width: 92
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e6eed78a38573720800000000000000
+      internalID: 2825824299609155297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_15
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 869
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e19062fcf1a67300800000000000000
+      internalID: 249564937135886817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_16
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 805
+        width: 85
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1289f0e88c685260800000000000000
+      internalID: 7086533348813275678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_17
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 855
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63357e83012a09a50800000000000000
+      internalID: 6525894050617709366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_18
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 851
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f01b9ad87f7ed80800000000000000
+      internalID: -8221330406932148397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_19
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 831
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e29d65e1faa4bf50800000000000000
+      internalID: 6896324885324075749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 643
+        height: 830
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce7eff5d8badba60800000000000000
+      internalID: 7691492362307927755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 793
+        width: 5
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe042b0d345b75e0800000000000000
+      internalID: -1910840995731992897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_22
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 648
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f9a45f3f5f3e520800000000000000
+      internalID: 2730296227257818967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_23
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 618
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc6446d7021afd60800000000000000
+      internalID: 7924666319180688596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_24
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 527
+        width: 41
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543c55528675ff6d0800000000000000
+      internalID: -2954546725717163195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_25
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 496
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1834d92626b13c20800000000000000
+      internalID: 3184526686554437662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_26
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 521
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69b34a7e9a958f20800000000000000
+      internalID: 3424313097131899245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_27
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 495
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8193d843909e9970800000000000000
+      internalID: 8763600887165981066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_28
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 505
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e57ecc4997bc3f0800000000000000
+      internalID: -879475622220964320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_29
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 511
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cdbd96d6c6556270800000000000000
+      internalID: 8243090104975736262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_30
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 481
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3614ceb81e37b00800000000000000
+      internalID: 825251147819344820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_31
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 441
+        width: 73
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d5830d15d53fcf0800000000000000
+      internalID: -219729350843933393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_32
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 484
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61180947494b6e8a0800000000000000
+      internalID: -6276130480990420714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_33
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 473
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26204f1fad057c230800000000000000
+      internalID: 3658982123554210402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_34
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 449
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519e63157d6e0a700800000000000000
+      internalID: 549692966994110741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_35
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 449
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d7378a14b5480d0800000000000000
+      internalID: -3421509479337591472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_36
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 451
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b10d04e07313700800000000000000
+      internalID: 518255966480767788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_37
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 369
+        width: 48
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03bdf6618ef14d310800000000000000
+      internalID: 1428802063452592944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_38
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 423
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49f4aea2316eba850800000000000000
+      internalID: 6389453466353946516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_39
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 433
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f40413b8e5b8310800000000000000
+      internalID: 1408323260403175325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_40
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 374
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ebd1ff0cb3a6d860800000000000000
+      internalID: 7554405453077273572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_41
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 248
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91404948f0e568140800000000000000
+      internalID: 4721564680086357017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_42
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 249
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6d83cbb14d1bc40800000000000000
+      internalID: 5526431433347356380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_43
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 49
+        width: 25
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b0cda3f95846ba20800000000000000
+      internalID: 3077726946531852465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: turtle-character_44
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 15
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b129879d51982e40800000000000000
+      internalID: 5631911165187137969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      turtle-character_0: 9198438054416458578
+      turtle-character_1: 7736693299587881135
+      turtle-character_10: -3180641605272608956
+      turtle-character_11: -2649807544014994477
+      turtle-character_12: 8953157073284705508
+      turtle-character_13: -8230857096602251463
+      turtle-character_14: 2825824299609155297
+      turtle-character_15: 249564937135886817
+      turtle-character_16: 7086533348813275678
+      turtle-character_17: 6525894050617709366
+      turtle-character_18: -8221330406932148397
+      turtle-character_19: 6896324885324075749
+      turtle-character_2: -3488724784807367282
+      turtle-character_20: 7691492362307927755
+      turtle-character_21: -1910840995731992897
+      turtle-character_22: 2730296227257818967
+      turtle-character_23: 7924666319180688596
+      turtle-character_24: -2954546725717163195
+      turtle-character_25: 3184526686554437662
+      turtle-character_26: 3424313097131899245
+      turtle-character_27: 8763600887165981066
+      turtle-character_28: -879475622220964320
+      turtle-character_29: 8243090104975736262
+      turtle-character_3: -9081823620137718550
+      turtle-character_30: 825251147819344820
+      turtle-character_31: -219729350843933393
+      turtle-character_32: -6276130480990420714
+      turtle-character_33: 3658982123554210402
+      turtle-character_34: 549692966994110741
+      turtle-character_35: -3421509479337591472
+      turtle-character_36: 518255966480767788
+      turtle-character_37: 1428802063452592944
+      turtle-character_38: 6389453466353946516
+      turtle-character_39: 1408323260403175325
+      turtle-character_4: 8465192110408645722
+      turtle-character_40: 7554405453077273572
+      turtle-character_41: 4721564680086357017
+      turtle-character_42: 5526431433347356380
+      turtle-character_43: 3077726946531852465
+      turtle-character_44: 5631911165187137969
+      turtle-character_5: 3620310475451082702
+      turtle-character_6: -1281709041002435039
+      turtle-character_7: -4929162746441461167
+      turtle-character_8: 2661707576607081783
+      turtle-character_9: -560287392965809927
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

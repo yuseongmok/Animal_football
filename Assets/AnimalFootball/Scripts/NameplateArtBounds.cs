@@ -40,9 +40,10 @@ namespace AnimalFootball
         {
             if(part == null || !part.enabled || !part.gameObject.activeInHierarchy || part.color.a <= .1f || part.sprite == null) return current;
             var sprite=part.sprite;
+            if(sprite.name.StartsWith("fox-")||sprite.name.StartsWith("cat-")||sprite.name.StartsWith("unicorn-")||sprite.name.StartsWith("rudolph-"))return Mathf.Max(current,part.bounds.max.y);
             if(!cached.TryGetValue(sprite,out var rect)){
                 string key=sprite.name.EndsWith("_0")?sprite.name.Substring(0,sprite.name.Length-2):sprite.name;
-                if(!bounds.TryGetValue(key,out var normalized)) normalized=new Rect(0,0,1,1);
+                if(!bounds.TryGetValue(key,out var normalized)) normalized=(key.StartsWith("octopus-")||key.StartsWith("elephant-")||key.StartsWith("fox-")||key.StartsWith("monkey-")||key.StartsWith("trex-")||key.StartsWith("turtle-"))?new Rect(.12f,.08f,.8f,.76f):new Rect(0,0,1,1);
                 rect=new Rect((normalized.x*sprite.rect.width-sprite.pivot.x)/sprite.pixelsPerUnit,
                     (normalized.y*sprite.rect.height-sprite.pivot.y)/sprite.pixelsPerUnit,
                     normalized.width*sprite.rect.width/sprite.pixelsPerUnit,normalized.height*sprite.rect.height/sprite.pixelsPerUnit);

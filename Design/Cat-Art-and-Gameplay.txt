@@ -1,0 +1,29 @@
+Cat / 고양이 — 2026-12-04
+
+Eleventh animal, 1500 C, practice preview available.
+Skill 사냥: 8-second cooldown. Automatically selects closest hostile player within260 units, regardless of facing; excludes allies, forfeited, carried/grabbed/pulled targets. No target means no cast/cooldown. 0.08-second crouch then short homing leap, up to0.36 seconds total; stops at contact and recovers0.12 seconds. Vulnerable target is stunned0.6 seconds with no knockback/tumble. Ultimate immunity remains effective. Stun/interruption or target departure cancels pursuit.
+Ultimate 냥냥펀치: common0.7-second cutin, fixed facing and stationary caster. Fifteen paw projectiles over1.5 seconds, followed by large finisher at1.65 seconds; casting ends1.85 seconds. Guard2.4 seconds covers cast/projectiles. Small hit refreshes0.18-second stun, zeros velocity/tumble, and preserves existing charge. Escaping projectile lane allows stun to expire. Big hit launches at1250, stun/tumble0.85 seconds. Ball is deflected at650/1300; never receives player stun. Allies, airborne/held ball, guarded or carried targets excluded. Per-projectile hit set prevents repeated contact from same projectile. Server computes all hits; Unity mirrors local/practice.
+Visuals: crouch, pounce, alternating paw punches, final sweeping pose; 10 pooled paw renderers and trails per cat; existing pooled impact effect with35% intensity for light taps, full strength for final hit. Shared comic cutin with pink streaks, procedural hunt/punch/finisher cues.
+
+Built-in image_gen used; transparent alpha preserved, final assets saved in project:
+Assets/AnimalFootball/Resources/Cat/poses.png
+Prompt set: 3-column2-row six-pose sheet, plump silver-gray baby cat, white muzzle/chest/paws, darker forehead stripes, pink nose, tiny eyes, short legs and curled tail. Match existing rabbit/fox flat casual style. Same scale/foot baseline/margins. Idle, crouch, pounce, left punch, right punch, final sweep. Edit bottom-middle to use opposite front paw; no background/text/shadows.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-dd263f84-cd9d-4fea-8e84-b72e9000b8b8.png
+Assets/AnimalFootball/Resources/Cutins/cat-character.png
+Prompt: same baby cat in full-body braced punch pose facing right, oversized front paw with pink pads, other paw at chest, determined cute eyebrows, compact proportions, one pink paw print near striking paw, transparent comic character asset, margins/no text.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-a523eb90-8411-4a78-b4b8-40a56a7511de.png
+Assets/AnimalFootball/Resources/Cat/paw.png
+Prompt: single cat paw-print projectile icon, four oval pink toe pads over large rounded central pad, cream outline silhouette and thin dark rose border, flat colors, upward orientation, centered transparent background, no cat body/text.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-1940452f-e8bf-44db-975a-46ced69aac2f.png
+
+Verification: full213 server tests passed (target selection/no-target behavior, interrupts, stationary stun/escape, charge preservation, finisher, ball defense, ally/ultimate immunity, snapshot/cleanup, unlock persistence,2/4-player ultimate synchronization and real WebSocket). Unity rule and Play Mode checks passed. Real Android/friend gameplay feel still needs device playtesting.
+
+Gatling revision: 30 normal punches at 0.05-second intervals, five alternating parallel lanes (0,-48,24,48,-24 world units). Direction remains locked, no angular spread. Finisher remains centered at1.65s. Sixteen pooled projectiles/trails per cat; no new art downloads. Matching server/Unity rules,214 automated tests and Unity Play Mode passed.
+Deployed gatling revision:7933d849-ac08-4e43-974a-d2d198553a21. Unity package23.19 MiB on disk; live current HTML,4 assets,compression and account API verified.
+
+Hit-feel/steering revision:
+- While cat_punch is active, movement is capped at40 units/s, input steers subsequent shots; released stick holds facing. Existing projectiles remain straight.
+- Each valid contact includes targetId/angle. Victim art recoils, alternates tilt and squash while physics position remains fixed.
+- Contact flashes/streaks vary position, three short hit sounds alternate with65ms audio gate; involved local player receives mild shake/12ms haptic at200ms intervals. Final hit uses stronger impact/85ms haptic. Browser support still required.
+- No per-hit global freeze, no new hit immunity or damage changes.
+Verification216 server tests, Unity Rules/Play Mode and WebGL build passed. Deployment e9f967e0-f499-4dc0-a9f0-312703671477;23.20 MiB; live assets/compression/account API passed.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Room} from '../server/room.mjs';
-for(const animal of ['goat','penguin','giraffe'])for(const mode of ['duel','teams','royale'])for(const caster of [0,1])test(`${animal} ${mode}: caster ${caster} ultimate freezes every peer and shares the same cutin`,()=>{
+for(const animal of ['goat','penguin','giraffe','octopus','elephant','turtle','trex','monkey','fox','cat','unicorn','rudolph'])for(const mode of ['duel','teams','royale'])for(const caster of [0,1])test(`${animal} ${mode}: caster ${caster} ultimate freezes every peer and shares the same cutin`,()=>{
  const room=new Room('ULT',async()=>0,()=>{},mode);clearInterval(room.timer);
  const count=mode==='duel'?2:4, outputs=Array.from({length:count},()=>[]);
  try{
@@ -18,7 +18,7 @@ for(const animal of ['goat','penguin','giraffe'])for(const mode of ['duel','team
    for(const s of states){assert.ok(s.freeze>0);assert.equal(s.cutin.side,caster);assert.equal(s.cutin.animal,animal);assert.deepEqual(s.players.map(p=>[p.x,p.y]),before);assert.deepEqual([s.ball.x,s.ball.y],ball);assert.equal(s.remaining,remaining);}
    states.slice(1).forEach(s=>assert.deepEqual(s,states[0]));
   }
-  for(let n=0;n<5;n++)room.step();assert.equal(g.freeze,0);if(animal==='goat')assert.ok(g.players[caster].mode==='satan');else if(animal==='giraffe')assert.equal(g.players[caster].mode,'spin');else assert.equal(g.projectiles.length,2);
+  for(let n=0;n<5;n++)room.step();assert.equal(g.freeze,0);if(animal==='goat')assert.ok(g.players[caster].mode==='satan');else if(animal==='giraffe')assert.equal(g.players[caster].mode,'spin');else if(animal==='elephant')assert.equal(g.players[caster].mode,'eleaim');else if(animal==='rudolph')assert.equal(g.players[caster].mode,'sleigh');else if(animal==='unicorn')assert.equal(g.players[caster].mode,'rainbow_cast');else if(animal==='cat')assert.equal(g.players[caster].mode,'cat_punch');else if(animal==='fox')assert.equal(g.players[caster].mode,'fox_magic');else if(animal==='monkey')assert.equal(g.players[caster].mode,'banana_storm');else if(animal==='trex')assert.equal(g.players[caster].mode,'roar');else if(animal==='turtle')assert.equal(g.players[caster].mode,'shellthrow');else if(animal==='octopus')assert.equal(g.players[caster].mode,'ink');else assert.equal(g.projectiles.length,2);
  }finally{room.close();}
 });
 

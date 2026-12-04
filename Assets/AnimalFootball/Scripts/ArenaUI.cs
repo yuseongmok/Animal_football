@@ -112,10 +112,11 @@ namespace AnimalFootball
                 0 => "뿔을 뒤로 젖혔다가 강하게 들이받아요.\n사탄화하면 맵 끝까지 직선으로 돌진해요.",
                 1 => "날개를 펼치고 배로 미끄러져요.\n회전하는 얼음 펭귄 두 마리가 얼음 길을 만들어요.",
                 2 => "대쉬 버튼으로 세 번! 모두 쓰면 9초 후 충전돼요.\n쩜프킥은 표시된 원 안에서 조준한 뒤 다시 R!",
-                _ => "목을 크게 휘둘러 넓은 범위를 쳐내요.\n궁극기는 목과 다리를 펼쳐 회전하며 전진해요."
+                3 => "목을 크게 휘둘러 넓은 범위를 쳐내요.\n궁극기는 목과 다리를 펼쳐 회전하며 전진해요.",
+                _ => "촉수를 뻗어 첫 상대나 공을 당겨요.\n먹물은 상대를 밀치고 잠시 시야를 가려요."
             };
             bool owned = i < 2 || (arena.network.Profile?.unlocked != null && Array.IndexOf(arena.network.Profile.unlocked, AnimalInfo.Ids[i]) >= 0);
-            unlock.GetComponentInChildren<Text>().text = owned ? "해금 완료" : (i == 2 ? "토끼 해금 · 300 C" : "기린 해금 · 450 C");
+            unlock.GetComponentInChildren<Text>().text = owned ? "해금 완료" : (AnimalInfo.Names[i] + " 해금 · " + AnimalInfo.Costs[i] + " C");
             unlock.interactable = !owned && arena.network.Profile != null;
         }
         public void ShowLobby()
@@ -158,10 +159,16 @@ namespace AnimalFootball
             dash.Show(p.cd.dash / (rabbit ? (p.charges > 0 ? .24f : 9) : 3), rabbit ? (p.charges > 0 ? p.charges + "/3" : p.cd.skill.ToString("0.0")) : p.cd.dash > 0 ? p.cd.dash.ToString("0.0") : touch ? "" : "SPACE");
             bump.Show(p.mode == "charge" ? p.bumpCharge : p.cd.bump / .65f, p.mode == "charge" ? Mathf.RoundToInt(p.bumpCharge * 100) + "%" : touch ? "길게 누르기" : "Q 길게");
             skill.Show(p.cd.skill / AnimalInfo.Cooldowns[AnimalInfo.Index(p.animal)], rabbit ? (p.cd.skill > 0 ? p.cd.skill.ToString("0.0") + "초" : "준비") : touch ? (p.cd.skill > 0 ? p.cd.skill.ToString("0.0") : "") : AnimalInfo.Skills[AnimalInfo.Index(p.animal)]);
-            ultimate.Show(p.mode == "aim" ? 0 : 1 - p.energy / 100, p.mode == "aim" ? "다시 눌러 발사" : p.energy >= 100 ? "READY!" : Mathf.FloorToInt(p.energy) + "%");
+            ultimate.Show((p.mode == "aim" || p.mode == "eleaim") ? 0 : 1 - p.energy / 100, p.mode == "eleaim" ? "다시 눌러 착지" : p.mode == "aim" ? "다시 눌러 발사" : p.energy >= 100 ? "READY!" : Mathf.FloorToInt(p.energy) + "%");
             motionLabel.text = arena.Mode == ArenaMode.MotionLab ? "현재 모션: " + players[0].CurrentMotion + "  ·  로비에서 동물을 바꿔 체험하세요" : "";
             if (p.mode == "aim") status.text = touch ? "원 안에서 위치 지정 · 궁극기로 발사" : "원 안에서 착지 지점 지정 · R 또는 궁극기로 발사";
-            status.rectTransform.anchoredPosition = new Vector2(0, p.mode == "aim" ? 210 : -320);
+            if(p.mode=="eleaim")status.text=touch?"조이스틱으로 위치 이동 · 궁극기로 내려찍기":"방향키 / WASD로 위치 이동 · R로 내려찍기";
+            if(p.mode=="trunk"&&!string.IsNullOrEmpty(p.grabTarget)){status.text=(touch?"조이스틱으로 던질 방향 선택":"방향키 / WASD로 던질 방향 선택")+" · "+p.grabHold.ToString("0.0")+"초 후 던지기";skill.Show(1-p.grabHold,p.grabHold.ToString("0.0")+"초");}
+            if(p.animal=="turtle"&&p.shellAway>0){skill.displayOnly=true;skill.Show(1,"껍질 복귀 중");status.text="껍질이 돌아올 때까지 이동과 박치기를 사용할 수 있어요";}
+            if(match.players.Exists(owner=>owner.animal=="trex"&&owner.mode=="mawhold"&&owner.id==p.grabbedBy))status.text="티라노에게 삼켜졌어요! 잠시 후 뱉어집니다";
+            if(p.mode=="mawhold"){skill.displayOnly=false;skill.Show(0,"뱉기");status.text="방향 조준 · 다시 눌러 뱉기 · "+p.grabHold.ToString("0.0")+"초";}
+            if(p.mode=="hide"){skill.displayOnly=false;skill.Show(0,"숨기 해제");status.text="다시 눌러 나오기 · "+p.modeTime.ToString("0.0")+"초";}
+            status.rectTransform.anchoredPosition = new Vector2(0, (p.mode == "aim" || p.mode == "eleaim" || p.mode=="trunk" || p.mode=="mawhold" || p.mode=="hide" || (p.animal=="turtle"&&p.shellAway>0)) ? 210 : -320);
             bool show = match.freeze > 0 && match.cutin != null;
             cutin.SetActive(show);
             if (show)

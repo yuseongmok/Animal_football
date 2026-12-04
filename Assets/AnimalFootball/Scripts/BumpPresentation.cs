@@ -39,7 +39,7 @@ namespace AnimalFootball
                 if (playing && p.cd.bump > previousCooldown[i] + .25f) attack[i] = .28f;
                 previousCooldown[i] = p.cd.bump;
                 if (m.freeze <= 0) attack[i] = Mathf.Max(0, attack[i] - Time.unscaledDeltaTime);
-                bool visible = playing && !p.forfeited && (p.mode == "charge" || p.mode == "headbutt" || attack[i] > 0);
+                bool visible = playing && !FoxView.Hidden(m,p,arena.LocalSide) && !p.forfeited && (p.mode == "charge" || p.mode == "headbutt" || attack[i] > 0);
                 ranges[i].enabled = directions[i].enabled = visible;
                 if (!visible) continue;
                 Vector3 origin = arena.scenePlayers[i] != null ? arena.scenePlayers[i].transform.position : ArenaSimulation.World(p.x, p.y);

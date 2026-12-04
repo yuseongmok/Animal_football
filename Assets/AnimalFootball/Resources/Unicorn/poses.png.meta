@@ -1,0 +1,562 @@
+fileFormatVersion: 2
+guid: 4532e74908066624faa1ba5bf9291dee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4597420016675803119
+    second: poses_0
+  - first:
+      213: 3670290726506685596
+    second: poses_1
+  - first:
+      213: 146533546788488589
+    second: poses_2
+  - first:
+      213: 5515846339038471425
+    second: poses_3
+  - first:
+      213: 3482482879155962473
+    second: poses_4
+  - first:
+      213: -7071211512157296922
+    second: poses_5
+  - first:
+      213: 2034495264124033680
+    second: poses_6
+  - first:
+      213: 5205525323888288345
+    second: poses_7
+  - first:
+      213: 4328734978537511558
+    second: poses_8
+  - first:
+      213: 5211589386608924564
+    second: poses_9
+  - first:
+      213: -2117619573359314009
+    second: poses_10
+  - first:
+      213: 921920939852870784
+    second: poses_11
+  - first:
+      213: -5001657689492638081
+    second: poses_12
+  - first:
+      213: -4469581611299452413
+    second: poses_13
+  - first:
+      213: 7551290274135473401
+    second: poses_14
+  - first:
+      213: 7986030843026737680
+    second: poses_15
+  - first:
+      213: 4588163512212349177
+    second: poses_16
+  - first:
+      213: -7122518711056724427
+    second: poses_17
+  - first:
+      213: -6271214799859866877
+    second: poses_18
+  - first:
+      213: 9132011833465160042
+    second: poses_19
+  - first:
+      213: 5929403904845418617
+    second: poses_20
+  - first:
+      213: -2475127293812729949
+    second: poses_21
+  - first:
+      213: 5539598760349546794
+    second: poses_22
+  - first:
+      213: -2052449567230986181
+    second: poses_23
+  - first:
+      213: 8255727032887310571
+    second: poses_24
+  - first:
+      213: 5789615866548908911
+    second: poses_25
+  - first:
+      213: 2621030574447355251
+    second: poses_26
+  - first:
+      213: -7113919477032774383
+    second: poses_27
+  - first:
+      213: 6722322702487478836
+    second: poses_28
+  - first:
+      213: 7723527624306679285
+    second: poses_29
+  - first:
+      213: 5620879055603978931
+    second: poses_30
+  - first:
+      213: 7307449252876164572
+    second: poses_31
+  - first:
+      213: 3415150553342080369
+    second: poses_32
+  - first:
+      213: -6212942945112407764
+    second: poses_33
+  - first:
+      213: 1568929132075476164
+    second: poses_34
+  - first:
+      213: -1470077174348722062
+    second: poses_35
+  - first:
+      213: -3995626757160214688
+    second: poses_36
+  - first:
+      213: -6388522973399506368
+    second: poses_37
+  - first:
+      213: 4704170419573786709
+    second: poses_38
+  - first:
+      213: 3317998749608419324
+    second: poses_39
+  - first:
+      213: -4175743356184037294
+    second: poses_40
+  - first:
+      213: -3666696235575741576
+    second: poses_41
+  - first:
+      213: 8471371326667504203
+    second: poses_42
+  - first:
+      213: -2547618342527658509
+    second: poses_43
+  - first:
+      213: -1347718441317080888
+    second: poses_44
+  - first:
+      213: -6594611639470498591
+    second: poses_45
+  - first:
+      213: -7312954749533996889
+    second: poses_46
+  - first:
+      213: -8095270311858213784
+    second: poses_47
+  - first:
+      213: 461399521741265744
+    second: poses_48
+  - first:
+      213: -733132298390351176
+    second: poses_49
+  - first:
+      213: -5124613567950874635
+    second: poses_50
+  - first:
+      213: 6858713487591976171
+    second: poses_51
+  - first:
+      213: -5840494342033977307
+    second: poses_52
+  - first:
+      213: -5336755096271275731
+    second: poses_53
+  - first:
+      213: 1920728441063116628
+    second: poses_54
+  - first:
+      213: 8516519591016214658
+    second: poses_55
+  - first:
+      213: -1884902001455775780
+    second: poses_56
+  - first:
+      213: -4225925532282091471
+    second: poses_57
+  - first:
+      213: -5901771102885792868
+    second: poses_58
+  - first:
+      213: -6000082521297618046
+    second: poses_59
+  - first:
+      213: -1932778154753059493
+    second: poses_60
+  - first:
+      213: 1694490268558314269
+    second: poses_61
+  - first:
+      213: -4100556747158376680
+    second: poses_62
+  - first:
+      213: -3930909215655571663
+    second: poses_63
+  - first:
+      213: -6965572578680338163
+    second: poses_64
+  - first:
+      213: -1862847176084504970
+    second: poses_65
+  - first:
+      213: -6573438436572366542
+    second: poses_66
+  - first:
+      213: 5664515132034115309
+    second: poses_67
+  - first:
+      213: 6274952718319839328
+    second: poses_68
+  - first:
+      213: -5946151293563142816
+    second: unicorn-idle
+  - first:
+      213: -6855794176011933501
+    second: unicorn-charge
+  - first:
+      213: 3698926054626191277
+    second: unicorn-cast
+  - first:
+      213: -4666544273523631318
+    second: unicorn-rear
+  - first:
+      213: 2464460607177858847
+    second: unicorn-stomp
+  - first:
+      213: -8318547600120169867
+    second: unicorn-recover
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 182.85715
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: unicorn-idle
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d707e07e60b7da0800000000000000
+      internalID: -5946151293563142816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unicorn-charge
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c8ed9d35835bd0a0800000000000000
+      internalID: -6855794176011933501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unicorn-cast
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da76e6026a9355330800000000000000
+      internalID: 3698926054626191277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unicorn-rear
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b9df725ba1d3fb0800000000000000
+      internalID: -4666544273523631318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unicorn-stomp
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f97cd6dd5833220800000000000000
+      internalID: 2464460607177858847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unicorn-recover
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ab8aff7059e8c80800000000000000
+      internalID: -8318547600120169867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      poses_0: -4597420016675803119
+      poses_1: 3670290726506685596
+      poses_10: -2117619573359314009
+      poses_11: 921920939852870784
+      poses_12: -5001657689492638081
+      poses_13: -4469581611299452413
+      poses_14: 7551290274135473401
+      poses_15: 7986030843026737680
+      poses_16: 4588163512212349177
+      poses_17: -7122518711056724427
+      poses_18: -6271214799859866877
+      poses_19: 9132011833465160042
+      poses_2: 146533546788488589
+      poses_20: 5929403904845418617
+      poses_21: -2475127293812729949
+      poses_22: 5539598760349546794
+      poses_23: -2052449567230986181
+      poses_24: 8255727032887310571
+      poses_25: 5789615866548908911
+      poses_26: 2621030574447355251
+      poses_27: -7113919477032774383
+      poses_28: 6722322702487478836
+      poses_29: 7723527624306679285
+      poses_3: 5515846339038471425
+      poses_30: 5620879055603978931
+      poses_31: 7307449252876164572
+      poses_32: 3415150553342080369
+      poses_33: -6212942945112407764
+      poses_34: 1568929132075476164
+      poses_35: -1470077174348722062
+      poses_36: -3995626757160214688
+      poses_37: -6388522973399506368
+      poses_38: 4704170419573786709
+      poses_39: 3317998749608419324
+      poses_4: 3482482879155962473
+      poses_40: -4175743356184037294
+      poses_41: -3666696235575741576
+      poses_42: 8471371326667504203
+      poses_43: -2547618342527658509
+      poses_44: -1347718441317080888
+      poses_45: -6594611639470498591
+      poses_46: -7312954749533996889
+      poses_47: -8095270311858213784
+      poses_48: 461399521741265744
+      poses_49: -733132298390351176
+      poses_5: -7071211512157296922
+      poses_50: -5124613567950874635
+      poses_51: 6858713487591976171
+      poses_52: -5840494342033977307
+      poses_53: -5336755096271275731
+      poses_54: 1920728441063116628
+      poses_55: 8516519591016214658
+      poses_56: -1884902001455775780
+      poses_57: -4225925532282091471
+      poses_58: -5901771102885792868
+      poses_59: -6000082521297618046
+      poses_6: 2034495264124033680
+      poses_60: -1932778154753059493
+      poses_61: 1694490268558314269
+      poses_62: -4100556747158376680
+      poses_63: -3930909215655571663
+      poses_64: -6965572578680338163
+      poses_65: -1862847176084504970
+      poses_66: -6573438436572366542
+      poses_67: 5664515132034115309
+      poses_68: 6274952718319839328
+      poses_7: 5205525323888288345
+      poses_8: 4328734978537511558
+      poses_9: 5211589386608924564
+      unicorn-cast: 3698926054626191277
+      unicorn-charge: -6855794176011933501
+      unicorn-idle: -5946151293563142816
+      unicorn-rear: -4666544273523631318
+      unicorn-recover: -8318547600120169867
+      unicorn-stomp: 2464460607177858847
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

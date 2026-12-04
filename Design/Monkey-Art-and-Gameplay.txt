@@ -1,0 +1,32 @@
+Monkey / 원숭이 — 2026-12-04
+
+Ninth animal, 1200 C. Practice allows preview.
+Throw: 5-second cooldown, forward arc up to 300 units. Direct contact knocks back and plants a peel; 0.3-second arming delay prevents double hits.
+Ground peel: 7-second lifetime, consumed once, enemies slip/stun for 0.5 seconds. Ball is knocked back without stun. Owner/team excluded.
+Banana Launch: 12 peels distributed randomly within a 4-by-3 pitch grid, landing markers, shared ultimate cutin/guard. Up to 16 active peels per owner.
+Visuals: windup, release/recoil, rapid-fire pose, arc/spin, ground shadow, team landing ring, slip impact. Pooled views and procedural audio cues.
+
+Art generated with built-in image_gen, transparent background:
+Assets/AnimalFootball/Resources/Monkey/poses.png
+Prompt summary: matching cute plump chestnut baby monkey, cream face/belly, small eyes and curly tail; 2x2 neutral/windup/throw/storm poses, aligned feet, simple brown outline and cel shading.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-32277782-092f-4252-9d6c-3f5c114d6cda.png
+Assets/AnimalFootball/Resources/Cutins/monkey-character.png
+Prompt summary: same monkey, full body braced to launch a bunch of peels upward/right, cute determined face, common casual comic style, transparent, no text/background.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-ca638a84-8d0b-478d-b84e-a54678c5b81b.png
+Assets/AnimalFootball/Resources/Monkey/peel.png
+Prompt summary: single empty yellow banana peel, three curved flaps and central stem, cream inner surfaces, simple brown outline, slight top-down view, transparent.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-5e8d0d76-3617-4a18-8363-493131e4ad1c.png
+
+Validation: 182 server tests passed. Unity rule and Play Mode checks passed: nine-character shop/lobby, throw, trap, slip, twelve-peel storm, expiry, PC/mobile-sized cutin captures. Real Android/friend multiplayer feel still requires device testing.
+
+2026-12-04 Baby monkey art and motion revision
+- Replaced upright body with squat round torso, stubby legs, smaller closed smile and flatter shading.
+- Sprite sheet now 3x2: idle, windup, release, storm, run compression, run extension. Registered per-pose foot pivots, 1024 import cap retained.
+- Movement alternates arm/foot/tail drawings with a speed-related hop. Smoothed recoil and landing; match clock drives motion so cutins freeze it and repeated render calls do not advance twice.
+- Built-in image_gen used (not CLI). Final sprite prompt: Preserve squat baby monkey identity in six equal cells, remove all haze/background, flat colors and one cel shadow, uniform dark warm outline, short legs, tiny eyes, closed smile, whole poses contained in each cell, transparent alpha.
+- Sprite source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-608eb726-9054-443b-bbbe-e522d872c08c.png
+- Saved: Assets/AnimalFootball/Resources/Monkey/poses.png
+- Cutin prompt: Match revised squat baby monkey exactly, braced crouch launching yellow banana peels up/right with both hands, short round body and tiny legs, determined small smile, whole body with margins, flat casual comic style, transparent, no text or scenery.
+- Cutin source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-6a5a702c-e317-463d-b0ad-137ed56e0086.png
+- Saved: Assets/AnimalFootball/Resources/Cutins/monkey-character.png
+Validation passed: MONKEY_RULES_PASS, MONKEY_MOTION_PASS, MONKEY_PLAY_PASS; WebGL build and deployed HTML/assets/compression/account API. Deployment 95bfb5f7-e8ba-4d75-8736-e74730e82041.

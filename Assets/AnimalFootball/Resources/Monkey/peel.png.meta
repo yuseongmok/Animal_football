@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: c2d47ee13089bb04795e8192d6f0efda
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5204997633730784086
+    second: peel_0
+  - first:
+      213: 7281802033002537113
+    second: peel_1
+  - first:
+      213: 4462450368193001766
+    second: peel_2
+  - first:
+      213: -3270839089243166793
+    second: peel_3
+  - first:
+      213: 1486348385613349627
+    second: peel_4
+  - first:
+      213: -9122403437766308163
+    second: peel_5
+  - first:
+      213: 4185511377854984629
+    second: peel_6
+  - first:
+      213: 6680225366667768151
+    second: peel_7
+  - first:
+      213: -8549573856420666204
+    second: peel_8
+  - first:
+      213: 4033227922991293345
+    second: peel_9
+  - first:
+      213: -7362124577348043487
+    second: peel_10
+  - first:
+      213: -3634454371670520249
+    second: peel_11
+  - first:
+      213: -5784087399711929385
+    second: peel_12
+  - first:
+      213: -4010297997489107872
+    second: peel_13
+  - first:
+      213: -8561151319223916515
+    second: peel_14
+  - first:
+      213: -489779684008835903
+    second: peel_15
+  - first:
+      213: 5744460931376885692
+    second: peel_16
+  - first:
+      213: -3460737240320166769
+    second: peel_17
+  - first:
+      213: -7502400272224870325
+    second: peel_18
+  - first:
+      213: 2309001982806675813
+    second: peel_19
+  - first:
+      213: -4679325649881137179
+    second: peel_20
+  - first:
+      213: -4571896274035078807
+    second: peel_21
+  - first:
+      213: -3380892611888380095
+    second: peel_22
+  - first:
+      213: -2162643525617434976
+    second: peel_23
+  - first:
+      213: -2481379576368962961
+    second: peel_24
+  - first:
+      213: -2550234819912402351
+    second: peel_25
+  - first:
+      213: 8821728724916507249
+    second: peel_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: peel_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 31
+        width: 1477
+        height: 957
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ba54745cddb3840800000000000000
+      internalID: 5204997633730784086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 863
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99065dd4e582e0560800000000000000
+      internalID: 7281802033002537113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_2
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 757
+        width: 29
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62974ff77fecded30800000000000000
+      internalID: 4462450368193001766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_3
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 830
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7e2309d25ab92d0800000000000000
+      internalID: -3270839089243166793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_4
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 838
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf285f05bf190a410800000000000000
+      internalID: 1486348385613349627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_5
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 635
+        width: 97
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe032ae766b66180800000000000000
+      internalID: -9122403437766308163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_6
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 549
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1f6602c6ce51a30800000000000000
+      internalID: 4185511377854984629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_7
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 497
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75139cfd39de4bc50800000000000000
+      internalID: 6680225366667768151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_8
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 501
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4641b00efc95980800000000000000
+      internalID: -8549573856420666204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 406
+        width: 115
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a325105d67e8f730800000000000000
+      internalID: 4033227922991293345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 471
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d3ffef3ba74d990800000000000000
+      internalID: -7362124577348043487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_11
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 469
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e86305103df8dc0800000000000000
+      internalID: -3634454371670520249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_12
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 461
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db8b56c72bcabfa0800000000000000
+      internalID: -5784087399711929385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_13
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 431
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c8330083f8858c0800000000000000
+      internalID: -4010297997489107872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_14
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 447
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18aa4deb3ea03980800000000000000
+      internalID: -8561151319223916515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_15
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 458
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4437ce8f3f339f0800000000000000
+      internalID: -489779684008835903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_16
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 431
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf24d818cc68bf40800000000000000
+      internalID: 5744460931376885692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_17
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 295
+        width: 55
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8430c1d0ddf8ffc0800000000000000
+      internalID: -3460737240320166769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_18
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 179
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b402e3ba3be12e790800000000000000
+      internalID: -7502400272224870325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_19
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 145
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5615ddad1193b0020800000000000000
+      internalID: 2309001982806675813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_20
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 141
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eff5721d12bf0fb0800000000000000
+      internalID: -4679325649881137179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_21
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 133
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 969053ccf8c5d80c0800000000000000
+      internalID: -4571896274035078807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_22
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 113
+        width: 35
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14786ac0518a411d0800000000000000
+      internalID: -3380892611888380095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_23
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 149
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae36cfeb2fbcf1e0800000000000000
+      internalID: -2162643525617434976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_24
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 133
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f626e951c6e509dd0800000000000000
+      internalID: -2481379576368962961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_25
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 119
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15af94961febb9cd0800000000000000
+      internalID: -2550234819912402351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: peel_26
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 101
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172128929831d6a70800000000000000
+      internalID: 8821728724916507249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      peel_0: 5204997633730784086
+      peel_1: 7281802033002537113
+      peel_10: -7362124577348043487
+      peel_11: -3634454371670520249
+      peel_12: -5784087399711929385
+      peel_13: -4010297997489107872
+      peel_14: -8561151319223916515
+      peel_15: -489779684008835903
+      peel_16: 5744460931376885692
+      peel_17: -3460737240320166769
+      peel_18: -7502400272224870325
+      peel_19: 2309001982806675813
+      peel_2: 4462450368193001766
+      peel_20: -4679325649881137179
+      peel_21: -4571896274035078807
+      peel_22: -3380892611888380095
+      peel_23: -2162643525617434976
+      peel_24: -2481379576368962961
+      peel_25: -2550234819912402351
+      peel_26: 8821728724916507249
+      peel_3: -3270839089243166793
+      peel_4: 1486348385613349627
+      peel_5: -9122403437766308163
+      peel_6: 4185511377854984629
+      peel_7: 6680225366667768151
+      peel_8: -8549573856420666204
+      peel_9: 4033227922991293345
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

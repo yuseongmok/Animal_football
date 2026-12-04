@@ -23,7 +23,7 @@ namespace AnimalFootball
         bool busy, wasInMatch;
         OpeningPresentation openingPresentation;
         float selectedAt, celebrationUntil;
-        static readonly string[] Roles = { "돌진형 · 공과 상대를 강하게 밀쳐요", "방해형 · 얼음 길로 움직임을 흔들어요", "기동형 · 세 번의 대쉬와 조준 슛", "범위형 · 긴 목으로 넓게 쳐내요" };
+        static readonly string[] Roles = { "돌진형 · 공과 상대를 강하게 밀쳐요", "방해형 · 얼음 길로 움직임을 흔들어요", "기동형 · 세 번의 대쉬와 조준 슛", "범위형 · 긴 목으로 넓게 쳐내요", "방해형 · 촉수로 당기고 먹물로 시야를 가려요", "강습형 · 코로 잡아 던지고 공중에서 내려찍어요", "수비형 · 숨은 껍질로 막고 튕기는 껍질을 발사해요", "돌파형 · 삼켜 뱉고 가까운 적을 포효로 날려요", "설치형 · 바나나 껍질로 공과 상대를 미끄러뜨려요", "교란형 · 잔상과 가짜 공으로 상대를 속여요", "제압형 · 가까운 상대를 덮치고 연속 펀치로 막아요", "지원형 · 별회오리로 가두고 무지개길로 아군을 강화해요", "돌파형 · 트리로 막고 아군과 썰매를 타고 달려요" };
         void Start()
         {
             EnlargeAccountForm();
@@ -79,8 +79,8 @@ namespace AnimalFootball
             for (int i = 0; i < selection.Length; i++) selection[i].color = i == selected ? new Color(1, .79f, .18f) : new Color(.9f, .98f, .93f);
             shopHero.sprite = arena.ui.portraits[storeAnimal]; shopName.text = AnimalInfo.Names[storeAnimal];
             shopDescription.text = Roles[storeAnimal] + "\n\n스킬 · " + AnimalInfo.Skills[storeAnimal] + "\n궁극기 · " + AnimalInfo.Ultimates[storeAnimal];
-            if (shopStates != null) for (int i = 0; i < shopStates.Length; i++) shopStates[i].text = Owned(i) ? (selected == i ? "선택 중" : "보유") : (i == 2 ? "300 C · 미보유" : "450 C · 미보유");
-            int cost = storeAnimal == 2 ? 300 : 450;
+            if (shopStates != null) for (int i = 0; i < shopStates.Length; i++) shopStates[i].text = Owned(i) ? (selected == i ? "선택 중" : "보유") : (AnimalInfo.Costs[i] + " C · 미보유");
+            int cost = AnimalInfo.Costs[storeAnimal];
             shopPrice.text = Owned(storeAnimal) ? "보유 중 · 선수로 선택" : cost + " C  ·  해금하기";
             purchase.interactable = !busy && p != null && (Owned(storeAnimal) || p.coins >= cost);
             if (!Owned(storeAnimal) && p != null && p.coins < cost) shopNotice.text = "코인이 " + (cost - p.coins) + " C 부족해요. 대전을 즐기며 모아보세요!";

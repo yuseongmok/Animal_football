@@ -37,6 +37,9 @@ namespace AnimalFootball.Editor
             AssetDatabase.Refresh();
             parts = JsonUtility.FromJson<RigManifest>("{\"items\":" + File.ReadAllText(Root + "/Art/rig-manifest.json") + "}").items;
             ImportArt();
+            OctopusAuthoring.ImportArt();
+            ElephantAuthoring.ImportArt();
+            TurtleAuthoring.ImportArt();TrexAuthoring.ImportArt();MonkeyAuthoring.ImportArt();FoxAuthoring.ImportArt();CatAuthoring.ImportArt();UnicornAuthoring.ImportArt();RudolphAuthoring.ImportArt();
             material = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/SpriteUnlit.mat");
             if (material == null)
             {
@@ -46,12 +49,12 @@ namespace AnimalFootball.Editor
             font = AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/WildKickKR.ttf");
             if (font == null) throw new InvalidOperationException("Run Tools/subset_unity_font.py before scene generation.");
             circle = Sprite("circle"); ring = Sprite("ring");
-            var prefabs = new AnimalView[4];
-            for (int i = 0; i < 4; i++) prefabs[i] = BuildAnimal((AnimalKind)i);
+            var prefabs = new AnimalView[AnimalInfo.Ids.Length];
+            for (int i = 0; i < AnimalInfo.Ids.Length; i++) prefabs[i] = BuildAnimal((AnimalKind)i);
             AssetDatabase.SaveAssets();
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             // NewScene may unload assets referenced only by this method's local variables.
-            for (int i = 0; i < 4; i++) prefabs[i] = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "/Prefabs/" + ((AnimalKind)i) + ".prefab").GetComponent<AnimalView>();
+            for (int i = 0; i < AnimalInfo.Ids.Length; i++) prefabs[i] = AssetDatabase.LoadAssetAtPath<GameObject>(Root + "/Prefabs/" + ((AnimalKind)i) + ".prefab").GetComponent<AnimalView>();
             material = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/SpriteUnlit.mat");
             font = AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/WildKickKR.ttf");
             circle = Sprite("circle"); ring = Sprite("ring");
@@ -138,6 +141,15 @@ namespace AnimalFootball.Editor
             var plane = animal == AnimalKind.Giraffe || animal == AnimalKind.Penguin ? Child("Ground plane", view.facing) : view.facing;
             var motion = Child("Motion", plane);
             var bones = new Dictionary<string, Transform>();
+            if (animal == AnimalKind.Octopus) { var octo=root.AddComponent<OctopusView>();octo.poses=OctopusAuthoring.Frames();octo.body=MakeSprite("Body",motion,octo.poses[0],Vector3.zero,4); }
+            if(animal==AnimalKind.Rudolph){var r=root.AddComponent<RudolphView>();r.poses=RudolphAuthoring.Frames();r.body=MakeSprite("Body",motion,r.poses[0],Vector3.zero,4);}
+            if(animal==AnimalKind.Unicorn){var u=root.AddComponent<UnicornView>();u.poses=UnicornAuthoring.Frames();u.body=MakeSprite("Body",motion,u.poses[0],Vector3.zero,4);}
+            if(animal==AnimalKind.Cat){var cat=root.AddComponent<CatView>();cat.poses=CatAuthoring.Frames();cat.paw=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cat/paw.png");cat.body=MakeSprite("Body",motion,cat.poses[0],Vector3.zero,4);}
+            if(animal==AnimalKind.Fox){var fox=root.AddComponent<FoxView>();fox.poses=FoxAuthoring.Frames();fox.body=MakeSprite("Body",motion,fox.poses[0],Vector3.zero,4);}
+            if(animal==AnimalKind.Monkey){var monkey=root.AddComponent<MonkeyView>();monkey.poses=MonkeyAuthoring.Frames();monkey.peel=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Monkey/peel.png");monkey.body=MakeSprite("Body",motion,monkey.poses[0],Vector3.zero,4);}
+            if(animal==AnimalKind.Trex){var trex=root.AddComponent<TrexView>();trex.poses=TrexAuthoring.Frames();trex.body=MakeSprite("Body",motion,trex.poses[0],Vector3.zero,4);}
+            if (animal == AnimalKind.Turtle) { var turtle=root.AddComponent<TurtleView>();turtle.poses=TurtleAuthoring.Frames();turtle.body=MakeSprite("Body",motion,turtle.poses[0],Vector3.zero,4); }
+            if (animal == AnimalKind.Elephant) { var ele=root.AddComponent<ElephantView>();ele.poses=ElephantAuthoring.Frames();ele.body=MakeSprite("Body",motion,ele.poses[0],Vector3.zero,4); }
             foreach (var part in parts)
             {
                 if (part.animal != id) continue;
@@ -235,6 +247,7 @@ namespace AnimalFootball.Editor
                 case "Kick": Offset("Motion", "y", .8f, 1.2f, .6f, -.08f, 0); Rotate("Motion", 0, 18, -35, -10, 0); Rotate("RightFoot", 60, 25, -100, -40, 0); Rotate("LeftFoot", -20, -45, 35, 10, 0); Scale("Body", "y", 1, 1.1f, 1, .8f, 1); break;
                 case "Hit": Rotate("Motion", 0, 18, -12, 6, 0); Scale("Motion", "x", 1, .8f, 1.1f, .95f, 1); Scale("Motion", "y", 1, 1.15f, .9f, 1.03f, 1); break;
             }
+            if ((animal == AnimalKind.Rudolph || animal == AnimalKind.Unicorn || animal == AnimalKind.Cat || animal == AnimalKind.Fox || animal == AnimalKind.Monkey || animal == AnimalKind.Trex || animal == AnimalKind.Turtle || animal == AnimalKind.Octopus || animal == AnimalKind.Elephant) && (state == "Ultimate" || state == "Skill" || state == "Cast" || (animal == AnimalKind.Elephant && (state == "Aim" || state == "Kick")))) { Rotate("Motion", 0, 0, 0, 0, 0); Offset("Motion", "x", 0, 0, 0, 0, 0); Offset("Motion", "y", 0, 0, 0, 0, 0); Scale("Motion", "x", 1, 1, 1, 1, 1); Scale("Motion", "y", 1, 1, 1, 1, 1); }
             if (animal == AnimalKind.Goat)
             {
                 switch (state)
@@ -389,7 +402,7 @@ namespace AnimalFootball.Editor
             ImportArt(); material = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/SpriteUnlit.mat"); circle = Sprite("circle"); ring = Sprite("ring");
             BuildAnimal(AnimalKind.Penguin); BuildAnimal(AnimalKind.Giraffe); AssetDatabase.SaveAssets();
         }
-        static Sprite Sprite(string name) { return AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/" + name + ".png"); }
+        static Sprite Sprite(string name) { if(name=="rudolph")return RudolphAuthoring.Frames()[0];if(name=="rudolph-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/rudolph-character.png"); if(name=="unicorn")return UnicornAuthoring.Frames()[0];if(name=="unicorn-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/unicorn-character.png");if(name=="cat")return CatAuthoring.Frames()[0];if(name=="cat-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/cat-character.png");if(name=="fox")return FoxAuthoring.Frames()[0];if(name=="fox-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/fox-character.png");if(name=="monkey")return MonkeyAuthoring.Frames()[0];if(name=="monkey-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/monkey-character.png");if(name=="trex")return TrexAuthoring.Frames()[0];if(name=="trex-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/trex-character.png"); if(name=="turtle")return TurtleAuthoring.Frames()[0];if(name=="turtle-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/turtle-character.png"); if(name=="elephant")return ElephantAuthoring.Frames()[0];if(name=="elephant-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/elephant-character.png");if(name=="octopus")return OctopusAuthoring.Frames()[0];if(name=="octopus-ultimate")return AssetDatabase.LoadAssetAtPath<Sprite>(Root+"/Resources/Cutins/octopus-character.png"); return AssetDatabase.LoadAssetAtPath<Sprite>(Root + "/Art/" + name + ".png"); }
         static SpriteRenderer MakeSprite(string name, Transform parent, Sprite sprite, Vector3 position, int order)
         {
             var t = Child(name, parent); t.localPosition = position; var sr = t.gameObject.AddComponent<SpriteRenderer>(); sr.sprite = sprite; sr.sharedMaterial = material; sr.sortingOrder = order; return sr;
@@ -401,7 +414,7 @@ namespace AnimalFootball.Editor
             var canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1400, 760); scaler.matchWidthOrHeight = .5f;
             var ui = canvasObject.AddComponent<ArenaUI>(); var root = (RectTransform)canvas.transform;
-            ui.portraits = new Sprite[4]; ui.cutinSprites = new Sprite[4]; for (int i = 0; i < 4; i++) { ui.portraits[i] = Sprite(AnimalInfo.Ids[i]); ui.cutinSprites[i] = Sprite(AnimalInfo.Ids[i] + "-ultimate"); }
+            ui.portraits = new Sprite[AnimalInfo.Ids.Length]; ui.cutinSprites = new Sprite[AnimalInfo.Ids.Length]; for (int i = 0; i < AnimalInfo.Ids.Length; i++) { ui.portraits[i] = Sprite(AnimalInfo.Ids[i]); ui.cutinSprites[i] = Sprite(AnimalInfo.Ids[i] + "-ultimate"); }
             var lobby = Panel("Lobby", root, new Vector2(1170, 620), Vector2.zero, new Color(.97f, .98f, .9f, .96f)); ui.lobby = lobby.gameObject;
             Label("Brand", lobby, "와일드 킥", 52, new Vector2(-340, 225), new Vector2(440, 80), Ink, TextAnchor.MiddleLeft);
             Label("Subtitle", lobby, "작은 발로, 큰 한 방.", 32, new Vector2(-340, 150), new Vector2(440, 60), Green, TextAnchor.MiddleLeft);
@@ -412,8 +425,8 @@ namespace AnimalFootball.Editor
             ui.online = Button("Online", lobby, "로그인 · 온라인 대전", new Vector2(-340, -250), new Vector2(440, 55), Green, Cream);
             ui.accountLabel = ui.online.GetComponentInChildren<Text>();
             Label("Roster title", lobby, "오늘의 선수", 27, new Vector2(235, 240), new Vector2(550, 50), Ink);
-            ui.animalButtons = new Button[4]; ui.animalBorders = new Image[4];
-            for (int i = 0; i < 4; i++)
+            ui.animalButtons = new Button[AnimalInfo.Ids.Length]; ui.animalBorders = new Image[AnimalInfo.Ids.Length];
+            for (int i = 0; i < AnimalInfo.Ids.Length; i++)
             {
                 float x = 30 + i * 140;
                 var b = Button(AnimalInfo.Names[i], lobby, "", new Vector2(x, 110), new Vector2(126, 170), new Color(.88f, .93f, .81f));
@@ -549,7 +562,7 @@ namespace AnimalFootball.Editor
             var heldCharge = new ArenaSimulation(AnimalKind.Giraffe, AnimalKind.Goat); heldCharge.State.players[1].x = 645;
             heldCharge.Action(1, "bump_start"); Advance(heldCharge, .5f); float storedCharge = heldCharge.State.players[1].bumpCharge;
             heldCharge.Action(0, "skill"); Require(heldCharge.State.players[1].mode == "charge" && heldCharge.State.players[1].bumpCharge >= storedCharge, "hit preserves charge");
-            heldCharge.Action(1, "bump_release"); heldCharge.Tick(1f / 60); Require(heldCharge.State.players[1].mode == "charge", "stunned release waits"); Advance(heldCharge, .24f); Require(heldCharge.State.players[1].mode == "headbutt", "release after recovery");
+            heldCharge.Action(1, "bump_release"); heldCharge.Tick(1f / 60); Require(heldCharge.State.players[1].mode == "charge", "stunned release waits"); Advance(heldCharge, heldCharge.State.players[1].stun + .02f); Require(heldCharge.State.players[1].mode == "headbutt", "release after recovery");
             var bounce = new ArenaSimulation(AnimalKind.Goat, AnimalKind.Penguin); bounce.State.ball.y = 60; bounce.State.ball.vy = -500; bounce.Tick(1f / 60);
             Require(bounce.State.ball.y >= ArenaSimulation.Top + ArenaSimulation.BallRadius && bounce.State.ball.vy > 0, "large ball wall bounce");
             Require(shortBump == 0 && fullBump == 0 && ChargeDistance(4) == 0, "headbutt does not propel player");
@@ -564,7 +577,7 @@ namespace AnimalFootball.Editor
             Require(feel.State.players[0].runSpeed >= 220, "original speed on first input"); Advance(feel, .7f); Require(feel.State.players[0].runSpeed == 340, "running cap");
             feel.Input(0, Vector2.zero); feel.Tick(1f / 60); Require(feel.State.players[0].runSpeed == 0, "release resets acceleration");
             feel = new ArenaSimulation(AnimalKind.Goat, AnimalKind.Penguin); var attacker = feel.State.players[0]; var victim = feel.State.players[1]; attacker.mode = "satan"; attacker.modeTime = 2; victim.x = attacker.x + 55;
-            feel.Tick(1f / 60); Require(victim.tumble > .5f && victim.stun > .9f && !feel.Action(1, "dash"), "ultimate tumble and action lock");
+            feel.Tick(1f / 60); Require(victim.carriedBy == attacker.id && victim.stun > 0 && !feel.Action(1, "dash"), "ultimate tumble and action lock");
             int impact = victim.impactId; victim.x = attacker.x + 30; feel.Tick(1f / 60); Require(victim.impactId == impact, "anti chain stun protection");
             attacker.mode = ""; attacker.x = 150; feel.State.ball.x = 700; feel.State.ball.vx = 0; Advance(feel, 1.3f); Require(victim.stun == 0 && victim.tumble == 0, "stun recovery");
             var goat = new ArenaSimulation(AnimalKind.Goat, AnimalKind.Penguin); goat.State.players[0].energy = 100;
@@ -581,15 +594,15 @@ namespace AnimalFootball.Editor
                 var destination = check.State.ball.flight.to;
                 Require(Vector2.Distance(new Vector2(rp.x, rp.y), new Vector2(destination.x, destination.y)) <= ArenaSimulation.RabbitRange + .01f, "rabbit timeout final clamp");
             }
-            for (int i = 0; i < 3; i++) { Require(rabbit.Action(0, "skill"), "rabbit chain " + i); Advance(rabbit, .3f); }
-            Require(!rabbit.Action(0, "skill"), "rabbit cooldown after third dash");
+            for (int i = 0; i < 3; i++) { Require(rabbit.Action(0, "dash"), "rabbit chain " + i); Advance(rabbit, .3f); }
+            Require(!rabbit.Action(0, "dash"), "rabbit cooldown after third dash");
             rabbit = new ArenaSimulation(AnimalKind.Rabbit, AnimalKind.Goat); rabbit.State.players[0].energy = 100;
             Require(!rabbit.Action(0, "ult"), "rabbit needs nearby ball"); rabbit.State.ball.x = 560; Require(rabbit.Action(0, "ult"), "rabbit loft"); Advance(rabbit, .8f);
             Require(rabbit.State.ball.held == "local", "ball held in air"); rabbit.Input(0, Vector2.zero, new V2(1200, 350)); rabbit.Action(0, "ult"); Advance(rabbit, .8f); Require(rabbit.State.ball.z == 0, "rabbit landing");
             var penguin = new ArenaSimulation(AnimalKind.Penguin, AnimalKind.Goat); penguin.State.players[0].energy = 100; penguin.Action(0, "ult"); Advance(penguin, .9f); Require(penguin.State.projectiles.Count == 2 && penguin.State.ice.Count > 0, "penguin ice projectiles");
             var giraffe = new ArenaSimulation(AnimalKind.Giraffe, AnimalKind.Goat); giraffe.State.players[1].x = 640; giraffe.Action(0, "skill"); Require(giraffe.State.players[1].vx > 0, "neck knockback");
             var goals = new ArenaSimulation(AnimalKind.Goat, AnimalKind.Penguin); goals.State.ball.x = 1310; goals.State.ball.vx = 600; goals.Tick(1f / 60); Require(goals.State.score[0] == 1, "goal scoring"); Advance(goals, 2); Require(goals.State.ball.x == 700, "kickoff reset");
-            goals.State.remaining = .01f; goals.Tick(1f / 60); Require(goals.State.phase == "finished", "full time");
+            goals.State.kickoff = 0; goals.State.remaining = .01f; goals.Tick(1f / 60); Require(goals.State.phase == "finished", "full time");
             Debug.Log("ANIMAL_FOOTBALL_RULES_PASS: freeze, goat rush, rabbit chain/aim/landing, penguin ice, giraffe sweep, goal/reset/full-time.");
         }
         public static void ConfigureWeb()

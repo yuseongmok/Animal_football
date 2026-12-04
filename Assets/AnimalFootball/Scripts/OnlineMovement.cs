@@ -15,15 +15,16 @@ namespace AnimalFootball
         public int PendingCount => pending.Count;
         Vector2 predicted, visualOffset;
         float speed, receivedAt, submittedAt;
-        bool initialized;
+        bool initialized;MatchState predictionState;PlayerState predictionPlayer;
         int impact, lastAck, lastSubmitted;
 
-        static void Advance(ref Vector2 position, ref float runSpeed, Vector2 move, float dt)
+        void Advance(ref Vector2 position, ref float runSpeed, Vector2 move, float dt)
         {
             move = Vector2.ClampMagnitude(move, 1);
             runSpeed = move.sqrMagnitude > 0 ? Mathf.Min(340, Mathf.Max(220, runSpeed) + 240 * dt) : 0;
-            position = Clamp(position + move * runSpeed * dt);
+            position = Clamp(position + move * runSpeed * RainbowMultiplier(position) * dt);
         }
+        float RainbowMultiplier(Vector2 pos)=>predictionState!=null&&predictionPlayer!=null&&ArenaSimulation.OnRainbowAt(predictionState,predictionPlayer,pos.x,pos.y)?1.25f:1;
         static Vector2 Clamp(Vector2 p) => new Vector2(Mathf.Clamp(p.x, ArenaSimulation.Left + 24, ArenaSimulation.Right - 24), Mathf.Clamp(p.y, ArenaSimulation.Top + 24, ArenaSimulation.Bottom - 24));
 
         public void Submit(int sequence, Vector2 movement, float now)
@@ -40,11 +41,12 @@ namespace AnimalFootball
 
         public void Receive(MatchState state, int side, float now, float rtt, bool reset = false)
         {
-            var p = state.players[side];
+            var p = state.players[side];predictionState=state;predictionPlayer=p;
             if (!reset && p.inputAck < lastAck) return;
             var server = new Vector2(p.x, p.y);
             var previousPrediction = predicted;
-            bool ordinary = state.phase == "playing" && state.freeze <= 0 && state.goalDelay <= 0 && state.kickoff <= 0 && p.stun <= 0 && !p.forfeited && (string.IsNullOrEmpty(p.mode) || p.mode == "charge");
+            bool ordinary = state.phase == "playing" && state.freeze <= 0 && state.goalDelay <= 0 && state.kickoff <= 0 && p.stun <= 0 && string.IsNullOrEmpty(p.grabbedBy) && string.IsNullOrEmpty(p.pulledBy) && string.IsNullOrEmpty(p.carriedBy) && string.IsNullOrEmpty(p.rideBy) && !p.forfeited && (string.IsNullOrEmpty(p.mode) || p.mode == "charge");
+            foreach(var tree in state.trees)if(tree.fall<=0&&tree.life>0&&tree.owner!=p.id&&!(state.mode=="teams"&&tree.side%2==p.side%2)&&Vector2.Distance(server,new Vector2(tree.x,tree.y))<180)ordinary=false;
             foreach (var ice in state.ice) if (Vector2.Distance(server, new Vector2(ice.x, ice.y)) < ice.r + 24) ordinary = false;
             ordinary &= new Vector2(p.vx, p.vy).sqrMagnitude < 400;
             bool hardReset = !initialized || reset || !ordinary || !Predicting || impact != p.impactId;
@@ -66,7 +68,7 @@ namespace AnimalFootball
             float fraction = Mathf.Clamp(now - submittedAt, 0, Tick);
             var render = predicted;
             // Fractional preview keeps render/input response independent of the 30Hz send clock.
-            if (movement.sqrMagnitude > 0) render += movement * Mathf.Max(220, speed) * fraction;
+            if (movement.sqrMagnitude > 0) render += movement * Mathf.Max(220, speed) * RainbowMultiplier(render) * fraction;
             visualOffset *= Mathf.Exp(-20 * Mathf.Clamp(dt, 0, .05f));
             Position = Clamp(render + visualOffset);
         }

@@ -1,0 +1,56 @@
+Unicorn — 별회오리 / 무지개길
+2026-12-04
+12th character, unlock1650 coins, skill cooldown9s.
+
+Rules:
+- Star windup0.18s, forward380 units/s up to1.2s, capture radius82 player/86 ball.
+- On contact vortex stops and holds captured targets0.7s, orbiting its center; server chooses independent random ejection angles. Player launch700, stun0.4s/roll0.45s, ball launch950 with owner credit.
+- Allies, ultimate-protected targets and held/airborne balls excluded. Charge retained. Owner forfeiture releases trapped targets, goal reset clears effects.
+- Rainbow rearing/stomp0.6s, road placed at0.32s, six-second duration,extends from100 units behind caster to the arena boundary along aim,300 wide.
+- Self/team on road: movement1.25x, skill cooldown recovery1.5x, headbutt knockback1.2x. No stacking; exits remove buff, royale self only. Online position prediction includes road multiplier.
+- Post-contact position clamp prevents boundary collisions pushing ejected players outside pitch.
+
+Presentation:
+Six dedicated poses, head sweep star cast, front-hoof stomp; pooled three swirling ribbons/10 golden stars per vortex, seven translucent rainbow bands and cycling buff rings. Shared layered comic cutin, purple/pastel streaks, white pony art.
+Texture caps1024 for sheet/cutin, no mipmaps. Procedural effects reuse existing material and pooled geometry. Synthesized launch/capture/release/rainbow cues.
+
+Image workflow: built-in image_gen, genuine generated alpha preserved, no CLI.
+Final assets:
+Assets/AnimalFootball/Resources/Unicorn/poses.png
+Assets/AnimalFootball/Resources/Cutins/unicorn-character.png
+Sources:
+C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-36d63c02-a051-476d-bcb4-6731b82140c8.png
+C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-5630cb9b-a663-45c8-8c35-32868045441b.png
+Prompt set:
+1. Transparent1536x1024,3x2 equal cells, same full-body plump baby unicorn facing right. Ivory horse body, tiny black eyes, round pink muzzle, short golden horn, pastel pink/lavender/mint mane/tail, short legs/lilac hooves. Flat casual cartoon, moderate brown outline, two-tone shading, no wings/clothes/text/background. Six poses neutral, lowered horn, head sweep, rear, stomp, recovery; consistent scale/foot baseline/margins.
+2. Same unicorn full-body transparent ultimate cutin; rearing front hooves ready to stomp, determined cute face, mane swishing, short rainbow flourish and golden stars. Same flat style, no words/frame/scenery, ample margins.
+Verification:233 server tests passed, including10 unicorn mechanics checks,6 additional2/4-player ultimate sync cases, unlock persistence. Real Android/friend gameplay feel requires device testing.
+Unity Rules and Play Mode passed; PC/mobile star/cutin/rainbow and12-card shop inspected. Ground road uses pooled LineRenderer stripes after mesh display correction.
+Expanded road verified in Unity PC/mobile screenshots and233 server tests. Final deployment c27603b4-438b-4f70-aa6a-5367908c1fe8,24.38 MiB package; live current HTML,4 assets,compression and account API verified.
+
+Baby-proportion art revision (2026-12-04):
+Replaced existing poses.png and unicorn-character.png via built-in image_gen; generated alpha preserved. Gameplay values and rainbow geometry unchanged.
+Sheet source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-35e64184-edcc-4894-bfdc-114688bc2ffe.png
+Cutin source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-be172c77-7409-4b45-8e44-28636bc705bc.png
+Prompt set:
+- Edit the six-pose unicorn sheet using goat.png as primary silhouette/style reference. Nearly invisible neck, low wide bean torso, oversized round cheeks, tiny stubby legs, short pink horse muzzle, small golden horn, compact pink/lavender/mint tufts and tiny curled tail. Flat ivory/beige cel colors with brown outlines. Preserve3x2 grid, right-facing six poses neutral/charge/cast/rear/stomp/recovery, full-body margin and common foot baseline; genuine transparent background, no text/ground.
+- Replace tall cutin anatomy with the exact revised sprite design. Low broad body even with front hooves raised, determined cute eyes, short rainbow flourish and three gold stars, no scenery/clothes/frame/text, genuine transparency.
+Final asset paths:
+Assets/AnimalFootball/Resources/Unicorn/poses.png
+Assets/AnimalFootball/Resources/Cutins/unicorn-character.png
+Baby art revision validated in Unity Rules/Play Mode, shop comparison and mobile cutin screenshots. WebGL build passed. Deployed06642b10-7c38-479b-b600-1e4d2088167a;24.15 MiB. Live current HTML,4 assets,compression and account API passed.
+
+Unicorn meteor revision (2026-12-04): vortex visual/capture radius +20%, brighter wider spirals. Rainbow reveals from caster toward both arena edges in 0.25s, lasts6s. Authoritative random meteors every0.6s with0.55s warning; enemy/ball radial knockback, allies and ultimate-protected players excluded. Pooled effects, procedural impact sound.238 server tests and Unity Rules/Play Mode passed; PC/mobile aspect screenshots checked. Physical Android and friend-session testing still pending.
+Meteor revision deployed65f2bdb8-9e26-45d1-812e-435ce6bb784c;24.14 MiB. Live latest HTML,4 assets,compression/account API verified.
+
+Horizontal rapid meteor revision: rainbow always fx1/fy0 at caster Y, spans x80..1320 independent of aim. Initial meteor delay0.2s, cadence0.3s (was0.6), fall0.32s (was0.55). Larger star/tail,1.5x impact burst, lower impact sound and local proximity shake within240. Physics force unchanged.238 server tests passed.
+Rapid meteors: Unity Rules/Play Mode and WebGL build passed; impact screenshot inspected. Deployed130c9ef5-dcad-4eec-9e52-0332148b43e4,24.14 MiB. Live HTML/4 assets/compression/account API passed.
+
+Full arena revision: rainbow covers x80..1320/y55..705 with7 rectangular stripes expanding from caster. Buff applies to self/team throughout arena. Meteors uniformly sample x108..1292/y83..677. Enemy impact stun0.8s (was0.18), push unchanged; ultimate immunity/charge preservation retained.238 server tests passed.
+
+Superseding full-arena revision (NOT deployed): final road width450 (previous300), horizontal full length, caster-centered/clipped to arena. Buff halfwidth225, meteors sample halfwidth200 inside arena. Pooled layered white/blue cloud puffs at both ends, gentle bob.0.8s meteor stun retained.238 tests and Unity Play Mode passed.
+Final cloud-road deployed a7a01443-b438-489d-bd4e-da536c8413be;24.14 MiB. Unity build and live HTML/4 assets/compression/account API passed. Physical Android/friend-session verification pending.
+
+Meteor polish: pooled3-layer tapered line flames (pink/gold/cream), pooled star flash and8 fragments,0.32s cleanup. Server and offline simulation tag actual meteor collision quality hit/ground; protected/held targets do not trigger hit feedback. Ground softer cue/burst, actual hit stronger cue/burst and owner haptics, local victim existing impact feedback. Gameplay unchanged.239 server tests and Unity Play Mode passed.
+Polish build passed; deployed a91d937d-4aae-4051-8e8c-f69626c66273,24.15 MiB. Live asset verification awaiting propagation.
+Propagation complete: live latest HTML,4 assets,compression/account API all passed.

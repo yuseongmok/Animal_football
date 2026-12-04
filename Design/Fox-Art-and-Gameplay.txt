@@ -1,0 +1,17 @@
+Fox / 여우 — 2026-12-04
+
+Tenth animal, 1350 C; practice preview available.
+Normal skill 잔상: 7-second cooldown. Forward physical clone travels at 850 units/s for 0.6 seconds (wall ends it), each target hit once. Enemy knockback 780 / stun and tumble 0.65 seconds. Ground ball knockback 1000, no ball stun. Own/team excluded, protected targets excluded. Caster invisible for 1.2 seconds, still vulnerable and able to move; ally/self sees 30% opacity. Enemy body/ring/nameplate/charge indicators/new foot dust hidden.
+Ultimate 환영의 공: shared 0.7-second cutin then 0.75-second three-ball shuffle, random real slot/orientation. Two fake balls + existing real ball, 6-second total trick life. All render using same ball sprite, size, rotation and shadow. Ally/caster sees green ring under true ball; enemy/royale other seats do not. Fake balls bounce inside field without scoring. Enemy contact consumes fake and explodes in radius90 with knockback850/stun0.65; allies and guarded ultimates unharmed. Existing trick replaced rather than stacking more than three balls. Cannot cast while real ball is airborne/held. Goal/reset/expiry/owner forfeit clean up trick and release shuffle lock.
+Online rules run on server; Unity mirrors rules for local/practice. Visibility is normal-client presentation, not anti-cheat secrecy against inspecting network state.
+
+Built-in image_gen used, transparent alpha preserved. Final assets copied into project:
+Assets/AnimalFootball/Resources/Fox/poses.png
+Prompt: Create 2x2 equal-cell transparent sprite sheet of one cute baby fox for casual 2D animal football. Match rabbit simple flat cel colors, warm dark outline, tiny oval eyes, small mouth. Orange fur, cream cheeks/belly, dark tiny paws, fluffy white-tipped tail, triangular ears, short four-legged plump body, facing right. Neutral, crouched forward launch, running clone, magical front-paws-lifted ultimate. Consistent size, clear margins, no text/background/glow/ground shadow.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-1061a670-02c6-4e09-96a8-88f8a4e70304.png
+Assets/AnimalFootball/Resources/Cutins/fox-character.png
+Prompt: Same exact baby fox, orange/cream, white-tipped tail, teal scarf, tiny eyes/sly smile, short plump body; raise front paws to conjure three identical soccer balls in an arc. All contained with margins, right-facing, casual flat comic style, transparent, no text/scenery.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-14b68f91-2391-4818-9a6f-8c31e981c183.png
+
+Initial rule verification: 197 server tests passed, including real WebSocket freeze/resume, fox 2/4-player cutin synchronization, normal/ultimate rules, safeguards and unlock persistence. Real Android device feel is not yet verified.
+Final Unity FOX_RULES_PASS and FOX_PLAY_PASS passed, WebGL build and deployed HTML/assets/compression/account API passed. Deployment 437b3170-b479-44ae-b44d-9f7642f69666 (21.82 MiB).

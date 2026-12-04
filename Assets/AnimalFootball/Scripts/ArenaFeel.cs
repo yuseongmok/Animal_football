@@ -56,12 +56,12 @@ namespace AnimalFootball
                 var p = match.players[i];
                 if (p.impactId > impacts[i]) { impacts[i] = p.impactId; if (arena.InMatch) Impact(i == arena.LocalSide, .22f); }
                 Vector3 feet = ArenaSimulation.World(p.x, p.y) + Vector3.down * .15f;
-                var chargeRing = chargeRings[i]; chargeRing.enabled = arena.InMatch && p.mode == "charge";
+                var chargeRing = chargeRings[i]; chargeRing.enabled = arena.InMatch && !FoxView.Hidden(match,p,arena.LocalSide) && p.mode == "charge";
                 bool full = p.bumpCharge >= .999f;
                 float pulse = full ? 1 + Mathf.Sin(match.clock * 12) * .08f : .65f + p.bumpCharge * .35f;
                 chargeRing.transform.position = feet; chargeRing.transform.localScale = new Vector3(pulse, pulse * .4f, 1);
                 chargeRing.color = full ? new Color(1, .85f, .08f, .95f) : new Color(.2f, .9f, 1, .35f + p.bumpCharge * .4f);
-                if (arena.InMatch && match.freeze <= 0 && match.goalDelay <= 0 && match.kickoff <= 0 && p.stun <= 0 && p.runSpeed > 100)
+                if (arena.InMatch && !FoxView.Hidden(match,p,arena.LocalSide) && match.freeze <= 0 && match.goalDelay <= 0 && match.kickoff <= 0 && p.stun <= 0 && p.runSpeed > 100)
                 {
                     step[i] -= dt;
                     if (step[i] <= 0)
@@ -74,7 +74,7 @@ namespace AnimalFootball
                 }
                 for (int j = 0; j < 3; j++)
                 {
-                    var star = stars[i * 3 + j]; star.enabled = arena.InMatch && p.stun > 0;
+                    var star = stars[i * 3 + j]; star.enabled = arena.InMatch && !FoxView.Hidden(match,p,arena.LocalSide) && p.stun > 0 && !match.players.Exists(owner=>owner.animal=="trex"&&owner.mode=="mawhold"&&owner.id==p.grabbedBy);
                     float angle = match.clock * 7 + j * Mathf.PI * 2 / 3;
                     star.transform.position = feet + new Vector3(Mathf.Cos(angle) * .42f, 1.55f + Mathf.Sin(angle) * .15f, 0);
                     star.transform.localScale = Vector3.one * .065f; star.color = new Color(1, .85f, .12f);

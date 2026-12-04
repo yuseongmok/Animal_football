@@ -7,7 +7,7 @@ namespace AnimalFootball
         void Awake()
         {
             ui=GetComponentInParent<ArenaUI>();arena=FindFirstObjectByType<ArenaController>();
-            cutins=new[]{new ApprovedGoatCutin(ui),new ApprovedGoatCutin(ui,true),new ApprovedGoatCutin(ui,false,true),new ApprovedGoatCutin(ui,false,false,true)};
+            cutins=new[]{new ApprovedGoatCutin(ui),new ApprovedGoatCutin(ui,true),new ApprovedGoatCutin(ui,false,true),new ApprovedGoatCutin(ui,false,false,true),new ApprovedGoatCutin(ui,false,false,false,true),new ApprovedGoatCutin(ui,false,false,false,false,true),new ApprovedGoatCutin(ui,false,false,false,false,false,true),new ApprovedGoatCutin(ui,false,false,false,false,false,false,true),new ApprovedGoatCutin(ui,false,false,false,false,false,false,false,true),new ApprovedGoatCutin(ui,false,false,false,false,false,false,false,false,true),new ApprovedGoatCutin(ui,false,false,false,false,false,false,false,false,false,true),new ApprovedGoatCutin(ui,unicorn:true),new ApprovedGoatCutin(ui,rudolph:true)};
         }
         void OnEnable(){started=Time.unscaledTime;UISound.Play(false);}
         void LateUpdate()

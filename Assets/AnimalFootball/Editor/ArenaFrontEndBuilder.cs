@@ -106,8 +106,8 @@ namespace AnimalFootball.Editor
             front.hero = Pic(root, "Selected character", ui.portraits[0], new Vector2(-365, 70), new Vector2(370, 370));
             front.heroName = T(root, "Character name", "염소", 40, new Vector2(-365, -165), new Vector2(500, 60), Cream);
             front.heroSkill = T(root, "Character abilities", "들이받기 / 사탄화", 22, new Vector2(-365, -215), new Vector2(590, 45), Cream);
-            front.selection = new Image[4];
-            for (int i = 0; i < 4; i++)
+            front.selection = new Image[AnimalInfo.Ids.Length];
+            for (int i = 0; i < AnimalInfo.Ids.Length; i++)
             {
                 var card = B(root, "Select " + AnimalInfo.Ids[i], "", new Vector2(-550 + i * 122, -300), new Vector2(108, 100), Cream);
                 front.selection[i] = card.GetComponent<Image>(); Pic(card.transform, "Portrait", ui.portraits[i], Vector2.zero, new Vector2(93, 93));
@@ -129,23 +129,23 @@ namespace AnimalFootball.Editor
             T(root, "Shop title", "동물 상점", 42, new Vector2(-300, 320), new Vector2(340, 65), Cream);
             var wallet = Box(root, "Shop wallet", new Vector2(505, 320), new Vector2(310, 58), Yellow);
             front.shopBalance = T(wallet, "Shop coins", "0 C", 28, Vector2.zero, new Vector2(280, 50), Ink);
-            front.shopStates = new Text[4];
-            for (int i = 0; i < 4; i++)
+            front.shopStates = new Text[AnimalInfo.Ids.Length];
+            for (int i = 0; i < AnimalInfo.Ids.Length; i++)
             {
-                float x = -550 + i % 2 * 240, y = 130 - i / 2 * 255;
-                var card = B(root, "Shop " + AnimalInfo.Ids[i], "", new Vector2(x, y), new Vector2(220, 235), i < 2 ? Mint : new Color(.7f, .77f, 1));
-                Pic(card.transform, "Animal", ui.portraits[i], new Vector2(0, 25), new Vector2(165, 165));
-                T(card.transform, "Name", AnimalInfo.Names[i], 26, new Vector2(0, -65), new Vector2(200, 40), Ink);
-                front.shopStates[i] = T(card.transform, "Price", i < 2 ? "보유" : i == 2 ? "300 C" : "450 C", 19, new Vector2(0, -97), new Vector2(200, 30), Ink);
+                float x = -590 + i % 5 * 128, y = 180 - i / 5 * 180;
+                var card = B(root, "Shop " + AnimalInfo.Ids[i], "", new Vector2(x, y), new Vector2(120, 165), i < 2 ? Mint : new Color(.7f, .77f, 1));
+                Pic(card.transform, "Animal", ui.portraits[i], new Vector2(0, 20), new Vector2(105, 100));
+                T(card.transform, "Name", AnimalInfo.Names[i], 21, new Vector2(0, -42), new Vector2(130, 30), Ink);
+                front.shopStates[i] = T(card.transform, "Price", i < 2 ? "보유" : AnimalInfo.Costs[i] + " C", 14, new Vector2(0, -66), new Vector2(112, 25), Ink);
                 UnityEditor.Events.UnityEventTools.AddIntPersistentListener(card.onClick, front.SelectStore, i);
             }
-            var detail = Box(root, "Selected animal offer", new Vector2(290, 0), new Vector2(710, 505), Cream);
-            front.shopHero = Pic(detail, "Offer portrait", ui.portraits[0], new Vector2(-170, 70), new Vector2(290, 290));
-            front.shopName = T(detail, "Offer title", "염소", 47, new Vector2(155, 155), new Vector2(310, 70), Ink);
-            front.shopDescription = T(detail, "Offer abilities", "", 23, new Vector2(155, 35), new Vector2(310, 170), Ink);
-            front.purchase = B(detail, "Unlock animal", "", new Vector2(0, -155), new Vector2(620, 70), Yellow);
+            var detail = Box(root, "Selected animal offer", new Vector2(350, 0), new Vector2(580, 505), Cream);
+            front.shopHero = Pic(detail, "Offer portrait", ui.portraits[0], new Vector2(-145, 70), new Vector2(240, 260));
+            front.shopName = T(detail, "Offer title", "염소", 47, new Vector2(125, 155), new Vector2(260, 70), Ink);
+            front.shopDescription = T(detail, "Offer abilities", "", 23, new Vector2(125, 35), new Vector2(260, 170), Ink);
+            front.purchase = B(detail, "Unlock animal", "", new Vector2(0, -155), new Vector2(520, 70), Yellow);
             front.shopPrice = front.purchase.GetComponentInChildren<Text>();
-            front.shopNotice = T(detail, "Purchase feedback", "", 17, new Vector2(0, -215), new Vector2(650, 45), Ink);
+            front.shopNotice = T(detail, "Purchase feedback", "", 17, new Vector2(0, -215), new Vector2(540, 45), Ink);
             Move(ui.shop.transform, root, new Vector2(380, -315), new Vector2(540, 52)); Style(ui.shop, Mint); ui.shop.GetComponentInChildren<Text>().text = "코인 체험 · 더미 광고 / 모의 결제";
             T(root, "Shop footer", "선수 영입", 23, new Vector2(-420, -315), new Vector2(450, 45), Cream);
         }

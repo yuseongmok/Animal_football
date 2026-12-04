@@ -1,0 +1,21 @@
+Rudolph (13th character), 2026-12-04
+- Skill: tree summon,8s cooldown,190-unit forward target,0.5s telegraph,0.7s stun/knockback on enemy, ball knockback. Tree radius52 stays3s, blocks hostile players and ball using swept collision. Self/team can pass.
+- Ultimate Santa:4s automatic850-unit/s drive,1.8rad/s steering cap,wall reflection,0.8s contact stun with0.65s same-target guard. Immune to interruption.
+- Teams: all active allies automatically board regardless of distance. Passenger cannot attack/leave; drops carried ball, becomes protected. Ends with driver,goal,forfeit or match finish. No boarding opponents in royale.
+- Art: built-in image_gen, generated alpha preserved.6-cell atlas poses neutral/crouch/cast/Santa-sleigh/bank/tree,1024 import cap. Separate layered Santa cutin.
+Assets: Assets/AnimalFootball/Resources/Rudolph/poses.png; Assets/AnimalFootball/Resources/Cutins/rudolph-character.png.
+Source atlas: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-0d11413c-3b1f-47a6-8cec-e84003966d44.png
+Source cutin: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-f5b9d77c-3ec5-49bb-ab42-354a43e3b5f8.png
+Prompt set: transparent1536x1024,3x2 equal cells; plump short-necked baby caramel reindeer,cream muzzle/tummy,small black eyes,peach cheeks,red nose,tiny branching antlers,flat cel colors,brown outlines matching goat.6 full-body right-facing poses:stand,crouch,tree cast,Santa driver in red/gold two-seat sleigh with empty adjacent seat,banked sleigh,decorated pine with star/baubles. No text/grid/scenery. Cutin:same Santa Rudolph driving red/gold sleigh,dynamic rightward charge,snow puffs/gold sparks,empty second seat,transparent,no text/frame.
+Validation:255 server tests passed, including9 Rudolph mechanics,6 ultimate peer sync,1 unlock persistence. Unity Rules and Play Mode passed with13-card shop,tree fall/impact,PC/mobile cutin,forced teammate ride and release screenshots. Physical Android/friend playtest pending.
+Final shop layout:5 columns/3 rows, compact price text. Unity Play Mode rechecked after layout correction.
+Final WebGL build passed; deployed c79834d3-ddbd-44a2-9daa-e2883375c68b. Package26.11 MiB (+1.96 MiB). Live latest HTML,4 build assets,compression and account API verified. Physical Android/friend playtest not performed.
+Pulling-team revision: teammate now keeps original size/appearance, Run motion and team ring,145 units forward along heading (clamped arena bounds), two curved reins. Automatic binding/action lock/protection/end release retained.256 regression tests passed, spacing-adjusted Rudolph10 tests passed.
+Pulling revision Unity Play Mode/build passed. Deployed ad5060c1-302c-4f36-82af-78712b4e969b,26.13 MiB. Live current HTML,4 assets,compression/account API passed. Screenshots Validation/Rudolph-Pulling.png and Rudolph-Pulling-Mobile.png.
+Baby redesign: low wide bean torso, almost no neck, short chunky legs, small dot eyes, closed smile, matte red nose, tiny one-branch antlers. Applied consistently to neutral/crouch/cast/sleigh/bank and Santa cutin; original transparent alpha preserved.
+Atlas source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-178e0293-2e8b-43b9-9363-6957c3fe8239.png
+Cutin source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-6e725ba0-ef6a-4db7-bb10-ad3b2cacd43b.png
+New Sounds mapping: tree_land=루돌프 트리; rudolph_santa=루돌프 산타 시전; rainbow_open=유니콘 무지개길; star_meteor=별운석 낙하; cat_hunt=고양이 사냥; cat_cast=고양이 궁극기시전; cat_barrage=고양이 냥냥펀치 다단히트 반복재생.
+Cat barrage uses one shared looping source, pauses during cutin, stops on goal/finish/skill end/disable; existing contact cues retained. Santa cast plays once on mode entry. Audio remains external to startup archive.
+Validation: Rudolph Rules + Play Mode passed; PC/mobile screenshots inspected; all35 MP3s decoded; cat and shell repeat pause/resume/end/goal/disable tests passed. Physical Android/audio loudness playtest pending.
+Baby redesign release: Unity WebGL build Success; deployed 91129e8b-5711-43c3-bb3a-25d890578a54;26.59MiB package. Live HTML/all4 build assets/compression/account API passed; all7 new remote MP3 SHA256 hashes match packaged originals.

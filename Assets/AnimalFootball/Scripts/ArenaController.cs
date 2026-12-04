@@ -51,6 +51,7 @@ namespace AnimalFootball
             network.Received += OnNetwork;
             network.Failed += message => ui.Notify(message);
             ui.Bind(this);
+            InkScreen.Build(this);
             markerTexture = new Texture2D(32, 24, TextureFormat.RGBA32, false);
             for (int y = 0; y < 24; y++) for (int x = 0; x < 32; x++) markerTexture.SetPixel(x, y, Mathf.Abs(x - 15.5f) <= y * .65f ? new Color(1, .86f, .15f) : Color.clear);
             markerTexture.Apply(); markerSprite = Sprite.Create(markerTexture, new Rect(0, 0, 32, 24), new Vector2(.5f, .5f), 60);
@@ -234,7 +235,7 @@ namespace AnimalFootball
         }
         void ReadAim()
         {
-            var p = Match.players[LocalSide]; if (p.mode != "aim") return;
+            var p = Match.players[LocalSide]; if(p.animal=="elephant"){aim=null;return;} if (p.mode != "aim") return;
             var pointer = Pointer.current; if (pointer == null) return;
             if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
             {
@@ -278,7 +279,7 @@ namespace AnimalFootball
                 ? Vector3.Lerp(ballRoot.position, ballTarget, 1 - Mathf.Exp(-35 * Time.unscaledDeltaTime)) : ballTarget;
             forceOnlineSnap = false;
             ballGraphic.localPosition = new Vector3(0, b.z / 75 + .15f, 0);
-            if (!string.IsNullOrEmpty(b.held)) ballGraphic.localPosition += new Vector3(.75f, .65f, 0);
+            if (!string.IsNullOrEmpty(b.held) && b.z > 0) ballGraphic.localPosition += new Vector3(.75f, .65f, 0);
             ballGraphic.localScale = Vector3.one * 2 * (1 + b.z / 400);
             ballGraphic.localRotation = Quaternion.Euler(0, 0, -(b.x + b.y) * 2);
             ballShadow.localScale = new Vector3(.8f + b.z / 250, .3f, 1);
@@ -306,10 +307,10 @@ namespace AnimalFootball
             }
             for (int i = 0; i < Match.players.Count; i++)
             {
-                var p = Match.players[i]; aimPool[i].enabled = aimLines[i].enabled = p.mode == "aim";
-                if (p.mode != "aim") continue;
+                var p = Match.players[i]; aimPool[i].enabled = aimLines[i].enabled = (p.mode == "aim" || ArenaSimulation.ElephantAir(p));
+                if (p.mode != "aim" && !ArenaSimulation.ElephantAir(p)) continue;
                 Vector3 target = ArenaSimulation.World(p.aim.x, p.aim.y); aimPool[i].transform.position = target;
-                aimPool[i].transform.localScale = Vector3.one * (1.4f + Mathf.Sin(Time.unscaledTime * 12) * .1f); aimPool[i].color = new Color(1, .6f, .8f);
+                aimPool[i].transform.localScale = Vector3.one * (p.animal == "elephant" ? ArenaSimulation.ElephantRadius*2/50/ringSprite.bounds.size.x : 1.4f + Mathf.Sin(Time.unscaledTime * 12) * .1f); aimPool[i].color = p.animal=="elephant"?new Color(1,.67f,.2f):new Color(1, .6f, .8f);
                 aimLines[i].SetPosition(0, ArenaSimulation.World(p.x, p.y)); aimLines[i].SetPosition(1, target);
                 aimLines[i].startColor = aimLines[i].endColor = new Color(1, .6f, .8f, .6f);
             }

@@ -81,9 +81,9 @@ namespace AnimalFootball
             var p=arena.network.Profile;
             if(!success){progress.text="보상 잔액은 로비에서 다시 확인해주세요.";return;}
             if(p==null){progress.text="로그인하면 동물을 해금할 수 있어요.";return;}
-            int next=Array.IndexOf(p.unlocked,"rabbit")<0?2:Array.IndexOf(p.unlocked,"giraffe")<0?3:-1;
+            int next=Array.IndexOf(p.unlocked,"rabbit")<0?2:Array.IndexOf(p.unlocked,"giraffe")<0?3:Array.IndexOf(p.unlocked,"octopus")<0?4:Array.IndexOf(p.unlocked,"elephant")<0?5:Array.IndexOf(p.unlocked,"turtle")<0?6:Array.IndexOf(p.unlocked,"trex")<0?7:Array.IndexOf(p.unlocked,"monkey")<0?8:Array.IndexOf(p.unlocked,"fox")<0?9:Array.IndexOf(p.unlocked,"cat")<0?10:Array.IndexOf(p.unlocked,"unicorn")<0?11:Array.IndexOf(p.unlocked,"rudolph")<0?12:-1;
             if(next<0){progress.text="모든 동물 보유! 다른 선수로도 도전해보세요.";return;}
-            int remaining=Mathf.Max(0,(next==2?300:450)-p.coins);
+            int remaining=Mathf.Max(0,AnimalInfo.Costs[next]-p.coins);
             progress.text=remaining==0?AnimalInfo.Names[next]+" 해금 가능 · 동물 상점에서 영입하세요":AnimalInfo.Names[next]+" 해금까지 "+remaining+" C · 현재 "+p.coins+" C";
         }
         void LateUpdate()

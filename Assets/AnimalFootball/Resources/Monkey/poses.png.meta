@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 8e3b5c0dcda619d499c284fad992687f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4597420016675803119
+    second: poses_0
+  - first:
+      213: 3670290726506685596
+    second: poses_1
+  - first:
+      213: 146533546788488589
+    second: poses_2
+  - first:
+      213: 5515846339038471425
+    second: poses_3
+  - first:
+      213: 3482482879155962473
+    second: poses_4
+  - first:
+      213: -7071211512157296922
+    second: poses_5
+  - first:
+      213: 2034495264124033680
+    second: poses_6
+  - first:
+      213: 5205525323888288345
+    second: poses_7
+  - first:
+      213: 4328734978537511558
+    second: poses_8
+  - first:
+      213: 5211589386608924564
+    second: poses_9
+  - first:
+      213: -2117619573359314009
+    second: poses_10
+  - first:
+      213: 921920939852870784
+    second: poses_11
+  - first:
+      213: -5001657689492638081
+    second: poses_12
+  - first:
+      213: -4469581611299452413
+    second: poses_13
+  - first:
+      213: 7551290274135473401
+    second: poses_14
+  - first:
+      213: 7986030843026737680
+    second: poses_15
+  - first:
+      213: 4588163512212349177
+    second: poses_16
+  - first:
+      213: -7122518711056724427
+    second: poses_17
+  - first:
+      213: -6271214799859866877
+    second: poses_18
+  - first:
+      213: 9132011833465160042
+    second: poses_19
+  - first:
+      213: 5929403904845418617
+    second: poses_20
+  - first:
+      213: -2475127293812729949
+    second: poses_21
+  - first:
+      213: 5539598760349546794
+    second: poses_22
+  - first:
+      213: -2052449567230986181
+    second: poses_23
+  - first:
+      213: 8255727032887310571
+    second: poses_24
+  - first:
+      213: 5789615866548908911
+    second: poses_25
+  - first:
+      213: 2621030574447355251
+    second: poses_26
+  - first:
+      213: -7113919477032774383
+    second: poses_27
+  - first:
+      213: 6722322702487478836
+    second: poses_28
+  - first:
+      213: 7723527624306679285
+    second: poses_29
+  - first:
+      213: 5620879055603978931
+    second: poses_30
+  - first:
+      213: 7307449252876164572
+    second: poses_31
+  - first:
+      213: 3415150553342080369
+    second: poses_32
+  - first:
+      213: -6212942945112407764
+    second: poses_33
+  - first:
+      213: 1568929132075476164
+    second: poses_34
+  - first:
+      213: -1470077174348722062
+    second: poses_35
+  - first:
+      213: -3995626757160214688
+    second: poses_36
+  - first:
+      213: -6388522973399506368
+    second: poses_37
+  - first:
+      213: 4704170419573786709
+    second: poses_38
+  - first:
+      213: 3317998749608419324
+    second: poses_39
+  - first:
+      213: 843904063733837451
+    second: monkey-idle
+  - first:
+      213: 260692501043267711
+    second: monkey-windup
+  - first:
+      213: -6257791256215311594
+    second: monkey-throw
+  - first:
+      213: 1574635103952198201
+    second: monkey-storm
+  - first:
+      213: 5871940077091558037
+    second: monkey-run-down
+  - first:
+      213: 8529257879774845736
+    second: monkey-run-up
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 182.85715
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: monkey-idle
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.52, y: 0.11}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e2d57564626bb00800000000000000
+      internalID: 843904063733837451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: monkey-windup
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.49, y: 0.11}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78ca40d27a2e9300800000000000000
+      internalID: 260692501043267711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: monkey-throw
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.48, y: 0.11}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61badb6f10cd729a0800000000000000
+      internalID: -6257791256215311594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: monkey-storm
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.55, y: 0.168}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a5ee5c84a3ad510800000000000000
+      internalID: 1574635103952198201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: monkey-run-down
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.54, y: 0.168}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5921c65a3625d7150800000000000000
+      internalID: 5871940077091558037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: monkey-run-up
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.51, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b5ea90ad20e5670800000000000000
+      internalID: 8529257879774845736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      monkey-idle: 843904063733837451
+      monkey-run-down: 5871940077091558037
+      monkey-run-up: 8529257879774845736
+      monkey-storm: 1574635103952198201
+      monkey-throw: -6257791256215311594
+      monkey-windup: 260692501043267711
+      poses_0: -4597420016675803119
+      poses_1: 3670290726506685596
+      poses_10: -2117619573359314009
+      poses_11: 921920939852870784
+      poses_12: -5001657689492638081
+      poses_13: -4469581611299452413
+      poses_14: 7551290274135473401
+      poses_15: 7986030843026737680
+      poses_16: 4588163512212349177
+      poses_17: -7122518711056724427
+      poses_18: -6271214799859866877
+      poses_19: 9132011833465160042
+      poses_2: 146533546788488589
+      poses_20: 5929403904845418617
+      poses_21: -2475127293812729949
+      poses_22: 5539598760349546794
+      poses_23: -2052449567230986181
+      poses_24: 8255727032887310571
+      poses_25: 5789615866548908911
+      poses_26: 2621030574447355251
+      poses_27: -7113919477032774383
+      poses_28: 6722322702487478836
+      poses_29: 7723527624306679285
+      poses_3: 5515846339038471425
+      poses_30: 5620879055603978931
+      poses_31: 7307449252876164572
+      poses_32: 3415150553342080369
+      poses_33: -6212942945112407764
+      poses_34: 1568929132075476164
+      poses_35: -1470077174348722062
+      poses_36: -3995626757160214688
+      poses_37: -6388522973399506368
+      poses_38: 4704170419573786709
+      poses_39: 3317998749608419324
+      poses_4: 3482482879155962473
+      poses_5: -7071211512157296922
+      poses_6: 2034495264124033680
+      poses_7: 5205525323888288345
+      poses_8: 4328734978537511558
+      poses_9: 5211589386608924564
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

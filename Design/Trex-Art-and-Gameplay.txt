@@ -1,0 +1,28 @@
+티라노 — 2026-12-04
+
+여덟 번째 캐릭터. 해금1050 C, 일반스킬 쿨타임8초.
+포식: 바라보는 방향으로 속도620/0.28초 짧은 돌진. 10단위 이하 세부 이동으로 접촉 검사. 전방28 위치 반경55 안의 가장 가까운 적 한 명 포획. 아군/궁극기 보호/이미 포획된 상대 제외.
+삼킨 뒤 제자리에서 최대1초 조준. 방향키/WASD/조이스틱으로 방향 변경, 스킬 재입력 또는1초 경과로 뱉기. 상대는 속도1140, 기절0.85초, 구르기0.7초, 재피격 보호0.9초. 코끼리 연쇄 충돌 상태는 부여하지 않음.
+삼킨 상대 몸체/이름/기절 별 숨김. 삼켜진 로컬 플레이어 안내 표시. 티라노 피격/퇴장/골 시 안전 해제.
+포효: 공통0.7초 컷씬 정지 후0.37초 준비, 반경480에서 한 번 타격, 전체 동작0.85초. 궁극기 보호1.1초.
+거리 비율 near=1-distance/480. 상대 밀치기350+1450*near, 기절0.25+1.55*near, 구르기0.3+0.5*near. 지상의 공은350+1000*near로 밀침. 아군/보호 상태/공중 공 제외.
+서버 JavaScript와 Unity C# 규칙 대응. 기존 grabbedBy/grabTarget/grabHold/mode 상태로 동기화.
+
+아트/모션
+Assets/AnimalFootball/Resources/Trex/poses.png: 기본/돌진/삼킨 모습/포효 2x2 투명 시트.
+Assets/AnimalFootball/Resources/Cutins/trex-character.png: 오른쪽으로 포효하는 투명 만화 일러스트.
+도구: 내장 image_gen. 생성 결과를 프로젝트에 복사. 텍스처 최대1024, 밉맵 없음, 압축 및 알파 유지.
+스프라이트 프롬프트: cute baby Tyrannosaurus rex, four equal 2x2 cells, full body facing right, coral orange skin, cream belly, tiny brown oval eyes, huge rounded snout, tiny arms, chunky legs and short thick tail. Medium thin brown contours, clean casual cel shading. Top left neutral, top right open-jaw lunge, bottom left puffed cheeks and belly, bottom right braced upward roar. Transparent background, no text/effects/ground shadow, aligned feet and margins.
+컷씬 프롬프트: same coral baby T-rex identity from the sprite sheet, full body braced forward roar facing right, tail left, tiny eye and rounded teeth, 6% transparent margin, same clean brown outlined cel-shaded casual comic style; no text/background/effects, for the left half of an orange-red diagonal banner.
+돌진 기울임/눌림, 삼키기 팽창과 볼 흔들림, 뱉기 늘어남/반동, 포효 준비 압축과 가슴 펴기. 포효 충격파3개, 재사용 충돌 효과와 전용 효과음/진동 요청.
+
+검증
+서버 전체165개 검사 통과. 짧은 돌진, 아군 제외, 삼키기/자동 및 수동 뱉기, 인터럽트/퇴장/골 정리, 포효 거리별 강도, 2인/4인 컷씬 동기화,1050C 해금 저장 포함.
+Unity 규칙 및 실제 Play Mode 검사. 로비8명/상점8명, 삼킨 상대 숨김과 뱉기 후 복구, 포효 자세와 피격, PC/모바일 컷씬 캡처.
+실물 Android Chrome의 조작감/진동/프레임 체감은 별도 확인 필요.
+
+사용자 피드백 반영: 포효 반경300→480, 면적2.56배. 충격파 시각 크기도 실제 반경과 연동. 450거리 적 타격 검사 추가.
+최종 아트 수정 프롬프트: 기존 염소를 스타일 기준으로, 낮고 통통한 몸과 짧은 다리/꼬리, 작은 양쪽 눈이 보이는 3/4 얼굴, 부드러운 복숭아/살구색, 아이보리 배, 절제된 갈색 무늬, 단순한 한 단계 명암과 갈색 선. 같은 네 가지 자세 및 투명 배경 유지. 컷씬도 수정된 동일 캐릭터로 포효 자세 재생성. 내장 image_gen 사용.
+최종 배포: a1e22845-8a35-4df6-ae14-cffc93befb53. 전체19.70 MiB. 게임 파일과 계정 API 확인 완료.
+
+2026-12-04 밸런스: 포식 발사속도950→1140. 동일 감속/회복 조건에서 비행거리1.2배 검사. 포효 근접 최대힘1350→1800, 기절최대1.2→1.8초. 반경480 끝에서는 힘350/기절0.25초로 선형 감소. 서버167개 검사 통과.

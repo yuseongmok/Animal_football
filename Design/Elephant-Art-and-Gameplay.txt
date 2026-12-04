@@ -1,0 +1,60 @@
+코끼리 캐릭터 — 2026-12-04
+
+에셋
+- Assets/AnimalFootball/Resources/Elephant/poses.png: 기본 / 잡기 / 공중 / 착지 2x2 시트
+- Assets/AnimalFootball/Resources/Cutins/elephant-character.png: 투명 궁극기 일러스트
+- Assets/AnimalFootball/Prefabs/Elephant.prefab 및 Animations/Elephant_*: 편집 가능한 Unity 프리팹·클립
+- 1024 최대 텍스처, 밉맵 없음, 알파 유지. 코·범위·충격파·먼지는 재사용 객체로 렌더링.
+
+게임 규칙 (로컬 C# / 서버 JavaScript 대응)
+- 해금 750 C. 일반스킬 코가손: 쿨타임 9초, 전방 180 거리/120도 안의 가장 가까운 적 1명.
+- 0.18초 준비 후 잡기. 잡은 뒤 1초 동안 코로 들고 방향키/WASD/조이스틱으로 던질 방향 지정. 시간이 끝나면 자동 투척, 전체 1.45초.
+- 던지기 속도 625, 기절 1.3초. 1초 동안 낮은 감속으로 날아가며 회전. 지나가는 경로와 충돌을 연속 검사하여 공(1450)과 다른 적(1100)을 밀침. 대상별 1회 충돌, 아군·보호 상태 제외. 벽에 닿으면 비행 종료. 공과 아군은 잡지 않음.
+- 잡힌 동안 조작/다른 포획/밀치기 금지. 코끼리 중단·기절·퇴장 시 안전 해제.
+- 파멸의 일격: 공통 컷인 0.7초 정지, 4초 조준(최초 0.3초 상승), 경기장 전역에서 착지점 선택.
+- 방향키/WASD/조이스틱으로 조준점을 초당 650 이동, 궁극기 재입력으로 확정. 마우스/터치 위치 좌표는 코끼리 조준에 사용하지 않음. 미입력 시 시간 만료 자동 착지.
+- 0.42초 하강 중 목표 변경 금지, 실제 반경 145 및 대상 반경으로 타격. 적 속도 1150/기절 1.1초/구르기 0.55초. 지상의 공 속도 1050.
+- 조준/하강/착지 회복까지 궁극기 보호. 공중에서는 지상의 공과 몸체 접촉 안 함.
+- 2대2 아군 제외, 상대 궁극기 보호 제외. 모든 클라이언트에서 착지 원 표시.
+- 온라인 판정은 서버가 결정. grabbedBy/grabHold/lift/thrownTime/aim/mode 상태를 스냅샷으로 전달.
+- 경기 중 몸체를 기존 대비 82% 크기로 표시. 코의 시작 위치와 두께도 같은 비율로 축소. 투척 속도 1550→1250으로 약 19% 감소.
+- 관련 코드: ElephantRules.cs, ElephantView.cs, web/shared/elephant.mjs.
+- 검사: 서버 130개 통과(2인/4인 궁극기 정지 동기화 포함), Unity 로컬 규칙 및 실제 Play Mode 모션/로비/상점/PC·모바일 컷인 통과.
+- 실기기 Android Chrome 성능과 친구와의 온라인 체감 테스트는 별도 필요.
+
+제작 도구: 내장 image_gen. 아래 프롬프트로 생성, 투명 배경 유지.
+스프라이트 최종 프롬프트:
+Create a production game sprite sheet for a cute ELEPHANT in a clean casual 2D animal football game. Exactly four isolated full-body poses in an evenly divided 2 by 2 square grid, generous transparent gutters, no text, no panels, no ground shadows, true transparent background. All four are the SAME small chubby pale blue-gray elephant with huge soft ears with blush pink insides, short ivory tusks, expressive black oval eyes, four short round feet, distinctive flexible long trunk. Clean hand-drawn cartoon, restrained medium dark blue outlines, flat colors with just two cel shaded tones, no realistic texture or shiny 3D. Three-quarter view facing RIGHT, consistent scale and proportions. Top left: cheerful neutral standing pose trunk curved down and tip curled upward. Top right: leaning back with trunk raised and curled forward in a grasping hook, ready to lift and toss an opponent, no opponent drawn. Bottom left: airborne leap, all feet clearly tucked off ground, determined brows, trunk curled upward, ears swept back. Bottom right: heavy ground slam landing crouch, front feet extended downward and planted, squashed weighty body, trunk curled inward, no floor or effects. All silhouettes fully contained in their own equal cells with margins. Intended for Unity sprite slicing and frame animation. Match a polished simple cute mascot game, not a detailed painting.
+
+컷인 최종 프롬프트:
+Using the immediately previous elephant sprite sheet solely as character identity reference, create ONE isolated dynamic full body ELEPHANT illustration for a comic-style ultimate attack cut-in. Same cute chubby blue-gray elephant, pink inner ears, small ivory tusks, black eyes and tiny head tuft. Leaping downward toward lower right with both front feet raised forward ready for a devastating ground slam, fierce determined expression but still cute, trunk curled up, ears spread, dramatic low angle foreshortening. Medium restrained dark blue outline, clean simple cel shading, 2D casual mobile game cartoon with no texture or 3D glossy rendering. Subject fills canvas with entire trunk ears and feet visible and margin. True transparent background. No text, no lettering, no ground, no frame, no background effects; game adds gold/teal comic speed lines separately. One character only, not a sheet.
+
+아기 코끼리 리디자인 — 2026-12-04
+- 경기/로비/상점: 네 발로 선 짧은 다리, 둥근 몸, 작은 눈, 단순한 명암과 갈색 회색 외곽선. 기존 염소 그림을 스타일 기준으로 사용.
+- 기본/잡기/공중/착지 네 포즈 교체. 잡는 동안 네 발을 딛고 몸을 버티며 던진 직후 짧은 반동.
+- 속도에 따라 부드럽게 연결되는 몸 들썩임. 귀와 코의 작은 지연 흔들림은 전용 셰이더로 처리, 매 프레임 이미지 생성 없음. 컷씬 정지 중 이동 모션 정지.
+- 스킬 코는 그림 끝에서 시작하도록 좌표/색 수정. 이전 축소 크기 및 던지기 밸런스 유지.
+- 궁극기 비교: 기존 염소/펭귄/토끼/기린/문어 컷씬과 비교. 초기 새 컷씬의 지나치게 두꺼운 선을 줄이고 네 발 공중 내려찍기 포즈로 보완. 공통 배너/텍스트/등장 타이밍 유지.
+- 제작: 내장 image_gen, 실제 투명 배경 보존.
+- 스프라이트 생성본: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-fb8408d0-f235-404d-9b49-b2612a411e66.png
+- 최종 컷씬 생성본: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-7983630a-9927-4bfb-8081-03a7003c5bb7.png
+- 최종 프로젝트 이미지: Assets/AnimalFootball/Resources/Elephant/poses.png 및 Resources/Cutins/elephant-character.png (기존 경로 교체).
+프롬프트 요약:
+Sprites: Replace elephant sheet to match goat simple flat casual game art. Four equal 2x2 isolated poses: neutral on four feet; four-foot grab lean with short raised trunk; airborne four tucked legs; landing squat. Chubby blue-gray baby, small dark oval eyes, pink ears, short legs, simple restrained shadow, consistent brown-gray outline, transparent background. No humanoid arms, standing upright, tusks, texture or muscular anatomy.
+Final cutin: Preserve same baby elephant identity and small eyes. Match goat/rabbit comic cut-in restrained linework and cel shading; reduce old thick contour by 65%. Clear downward landing: front short feet down/forward, rear feet tucked under horizontal belly, trunk curled and ears back. One isolated full body, transparent, no UI, text, glow or background.
+- 컷씬 최종 선 두께·여백 보정본: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-8c3fc358-5afc-4730-8eac-97d02b50d549.png (위 7983630a 버전을 대체).
+- 마지막 보정 프롬프트: Preserve exact identity small eyes baby proportions downward pose and colors. Match goat contour thickness: medium brown outline about 7-8 px at 1024, not hairline or thick sticker border. Center full elephant on square transparent canvas with 5% margin, no empty space at top. Same cel-shaded comic style, no text/effects/background. Only adjust line weight and framing.
+- 최종 검증: Unity 실제 Play Mode에서 전용 셰이더 지원/이동 변형/컷씬 중 정지, 잡기·던지기·공중조준·착지, 로비·상점, PC 1400x760 및 모바일 비율 844x390 컷씬 검사 통과.
+
+2026-12-04 코가손 추가 밸런스: 거리 240→180, 전방 각도 약174→120도(dot .05→.5), 투척 속도1250→625. 동일 감속/비행 시간에서 장애물 없는 투척 변위 50% 감소 회귀 검사 통과. 범위 표시 동일 각도로 수정. 1초 홀드/방향 조절/연쇄 충돌/궁극기 유지. 서버131개 검사 통과.
+
+2026-12-04 궁극기 엉덩이 내려찍기
+- 기본/코가손 포즈를 보존하고 공중 및 착지를 앉은 자세로 변경. 공중에서 발을 앞으로 들고 둥근 엉덩이가 가장 아래를 향함. 착지 시 엉덩이가 납작해지는 포즈.
+- 공중 자세 전환 → 빠른 낙하 늘어남 → 0.1초 압축 → 0.25초 작은 반동. 기존 .42초 하강/.32초 회복 및 서버 판정은 유지.
+- 낙하 속도선6개, 짧은 충격 섬광, 실제 반경에 맞춘 빠른 첫 충격파와 후속 파동, 먼지20개를 재사용. 착지 흔들림 .38/진동130ms. 낙하 효과음 추가.
+- 컷씬도 엉덩이 먼저 떨어지는 포즈. 등장 시 위에서 내려와 짧게 눌리는 반동.
+- 내장 image_gen 사용, 투명 배경 유지.
+- 시트: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-d24d3d5d-5d9e-4e71-bcf9-94c88ea4c4b2.png → Assets/AnimalFootball/Resources/Elephant/poses.png
+- 컷씬: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-c50c0a46-d905-4040-ae1e-c6a7a7d2110e.png → Assets/AnimalFootball/Resources/Cutins/elephant-character.png
+- 프롬프트 요약(시트): Keep top neutral/grab cells unchanged; bottom left airborne seated butt-first drop, hind feet lifted forward, front feet near chest, bottom lowest; bottom right squashed seated impact. Same baby blue-gray elephant, tiny eyes/pink ears/simple art, transparent equal 2x2 cells, no effects or anatomical details.
+- 프롬프트 요약(컷씬): Preserve existing comic quality, identity, small eyes and restrained outlines. Airborne sitting butt-first ground-pound, hind soles toward viewer, front feet tucked, trunk curled and ears up, full silhouette with5% margin, transparent, no background/effects/text.

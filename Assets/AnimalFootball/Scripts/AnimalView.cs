@@ -5,7 +5,7 @@ namespace AnimalFootball
 {
     public sealed class AnimalView : MonoBehaviour
     {
-        public AnimalKind kind;
+        public AnimalKind kind; ArenaController visibilityArena;
         public Transform facing;
         public SpriteRenderer groundPose, transitionPose;
         SpriteRenderer[] standingParts;
@@ -82,18 +82,19 @@ namespace AnimalFootball
 
         public void Present(PlayerState p, MatchState match, bool smooth, Vector2? predicted = null)
         {
+            if(visibilityArena==null)visibilityArena=FindFirstObjectByType<ArenaController>();
             Vector3 target = predicted.HasValue ? ArenaSimulation.World(predicted.Value.x, predicted.Value.y) : ArenaSimulation.World(p.x, p.y);
             bool moving = Vector3.Distance(target, previousPosition) > .008f;
             previousPosition = target;
             transform.position = smooth && !predicted.HasValue ? Vector3.Lerp(transform.position, target, 1 - Mathf.Exp(-28 * Time.unscaledDeltaTime)) : target;
-            if (Mathf.Abs(p.fx) > .12f) facing.localScale = new Vector3(p.fx < 0 ? -1 : 1, 1, 1);
+            facing.localScale = new Vector3(Mathf.Abs(p.fx) > .12f ? (p.fx < 0 ? -1 : 1) : Mathf.Sign(facing.localScale.x), 1, 1);
             sortingGroup.sortingOrder = 100 + Mathf.RoundToInt(p.y);
             teamRing.color = FourPlayerPresentation.SeatColor(match.mode == "teams" ? p.side % 2 : p.side);
             bool frozen = match.freeze > 0;
             bool casting = frozen && match.cutin != null && match.cutin.playerId == p.id;
-            float roll = p.tumble > 0 ? (1 - p.tumble / .55f) * 720 * (p.vx < 0 ? 1 : -1) : 0;
+            float roll = p.thrownTime > 0 ? (1-p.thrownTime)*1080*(p.vx<0?1:-1) : p.tumble > 0 ? (1 - p.tumble / .55f) * 720 * (p.vx < 0 ? 1 : -1) : 0;
             facing.localRotation = Quaternion.Euler(0, 0, roll);
-            facing.localPosition = new Vector3(0, p.tumble > 0 ? Mathf.Abs(Mathf.Sin(p.tumble / .55f * Mathf.PI * 2)) * .35f : 0, 0);
+            facing.localPosition = new Vector3(0, p.tumble > 0 ? Mathf.Abs(Mathf.Sin(p.tumble / .55f * Mathf.PI * 2)) * .35f + p.lift/50 : p.lift/50, 0);
             animator.speed = frozen && !casting ? 0 : 1;
             if (casting && lastCutin != match.cutin.id) { lastCutin = match.cutin.id; Play("Cast", .7f); }
             if (!frozen)
@@ -108,7 +109,7 @@ namespace AnimalFootball
 
                 string continuous = p.mode switch
                 {
-                    "charge" => "Cast", "headbutt" => "Attack", "dash" => "Dash", "ram" => "Skill", "slide" => "Skill",
+                    "tree_cast" => "Skill", "sleigh" => "Ultimate", "sleigh_passenger" => "Run", "star_cast" => "Skill", "rainbow_cast" => "Ultimate", "cat_hunt" => "Skill", "cat_recover" => "Skill", "cat_punch" => "Ultimate", "charge" => "Cast", "headbutt" => "Attack", "dash" => "Dash", "ram" => "Skill", "slide" => "Skill", "hook" => "Skill", "ink" => "Ultimate", "trunk" => "Skill", "eleaim" => "Aim", "eledive" => "Kick", "elerecover" => "Kick",
                     "satan" => "Ultimate", "spin" => "Ultimate", "aim" => "Aim", _ => null
                 };
                 if (continuous != null) { if (CurrentMotion != continuous) Play(continuous, 0); }
@@ -119,6 +120,26 @@ namespace AnimalFootball
                 }
             }
             PresentGroundPose(p, match, Time.unscaledDeltaTime);
+            if (kind == AnimalKind.Octopus) GetComponent<OctopusView>().Present(p, match);
+            if (kind == AnimalKind.Turtle) GetComponent<TurtleView>().Present(p, match);
+            if (kind == AnimalKind.Elephant) GetComponent<ElephantView>().Present(p, match);
+            if(kind==AnimalKind.Rudolph)GetComponent<RudolphView>().Present(p,match);
+            if(kind==AnimalKind.Unicorn)GetComponent<UnicornView>().Present(p,match);
+            if(kind==AnimalKind.Cat)GetComponent<CatView>().Present(p,match);
+            if(kind==AnimalKind.Fox)GetComponent<FoxView>().Present(p,match);
+            if(kind==AnimalKind.Monkey)GetComponent<MonkeyView>().Present(p,match);
+            if(kind==AnimalKind.Trex)GetComponent<TrexView>().Present(p,match);
+            transform.localScale=FoxView.Hidden(match,p,visibilityArena.LocalSide)||match.players.Exists(owner=>owner.animal=="trex"&&owner.mode=="mawhold"&&owner.id==p.grabbedBy)?Vector3.zero:Vector3.one;
+            teamRing.enabled=true;
+            // Contact-only recoil: authoritative position and hitbox do not move.
+            if(visibilityArena.InMatch&&match.goalDelay<=0&&p.tumble<=0){
+                EffectState tap=null;foreach(var e in match.effects)if(e.type=="cat_tap"&&e.targetId==p.id&&(tap==null||e.id>tap.id))tap=e;
+                if(tap!=null){float age=.16f-tap.life,k=Mathf.Clamp01(1-age/.12f),sign=(tap.id%2==0?1:-1);
+                    facing.localPosition+=new Vector3(Mathf.Cos(tap.angle)*.10f*k, -Mathf.Sin(tap.angle)*.10f*k+.035f*k,0);
+                    facing.localRotation*=Quaternion.Euler(0,0,sign*9*k);
+                    var size=facing.localScale;size.x*=1-.11f*k;size.y*=1+.09f*k;facing.localScale=size;
+                }
+            }
             previousBump = p.cd.bump; previousSkill = p.cd.skill; previousStun = p.stun;
             previousCasting = casting; previousMode = p.mode;
             if (kind == AnimalKind.Goat && !frozen && CurrentMotion == "Run") animator.speed = Mathf.Lerp(.9f, 1.4f, Mathf.InverseLerp(220, 340, p.runSpeed));

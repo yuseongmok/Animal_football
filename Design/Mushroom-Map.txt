@@ -1,0 +1,48 @@
+Mushroom grove — 2026-12-06
+
+Released pool: stadium / jungle / glacier / mushroom / beach, equal room-level chance.
+Direct entry: Practice -> 버섯 맵 체험. Map name: 통통 버섯숲.
+
+Wall mechanics:
+- Free players touching any field edge or corner launch inward at780 units/s
+  with0.42s spring flight and0.9/s damping. Move input cannot hold them against
+  the wall. Corners normalize the combined inward normal.
+- Spring displacement is separate from ordinary knockback. No added stun,
+  no charge cancellation and no explicit ultimate cancellation. Attached players
+  remain attached; the carrier/driver retains control of their relationship.
+- Balls rebound at a minimum750 units/s from solid walls. All goal mouths stay
+  open (including north/south in royale). Neutral bounces preserve lastTouch.
+
+Growing mushrooms:
+- First wave after4 active seconds; subsequent waves every6–9s, two per wave,
+  max4. Random x240..1160/y170..590,180 separation, avoid initial players/ball
+  within85 and central kickoff region within100. Growth warning1.2s, life11s.
+- Ground contact uses swept segment/circle collision, radius40 + entity radius.
+- Player launch1080 units/s,0.85s external flight with0.9/s damping (~600 units).
+  Uses approach direction, then velocity/input/facing fallback if stationary.
+- Ball launch1150 units/s. Airborne/held balls and attached/airborne players do
+  not step on caps. Caps trigger once and finish squash/spore animation in0.45s.
+- Spring visual adds a rising/falling arc above the normal ground shadow.
+- Ultimate freeze, kickoff and goal delay pause all map clocks/flight. Goal reset
+  removes mushrooms and clears all spring state before the next countdown.
+
+Presentation:
+- Lazy background Maps/mushroom-pitch-v1.png,8s bounded load and native fallback.
+- Native rounded spotted mushroom caps, stems, growth rings, squash/stretch,
+  gold spores, wall/launch rings, two short synthesized spring sounds and haptic.
+- Pooled actors/effects; no new videos. Cues driven by authoritative effects.
+- Source background: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-f941b88f-fb16-4e95-bbd2-e315a4624f53.png
+- Art brief: top-down casual cartoon mushroom grove, empty pale moss playing
+  field, colorful mushrooms/leaves at thin border, no UI/players/field lines.
+
+Validation:284 server tests pass. MushroomValidation covers C# launch, charge,
+ult protection, ball, growth, freeze and scoring; Glacier/Jungle rules also pass.
+Unity PC/mobile/four-goal render fixtures inspected. Physical-device or remote
+friend testing is not implied by automated tests.
+URL: https://animal-football-arena.ragon--ower.workers.dev/unity/
+
+Release verified: b97283e5-b99b-4427-8979-7540998fef3d
+MUSHROOM_WEBGL_PASS: actual browser at844x390 and1400x760, lazy background load.
+Production smoke passed: current HTML/four build hashes, encoding/MIME, account
+API and background SHA-256. Total package40.27MiB (map image loaded on entry).
+

@@ -1,0 +1,30 @@
+동물 상점 UI 개선
+
+구성
+- 기존 Lobby/stadium 그림을 재사용한 축구 구단 상점 배경. 추가 이미지 다운로드 없음.
+- 왼쪽 13종 동물 카드: 금색=현재 상세 확인 중, 크림색=보유, 회녹색=미보유.
+- 상태 띠는 별도로 보유/선택 중/미보유 표시. 상세 확인과 실제 선수 선택 구분.
+- 도감 보유 수 및 진행 막대, 상단 코인/뽑기권 잔액.
+- 오른쪽 캐릭터 전시 영역, 스킬 및 궁극기 설명, 보유 선수 선택 또는 무작위 뽑기 안내.
+- 하단 황금색 동물 뽑기 버튼, 흔들리는 캡슐 아이콘. 뽑기권 보유 시 1장 사용 문구, 없으면 서버 제공 코인 가격 표시.
+- 모든 동물 수집 시 뽑기 버튼 비활성화. 미보유 동물 직접 구매나 확정 뽑기 기능 추가 없음.
+- 카드 클릭 시 캐릭터 가벼운 등장 움직임, 기존 버튼 누름 반응 유지.
+
+모바일
+- 내부 1400x760 레이아웃을 화면 가용 폭/높이에 맞춰 축소. 배경은 전체 화면.
+- 휴대폰 가로 844x390 및 태블릿 1024x768, PC 1400x760 검수.
+- 카드/동물 이름/소유 표시/버튼을 분리된 네이티브 UI로 구성.
+- 실제 Android 기기 터치 검증은 별도 필요.
+
+구현
+Assets/AnimalFootball/Editor/ArenaFrontEndBuilder.cs
+Assets/AnimalFootball/Scripts/ShopPresentation.cs
+Assets/AnimalFootball/Scripts/ArenaFrontEnd.cs
+Assets/AnimalFootball/Scripts/CharacterDrawUI.cs
+
+검증
+DrawValidation 실제 HTTP 테스트: 13개 카드 선택, 보유 동물 선수 선택, 뽑기 CTA 연결,
+최초 무료 뽑기/300코인 뽑기/우편 뽑기권 사용, 코인 보존, 수집 완료 버튼 비활성화.
+이미지: Validation/Shop-Polish-PC.png, Shop-Polish-Mobile.png, Shop-Polish-Tablet.png.
+
+배포 버전: 8b37372a-f5df-4a60-9838-0982a424360f. Unity 빌드 exit 0, 공개 HTML 및 실행파일 4개 HTTP 200/Brotli 헤더/계정 API 정상. 패키지 31.06 MiB. 신규 이미지 없음.

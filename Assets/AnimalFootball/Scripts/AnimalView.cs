@@ -94,7 +94,8 @@ namespace AnimalFootball
             bool casting = frozen && match.cutin != null && match.cutin.playerId == p.id;
             float roll = p.thrownTime > 0 ? (1-p.thrownTime)*1080*(p.vx<0?1:-1) : p.tumble > 0 ? (1 - p.tumble / .55f) * 720 * (p.vx < 0 ? 1 : -1) : 0;
             facing.localRotation = Quaternion.Euler(0, 0, roll);
-            facing.localPosition = new Vector3(0, p.tumble > 0 ? Mathf.Abs(Mathf.Sin(p.tumble / .55f * Mathf.PI * 2)) * .35f + p.lift/50 : p.lift/50, 0);
+            float springLift=p.springTime>0?Mathf.Sin(Mathf.PI*Mathf.Clamp01(1-p.springTime/Mathf.Max(.01f,p.springDuration)))*(p.springDuration>.5f?1.4f:.45f):0;
+            facing.localPosition = new Vector3(0,springLift+( p.tumble > 0 ? Mathf.Abs(Mathf.Sin(p.tumble / .55f * Mathf.PI * 2)) * .35f + p.lift/50 : p.lift/50), 0);
             animator.speed = frozen && !casting ? 0 : 1;
             if (casting && lastCutin != match.cutin.id) { lastCutin = match.cutin.id; Play("Cast", .7f); }
             if (!frozen)

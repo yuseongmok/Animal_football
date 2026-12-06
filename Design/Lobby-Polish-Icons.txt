@@ -1,0 +1,24 @@
+구단 로비 개선 및 전용 메뉴 아이콘
+
+캐릭터와 매칭 시작 버튼을 중심으로 재배치. 큰 캐릭터/금테 받침대, 동물 선수 그림을 담은 매칭 카드,
+금색 매칭 버튼의 은은한 빛, 기존 구름/깃발/캐릭터 호흡/공 반응과 단계별 등장 유지.
+배경은 전체 화면, 로비 조작부는 1400x760 기준 안전 영역으로 폭/높이에 맞춰 축소.
+전용 아이콘: 상점/이벤트/우편함/캐릭터/연습/설정. 기존 메뉴 동작과 우편 알림 배지 유지.
+아이콘은 로비 첫 진입 시 StreamingAssets에서 다운로드하고 재사용. 실패 시 기존 메뉴 텍스트와 아이콘으로 사용 가능하며 재시도.
+
+파일
+Assets/AnimalFootball/Scripts/LobbyPresentation.cs
+Assets/AnimalFootball/Scripts/StadiumLobby.cs
+Assets/StreamingAssets/Events/lobby-icons-v1.png
+Validation/Lobby-Polish-PC.png, Lobby-Polish-Mobile.png, Lobby-Polish-Tablet.png
+
+이미지 제작: 내장 image_gen 사용. 원본 투명 알파 유지.
+원본: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-0d5a2688-8cf8-4f7c-9e0e-707e37584774.png
+참조: Validation/Festival-Banner-PC.png (스타일만 참조).
+프롬프트: Production UI icon atlas for the cute 2D animal football club game in reference. Reference is STYLE ONLY. 1536x1024 transparent image with EXACT 3 columns by 2 rows of 512x512 cells. Each isolated centered icon occupies 380x380 max with 60px margin. Clean rounded warm dark brown outlines, flat cel colors, minimal charming highlights, teal cream gold coral palette, easily readable at 64px. Top left: small animal club shop kiosk with coral and cream striped awning, teal walls, golden paw sign. Top middle: teal gift box with large golden ribbon, two celebratory little stars (EVENT icon). Top right: cream envelope with golden paw seal, one small teal wing-like folded paper accent (MAIL icon). Bottom left: two overlapping cute animal player portrait cards, baby goat and penguin heads (CHARACTERS icon). Bottom middle: classic soccer ball with orange training cone and teal whistle (PRACTICE icon). Bottom right: friendly teal gear with gold center (SETTINGS icon). No text, no letters, no button backplates, no cell lines, no shared background, no drop shadows outside icons, no photorealism, no 3D. Preserve consistent line thickness and scale across all six. Genuine transparent alpha background.
+
+검증: 실제 Unity 실행 PC 1400x760, 모바일 가로 844x390, 태블릿 1024x768.
+상점/캐릭터/설정/친구 메뉴 연결, 매칭 시작 및 취소 상태, 이벤트/우편/뽑기 흐름 검증.
+실제 기기 터치 및 친구와 원격 매칭 대전은 별도 테스트 필요.
+
+배포 버전: a88fa7d3-0820-4cc1-b157-5d549161be2e. Unity 빌드 exit 0. 공개 HTML/실행파일/압축/계정 API 정상, 아이콘 원본과 배포 SHA256 일치. 아이콘 1,638,530 bytes는 로비 진입 시 별도 로딩. 전체 패키지 32.64 MiB.

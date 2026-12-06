@@ -57,6 +57,10 @@ namespace AnimalFootball
             MakeCue("elephant_drop", .3f, 480, 95, .18f);
             MakeCue("octopus_pull", .3f, 450, 180, .1f);
             MakeCue("octopus_ink", .5f, 130, 70, .6f);
+            MakeCue("mushroom_bounce",.3f,180,850,.08f);
+            MakeCue("mushroom_wall",.18f,220,600,.06f);
+            MakeCue("surf_wave",.55f,230,90,.42f);
+            MakeCue("crab_hit",.2f,520,100,.4f);
             MakeCue("ice", .28f, 1500, 650, .18f);
             MakeCue("rabbit_land", .2f, 210, 65, .22f);
             MakeCue("goal", .65f, 523, 1046, .02f);

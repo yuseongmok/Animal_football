@@ -1,0 +1,46 @@
+Intro and mobile account presentation — 2026-12-05
+
+Illustration source:
+C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-07fc1bfc-e3de-47ba-b7a4-dc271150726a.png
+Project asset: Assets/StreamingAssets/Events/intro-illustration-v1.png
+Style reference: Validation/Festival-Banner-PC.png
+Prompt: landscape 16:9 animal football festival, sunny stadium, teal/gold stands,
+small cheering animal crowd, pennants; cute chubby ivory goat kicking and penguin
+on left, rabbit with mint scarf and baby giraffe on right; simple warm brown
+outlines, flat cel shading. Central 45% clear for separate logo and flying ball.
+No baked text, buttons, ball or UI. Full original generation prompt is in chat.
+
+The existing ball trajectory, spin, scale-up, impact flash, logo timing and skip
+behavior remain unchanged. Illustration is a separate asynchronous asset shared
+by title and login. Original stadium remains the fallback if the download fails.
+CoverIllustration crops UVs using the final UI rectangle, avoiding stretched
+characters or uncovered edges at different aspect ratios. No video is loaded.
+
+Desktop: illustrated dimmed stadium with cream login card and gold/mint actions.
+Mobile WebGL: native HTML inputs inside a scrollable visualViewport-sized overlay.
+Keyboard resize/scroll and orientation events reposition the form; short viewports
+hide decorative elements and keep the focused input visible. Rotate reminder is
+suppressed only while the account overlay is open. Nickname entry uses the same
+system. Password field is masked and cleared after success/exit. No credentials
+are logged or persisted by this overlay. Existing ArenaUI/network auth is reused.
+Double-submit guard and server status are mirrored. Desktop retains Unity input.
+
+Validation:
+- IntroAccountValidation: actual Unity runtime renders at PC, mobile and tablet
+  sizes; original ball rush/impact assertions; invalid login, registration and
+  nickname via BrowserAccountBridge against an isolated HTTP account service.
+- Tools/test_mobile_account.mjs: headless Chrome mobile emulation, portrait and
+  landscape, reduced 180px viewport, focused password visibility, submission
+  guard, error recovery, nickname, hide cleanup and desktop fallback.
+- Physical Android keyboard behavior still requires a real-device check.
+- Production WebGL build also tested in headless Chrome: actual title tap opens
+  the native form; JavaScript -> Unity -> isolated HTTP registration and nickname
+  complete successfully, and the native form closes for the first draw.
+  Run: node Tools/test_mobile_account.mjs --unity
+  Actual WebGL captures: Validation/Intro-WebGL-Mobile.png and
+  Validation/Login-WebGL-Mobile.png.
+
+Preview files: Validation/Intro-Illustration-PC.png,
+Validation/Intro-Illustration-Mobile.png, Validation/Login-Illustration-PC.png,
+Validation/Login-Native-Mobile.png, Validation/Login-Native-Portrait.png,
+Validation/Login-Keyboard-Visible-Area.png (visible area only; no fake keyboard).

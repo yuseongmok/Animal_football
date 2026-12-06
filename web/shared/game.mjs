@@ -1,4 +1,8 @@
 import {castTree,startSleigh,updateRudolph,treeObstacles,releaseRiders} from './rudolph.mjs';
+import {resetBeach,updateBeach,beachContacts} from './beach.mjs';
+import {resetMushroom,updateMushroom,mushroomContacts} from './mushroom.mjs';
+import {onGlacier,resetGlacier,glacierMove,updateGlacier} from './glacier.mjs';
+import {resetJungle,updateJungle,webMultiplier,jungleContacts} from './maps.mjs';
 import {castVortex,startRainbow,updateUnicorns,onRainbow} from './unicorn.mjs';
 import {startCatHunt,updateCats} from './cat.mjs';
 import {castAfterimage,startFoxTrick,updateFoxes} from './fox.mjs';
@@ -28,7 +32,7 @@ export const ANIMALS={
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const len=(x,y)=>Math.hypot(x,y),norm=(x,y)=>{const d=len(x,y)||1;return{x:x/d,y:y/d}};
 export function player(id,animal,side,name){return{id,animal,side,name,x:side?870:530,y:380,vx:0,vy:0,fx:side?-1:1,fy:0,cd:{dash:0,bump:0,skill:0},energy:25,mode:'',modeTime:0,stun:0,runSpeed:0,bumpCharge:0,bumpReleaseQueued:false,tumble:0,knockGuard:0,impactId:0,charges:animal==='rabbit'?3:0,chain:0,ultGuard:0,slideTrail:0,rideBy:null,sleighAngle:0,carriedBy:null,pulledBy:null,grabbedBy:null,grabTarget:null,shellAway:0,shellFired:false,huntTarget:null,catShots:0,catFinal:false,stealth:0,bananaFired:false,bananaShots:0,lift:0,grabHold:0,thrownTime:0,throwOwner:null,throwHits:{},hookTarget:null,hookX:0,hookY:0,ink:0,inkId:0,hits:{},input:{x:0,y:0}}}
-export function createGame(players,duration=120,mode="duel"){const tieOrder=players.map(p=>p.side);for(let i=tieOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tieOrder[i],tieOrder[j]]=[tieOrder[j],tieOrder[i]]}const g={mode,players,ball:{x:700,y:380,vx:0,vy:0,z:0},score:mode==='royale'?[0,0,0,0]:[0,0],conceded:[0,0,0,0],ranking:[],tieOrder,goalId:0,lastScorer:-1,lastGoal:-1,remaining:duration,phase:'playing',freeze:0,kickoff:0,cutin:null,trees:[],starMeteors:[],vortices:[],rainbows:[],catPaws:[],foxClones:[],foxTrick:null,bananas:[],shells:[],projectiles:[],ice:[],effects:[],clock:0,eventId:0,goalDelay:0,winner:null};if(mode!=='duel')resetPositions(g);else g.ball.lastTouch=-1;return g}
+export function createGame(players,duration=120,mode="duel",mapId="stadium"){const tieOrder=players.map(p=>p.side);for(let i=tieOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tieOrder[i],tieOrder[j]]=[tieOrder[j],tieOrder[i]]}const g={mapId:["jungle","glacier","mushroom","beach"].includes(mapId)?mapId:"stadium",mode,players,ball:{x:700,y:380,vx:0,vy:0,z:0},score:mode==='royale'?[0,0,0,0]:[0,0],conceded:[0,0,0,0],ranking:[],tieOrder,goalId:0,lastScorer:-1,lastGoal:-1,remaining:duration,phase:'playing',freeze:0,kickoff:0,cutin:null,trees:[],starMeteors:[],vortices:[],rainbows:[],catPaws:[],foxClones:[],foxTrick:null,bananas:[],shells:[],projectiles:[],ice:[],effects:[],clock:0,eventId:0,goalDelay:0,winner:null};resetJungle(g);resetGlacier(g);resetMushroom(g);resetBeach(g);if(mode!=='duel')resetPositions(g);else g.ball.lastTouch=-1;return g}
 function effect(g,type,x,y,extra={}){g.effects.push({id:++g.eventId,type,x,y,life:.55,...extra});if(g.effects.length>40)g.effects.shift()}
 export function bumpQuality(p,x,y){const d=norm(x-p.x-p.fx*24,y-p.y-p.fy*24);return d.x*p.fx+d.y*p.fy<.85?'glance':p.bumpCharge>=.7?'clean':'light'}
 function push(g,p,x,y,r,power,heavy=false){
@@ -91,7 +95,7 @@ export function spawnPosition(g,p){
  if(g.mode==='royale')return [{x:260,y:380,fx:1,fy:0},{x:1140,y:380,fx:-1,fy:0},{x:700,y:210,fx:0,fy:1},{x:700,y:550,fx:0,fy:-1}][p.side];
  return {x:p.side%2?870:530,y:g.mode==='teams'?(p.side<2?270:490):380,fx:p.side%2?-1:1,fy:0};
 }
-function resetPositions(g){releaseRiders(g);g.trees=[];for(const p of g.players){Object.assign(p,spawnPosition(g,p));p.vx=p.vy=0;p.mode='';p.modeTime=0;p.input={x:0,y:0};p.stun=p.tumble=p.knockGuard=p.runSpeed=p.bumpCharge=0;p.bumpReleaseQueued=false;p.ultGuard=0;p.carriedBy=null;p.pulledBy=null;p.hookTarget=null;p.grabbedBy=null;p.grabTarget=null;p.lift=0;p.shellAway=0;p.shellFired=false;p.bananaFired=false;p.bananaShots=0;p.stealth=0;p.huntTarget=null;p.catShots=0;p.catFinal=false;p.grabHold=p.thrownTime=0;p.throwOwner=null;p.throwHits={};p.ink=0;p.slideTrail=0;p.hits={}}g.ball={x:700,y:380,vx:0,vy:0,z:0,lastTouch:-1};g.starMeteors=[];g.vortices=[];g.rainbows=[];g.catPaws=[];g.foxClones=[];g.foxTrick=null;g.projectiles=[];g.bananas=[];g.shells=[];g.ice=[]}
+function resetPositions(g){resetJungle(g);resetGlacier(g);resetMushroom(g);resetBeach(g);releaseRiders(g);g.trees=[];for(const p of g.players){Object.assign(p,spawnPosition(g,p));p.vx=p.vy=0;p.mode='';p.modeTime=0;p.input={x:0,y:0};p.stun=p.tumble=p.knockGuard=p.runSpeed=p.bumpCharge=0;p.bumpReleaseQueued=false;p.ultGuard=0;p.carriedBy=null;p.pulledBy=null;p.hookTarget=null;p.grabbedBy=null;p.grabTarget=null;p.lift=0;p.shellAway=0;p.shellFired=false;p.bananaFired=false;p.bananaShots=0;p.stealth=0;p.huntTarget=null;p.catShots=0;p.catFinal=false;p.grabHold=p.thrownTime=0;p.throwOwner=null;p.throwHits={};p.ink=0;p.slideTrail=0;p.hits={}}g.ball={x:700,y:380,vx:0,vy:0,z:0,lastTouch:-1};g.starMeteors=[];g.vortices=[];g.rainbows=[];g.catPaws=[];g.foxClones=[];g.foxTrick=null;g.projectiles=[];g.bananas=[];g.shells=[];g.ice=[]}
 export function rankPlayers(g){return [...g.players].sort((a,b)=>Number(!!a.forfeited)-Number(!!b.forfeited)||g.score[b.side]-g.score[a.side]||g.conceded[a.side]-g.conceded[b.side]||g.tieOrder.indexOf(a.side)-g.tieOrder.indexOf(b.side)).map((p,i)=>({side:p.side,rank:i+1,name:p.name,goals:g.score[p.side],conceded:g.conceded[p.side],forfeited:!!p.forfeited}))}
 export function finishGame(g){releaseRiders(g);g.phase='finished';if(g.mode==='royale'){g.ranking=rankPlayers(g);g.winner=g.ranking[0].side}else g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1}
 export function goal(g,defender){
@@ -151,9 +155,10 @@ export function tick(g,dt){if(g.phase!=='playing')return;dt=clamp(dt,0,.05);
  g.clock+=dt;g.remaining=Math.max(0,g.remaining-dt);
  if(g.remaining===0){finishGame(g);return}
  const treeBefore=new Map([...g.players,g.ball].map(q=>[q,{x:q.x,y:q.y}]));
+ updateBeach(g,dt);updateMushroom(g,dt);updateJungle(g,dt);updateGlacier(g,dt,effect);
  for(const p of g.players){if(p.forfeited)continue;for(const k in p.cd)p.cd[k]=Math.max(0,p.cd[k]-dt*(k==='skill'&&onRainbow(g,p)?1.5:1));p.stun=Math.max(0,p.stun-dt);p.tumble=Math.max(0,p.tumble-dt);p.knockGuard=Math.max(0,p.knockGuard-dt);p.energy=Math.min(100,p.energy+dt*3.4);p.ultGuard=Math.max(0,(p.ultGuard||0)-dt);if(p.animal==='rabbit'&&!p.charges&&p.cd.skill<=0){p.charges=3;p.cd.dash=0}p.ink=Math.max(0,(p.ink||0)-dt);if(p.carriedBy||p.pulledBy||p.grabbedBy||p.rideBy||p.mode==='sleigh')continue;
   if(p.input.x||p.input.y){if(!['satan','ram','headbutt','hook','ink','hide','shellthrow','mawrun','mawhold','mawspit','roar','banana_throw','banana_storm','tree_cast','star_cast','rainbow_cast','cat_hunt','cat_recover','trunk','eleaim','eledive','elerecover'].includes(p.mode)){const n=norm(p.input.x,p.input.y);p.fx=n.x;p.fy=n.y}}
-  const icy=g.ice.some(i=>len(i.x-p.x,i.y-p.y)<i.r),ownIce=p.animal==='penguin'&&g.ice.some(i=>i.owner===p.id&&len(i.x-p.x,i.y-p.y)<i.r),friction=p.thrownTime>0?.65:p.tumble>0?3.2:icy&&!ownIce?1.3:9;
+  const icy=g.ice.some(i=>len(i.x-p.x,i.y-p.y)<i.r),ownIce=p.animal==='penguin'&&g.ice.some(i=>i.owner===p.id&&len(i.x-p.x,i.y-p.y)<i.r),friction=p.thrownTime>0?.65:p.tumble>0?3.2:icy&&!ownIce?1.3:onGlacier(g,p.x,p.y)? .35:9;
   p.vx*=Math.exp(-friction*dt);p.vy*=Math.exp(-friction*dt);
   const running=!p.stun&&(!p.mode||p.mode==='charge')&&(p.input.x||p.input.y);p.runSpeed=running?Math.min(340,Math.max(220,p.runSpeed)+240*dt):0;
   let speed=p.stun?0:p.runSpeed,mx=p.input.x,my=p.input.y;
@@ -166,7 +171,10 @@ export function tick(g,dt){if(g.phase!=='playing')return;dt=clamp(dt,0,.05);
   if(icy&&!ownIce&&(!p.mode||p.mode==='charge')&&!p.stun){p.vx+=mx*240*dt;p.vy+=my*240*dt;speed=30}
   if(ownIce&&(!p.mode||p.mode==='charge'||p.mode==='slide'))speed*=1.35;
   if(onRainbow(g,p))speed*=1.25;
+  const web=p.ultGuard>0?1:webMultiplier(g,p.x,p.y);speed*=web;if(web<1){p.vx*=Math.exp(-3.5*dt);p.vy*=Math.exp(-3.5*dt);}
   if(p.stun){speed=0;mx=my=0}
+  if(!icy||ownIce)speed=glacierMove(g,p,mx,my,speed,dt);else p.glacierSliding=false;
+  if(p.springTime>0&&(!p.mode||p.mode==='charge'))speed=0;if(p.surfTime>0&&(!p.mode||p.mode==='charge'))speed*=.45;
   p.x+=(mx*speed+p.vx)*dt;p.y+=(my*speed+p.vy)*dt;
   const wall=p.x<LEFT+24||p.x>RIGHT-24||p.y<TOP+24||p.y>BOTTOM-24;p.x=clamp(p.x,LEFT+24,RIGHT-24);p.y=clamp(p.y,TOP+24,BOTTOM-24);
   if(p.mode==='headbutt')push(g,p,p.x+p.fx*24,p.y+p.fy*24,48,(400+650*p.bumpCharge)*(onRainbow(g,p)?1.2:1));
@@ -187,13 +195,15 @@ export function tick(g,dt){if(g.phase!=='playing')return;dt=clamp(dt,0,.05);
  for(const s of g.projectiles){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;s.trail-=dt;if(s.trail<=0){g.ice.push({x:s.x,y:s.y,r:43,life:7,owner:s.owner});s.trail=.12}const owner=g.players.find(p=>p.id===s.owner);if(owner)push(g,{...owner,hits:s.hits},s.x,s.y,35,900,true);if(s.x<LEFT||s.x>RIGHT||s.y<TOP||s.y>BOTTOM)s.life=0}
  g.projectiles=g.projectiles.filter(s=>s.life>0);for(const i of g.ice)i.life-=dt;g.ice=g.ice.filter(i=>i.life>0).slice(-90);
  const b=g.ball;
+ if(!b.held&&!b.flight&&b.z<=0&&webMultiplier(g,b.x,b.y)<1){b.vx*=Math.exp(-3.5*dt);b.vy*=Math.exp(-3.5*dt);}
  if(b.flight){b.flight.t+=dt;const f=b.flight,t=clamp(f.t/.75,0,1);b.x=f.from.x+(f.to.x-f.from.x)*t;b.y=f.from.y+(f.to.y-f.from.y)*t;b.z=Math.sin(t*Math.PI)*170+20*(1-t);if(t>=1){const p=g.players.find(p=>p.id===f.owner);delete b.flight;b.z=0;const shot=g.mode==='royale'?norm(f.to.x-f.from.x,f.to.y-f.from.y):{x:p?.side%2?-1:1,y:0};b.vx=shot.x*950;b.vy=shot.y*950;if(p){b.lastTouch=p.side;push(g,p,b.x,b.y,95,750,true);}effect(g,'burst',b.x,b.y,{color:'#ffb9e0'})}}
- else if(!b.held){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=Math.exp(-.65*dt);b.vy*=Math.exp(-.65*dt);treeObstacles(g,treeBefore);
+ else if(!b.held){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=Math.exp(-(onGlacier(g,b.x,b.y)? .1:.65)*dt);b.vy*=Math.exp(-(onGlacier(g,b.x,b.y)? .1:.65)*dt);treeObstacles(g,treeBefore);
   if(b.y<TOP+BALL_RADIUS||b.y>BOTTOM-BALL_RADIUS){if(goalMouthX(g,b)){goal(g,b.y<380?2:3);return}b.y=clamp(b.y,TOP+BALL_RADIUS,BOTTOM-BALL_RADIUS);b.vy=b.y<=TOP+BALL_RADIUS?Math.abs(b.vy)*.9:-Math.abs(b.vy)*.9}
   if(b.x<LEFT+BALL_RADIUS||b.x>RIGHT-BALL_RADIUS){if(b.y>GOAL_TOP+BALL_RADIUS&&b.y<GOAL_BOTTOM-BALL_RADIUS){goal(g,b.x<700?0:1);return}else{b.x=clamp(b.x,LEFT+BALL_RADIUS,RIGHT-BALL_RADIUS);b.vx=b.x<=LEFT+BALL_RADIUS?Math.abs(b.vx)*.9:-Math.abs(b.vx)*.9}}
   for(const p of g.players){if(p.forfeited||p.rideBy||p.mode==='sleigh'||p.carriedBy||p.pulledBy||p.grabbedBy||elephantAir(p)||p.thrownTime>0||p.mode==='hide')continue;const d=len(b.x-p.x,b.y-p.y);if(d<24+BALL_RADIUS){b.lastTouch=p.side;const n=d?norm(b.x-p.x,b.y-p.y):{x:p.fx,y:p.fy};b.x=p.x+n.x*(24+BALL_RADIUS);b.y=p.y+n.y*(24+BALL_RADIUS);const speed=Math.max(180,len(b.vx,b.vy)*.75);b.vx=n.x*speed+p.input.x*140;b.vy=n.y*speed+p.input.y*140;const bx=b.x,by=b.y;if(!goalMouthX(g,b))b.y=clamp(b.y,TOP+BALL_RADIUS,BOTTOM-BALL_RADIUS);if(!(b.y>GOAL_TOP+BALL_RADIUS&&b.y<GOAL_BOTTOM-BALL_RADIUS))b.x=clamp(b.x,LEFT+BALL_RADIUS,RIGHT-BALL_RADIUS);if(bx!==b.x)b.vx=b.x<=LEFT+BALL_RADIUS?Math.abs(b.vx)*.9:-Math.abs(b.vx)*.9;if(by!==b.y)b.vy=b.y<=TOP+BALL_RADIUS?Math.abs(b.vy)*.9:-Math.abs(b.vy)*.9;if((bx!==b.x||by!==b.y)&&!p.ultGuard){p.x=clamp(b.x-n.x*(24+BALL_RADIUS),LEFT+24,RIGHT-24);p.y=clamp(b.y-n.y*(24+BALL_RADIUS),TOP+24,BOTTOM-24)}}}
  }
  treeObstacles(g,treeBefore);
+ jungleContacts(g,treeBefore,effect);mushroomContacts(g,treeBefore,effect);beachContacts(g,treeBefore,effect);
  for(const p of g.players){p.x=clamp(p.x,LEFT+24,RIGHT-24);p.y=clamp(p.y,TOP+24,BOTTOM-24)}
  for(const e of g.effects)e.life-=dt;g.effects=g.effects.filter(e=>e.life>0);
 }

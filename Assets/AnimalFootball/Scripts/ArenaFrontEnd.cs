@@ -29,6 +29,8 @@ namespace AnimalFootball
             EnlargeAccountForm();
             openedAt = Time.unscaledTime;
             openingPresentation = new OpeningPresentation(this);
+            var accountBridge=new GameObject("Mobile account bridge").AddComponent<BrowserAccountBridge>();
+            accountBridge.transform.SetParent(transform,false);accountBridge.Build(this);
             continueButton.onClick.AddListener(Continue);
             skip.onClick.AddListener(() => openedAt = Time.unscaledTime - 4.5f);
             purchase.onClick.AddListener(Buy);
@@ -48,7 +50,7 @@ namespace AnimalFootball
             if (Time.unscaledTime - openedAt < 4.2f) { openedAt = Time.unscaledTime - 4.5f; return; }
             Show(arena.network.Profile == null || !arena.network.Profile.nicknameSet ? FrontScreen.Account : FrontScreen.Lobby);
         }
-        public void Select(int animal) { selectedAt = Time.unscaledTime; arena.SelectAnimal(animal); Refresh(); }
+        public void Select(int animal) { if(arena.network.Profile!=null&&!Owned(animal)){Show(FrontScreen.Shop);SelectStore(animal);return;} selectedAt = Time.unscaledTime; arena.SelectAnimal(animal); Refresh(); }
         public void ShowTitle() { openedAt = Time.unscaledTime - 4.5f; Show(FrontScreen.Opening); }
         public void OpenSettings() { settings.SetActive(true); }
         public void CloseSettings() { settings.SetActive(false); }
@@ -66,7 +68,7 @@ namespace AnimalFootball
         }
         bool Owned(int animal)
         {
-            return animal < 2 || (arena.network.Profile?.unlocked != null && Array.IndexOf(arena.network.Profile.unlocked, AnimalInfo.Ids[animal]) >= 0);
+            return arena.network.Profile?.unlocked != null && Array.IndexOf(arena.network.Profile.unlocked, AnimalInfo.Ids[animal]) >= 0;
         }
         public void Refresh()
         {
@@ -79,24 +81,16 @@ namespace AnimalFootball
             for (int i = 0; i < selection.Length; i++) selection[i].color = i == selected ? new Color(1, .79f, .18f) : new Color(.9f, .98f, .93f);
             shopHero.sprite = arena.ui.portraits[storeAnimal]; shopName.text = AnimalInfo.Names[storeAnimal];
             shopDescription.text = Roles[storeAnimal] + "\n\n스킬 · " + AnimalInfo.Skills[storeAnimal] + "\n궁극기 · " + AnimalInfo.Ultimates[storeAnimal];
-            if (shopStates != null) for (int i = 0; i < shopStates.Length; i++) shopStates[i].text = Owned(i) ? (selected == i ? "선택 중" : "보유") : (AnimalInfo.Costs[i] + " C · 미보유");
-            int cost = AnimalInfo.Costs[storeAnimal];
-            shopPrice.text = Owned(storeAnimal) ? "보유 중 · 선수로 선택" : cost + " C  ·  해금하기";
-            purchase.interactable = !busy && p != null && (Owned(storeAnimal) || p.coins >= cost);
-            if (!Owned(storeAnimal) && p != null && p.coins < cost) shopNotice.text = "코인이 " + (cost - p.coins) + " C 부족해요. 대전을 즐기며 모아보세요!";
+            if (shopStates != null) for (int i = 0; i < shopStates.Length; i++) shopStates[i].text = Owned(i) ? (selected == i ? "선택 중" : "보유") : "미보유";
+            shopPrice.text = Owned(storeAnimal) ? "보유 중 · 선수로 선택" : "랜덤 뽑기로 만나기";
+            purchase.interactable = p != null;
+            store.GetComponent<ShopPresentation>()?.Refresh(storeAnimal);
+            if(!Owned(storeAnimal))shopNotice.text="미보유 동물 중 무작위로 등장해요.";
         }
         void Buy()
         {
-            if (busy) return;
             if (Owned(storeAnimal)) { Select(storeAnimal); Show(FrontScreen.Lobby); return; }
-            busy = true; purchase.interactable = false; int target = storeAnimal;
-            arena.network.Unlock(AnimalInfo.Ids[target], result =>
-            {
-                busy = false; Refresh();
-                shopNotice.text = string.IsNullOrEmpty(result.error) ? AnimalInfo.Names[target] + " 선수가 합류했어요!" : result.error;
-                if (string.IsNullOrEmpty(result.error)) { celebrationUntil = Time.unscaledTime + 1.5f; UISound.Play(true); }
-                arena.ui.UpdateAccount();
-            });
+            arena.ui.GetComponent<CharacterDrawUI>().Open();
         }
         void LateUpdate()
         {
@@ -134,18 +128,20 @@ namespace AnimalFootball
             foreach (string name in new[] { "Brand", "Welcome goat", "Welcome" })
                 root.Find(name).gameObject.SetActive(false);
             var form = (RectTransform)root.Find("Account card");
-            Layout(form, Vector2.zero, new Vector2(1000, 690));
-            SetText(form.Find("Heading"), new Vector2(0, 275), new Vector2(900, 65), 46);
-            SetText(form.Find("Hint"), new Vector2(0, 210), new Vector2(900, 50), 30);
-            Layout((RectTransform)arena.ui.username.transform, new Vector2(0, 120), new Vector2(880, 92));
-            Layout((RectTransform)arena.ui.password.transform, new Vector2(0, 10), new Vector2(880, 92));
+            Layout(form, new Vector2(150,0), new Vector2(820, 650));
+            var eyebrow=FlowUI.Label(form,arena.ui,"ANIMAL FOOTBALL CLUB",18,new Vector2(0,282),new Vector2(720,32));
+            eyebrow.color=new Color(.04f,.5f,.42f);eyebrow.fontStyle=FontStyle.Bold;
+            SetText(form.Find("Heading"), new Vector2(0, 220), new Vector2(740, 65), 44);
+            SetText(form.Find("Hint"), new Vector2(0, 160), new Vector2(740, 44), 25);
+            Layout((RectTransform)arena.ui.username.transform, new Vector2(0, 75), new Vector2(700, 86));
+            Layout((RectTransform)arena.ui.password.transform, new Vector2(0, -30), new Vector2(700, 86));
             foreach (var field in new[] { arena.ui.username, arena.ui.password })
                 foreach (var text in field.GetComponentsInChildren<Text>(true)) { text.fontSize = 36; text.resizeTextForBestFit = false; }
-            Layout((RectTransform)arena.ui.login.transform, new Vector2(-230, -105), new Vector2(420, 94));
-            Layout((RectTransform)arena.ui.register.transform, new Vector2(230, -105), new Vector2(420, 94));
+            Layout((RectTransform)arena.ui.login.transform, new Vector2(-180, -140), new Vector2(340, 86));
+            Layout((RectTransform)arena.ui.register.transform, new Vector2(180, -140), new Vector2(340, 86));
             foreach (var button in new[] { arena.ui.login, arena.ui.register })
                 button.GetComponentInChildren<Text>().fontSize = 36;
-            SetText(authNotice.transform, new Vector2(0, -240), new Vector2(880, 130), 30);
+            SetText(authNotice.transform, new Vector2(0, -250), new Vector2(720, 100), 26);
             var back = (RectTransform)root.Find("Return title");
             Layout(back, new Vector2(-610, 315), new Vector2(155, 70));
             back.GetComponentInChildren<Text>().fontSize = 28;

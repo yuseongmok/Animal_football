@@ -59,6 +59,8 @@ namespace AnimalFootball
             var practice=Button(root,"연습하기",new Vector2(90,-322),new Vector2(285,86),()=>ui.GetComponent<OptionalTutorial>().OpenPractice(),29);NavPortrait(practice,ballSprite);
             Button(root,"더 보기",new Vector2(490,-334),new Vector2(230,53),()=>{extras.SetActive(true);extras.transform.SetAsLastSibling();},23);
             front.settings.transform.SetAsLastSibling();Refresh();
+            gameObject.AddComponent<LobbyLiveOps>().Build(arena,root,rounded);
+            gameObject.AddComponent<LobbyPresentation>().Build(arena,root);
             gameObject.AddComponent<LobbyAmbience>().Build(front,root,ball);
         }
         void Move(Text text,Transform parent,Vector2 at,Vector2 size){text.transform.SetParent(parent,false);text.gameObject.SetActive(true);FlowUI.Place(text.rectTransform,at,size);}
@@ -127,7 +129,7 @@ namespace AnimalFootball
             front.Refresh();var p=arena.network.Profile;
             front.identity.text=p?.name??"나의 라커룸";record.text=p==null?"선수 프로필":p.played+"전 · "+p.wins+"승";
             front.balance.text=(p?.coins??0).ToString("N0");avatar.sprite=ui.portraits[(int)arena.selectedAnimal];
-            for(int i=0;i<AnimalInfo.Ids.Length;i++)ownership[i].text=p?.unlocked!=null&&Array.IndexOf(p.unlocked,AnimalInfo.Ids[i])>=0?((int)arena.selectedAnimal==i?"선택 중":"보유"):i<2?"기본 선수":"해금 · "+AnimalInfo.Costs[i]+" C";
+            for(int i=0;i<AnimalInfo.Ids.Length;i++)ownership[i].text=p?.unlocked!=null&&Array.IndexOf(p.unlocked,AnimalInfo.Ids[i])>=0?((int)arena.selectedAnimal==i?"선택 중":"보유"):"뽑기로 영입";
         }
         float refreshAt;
         static Sprite Round(int radius)
@@ -154,4 +156,7 @@ namespace AnimalFootball
         }
     }
 }
+
+
+
 

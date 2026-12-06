@@ -46,7 +46,7 @@ namespace AnimalFootball
             });
             joinRoom.onClick.AddListener(() => arena.Connect(room.text));
             logout.onClick.AddListener(() => arena.network.Logout(response => { if (!Error(response)) { password.text = ""; UpdateAccount(); } }));
-            unlock.onClick.AddListener(() => arena.network.Unlock(AnimalInfo.Ids[(int)arena.selectedAnimal], response => { if (!Error(response)) { UpdateAccount(); Notify("새로운 동물을 해금했어요!"); } }));
+            unlock.onClick.AddListener(() => GetComponent<CharacterDrawUI>().Open());
             shop.onClick.AddListener(() => { shopPanel.SetActive(true); shopStatus.text = "실제 광고나 청구가 없는 체험 상점입니다."; });
             shopClose.onClick.AddListener(() => shopPanel.SetActive(false));
             ad.onClick.AddListener(() => StartCoroutine(Demo("ad"))); payment.onClick.AddListener(() => StartCoroutine(Demo("payment")));
@@ -58,6 +58,7 @@ namespace AnimalFootball
             gameObject.AddComponent<MobileCombatUI>().Build(arena);
             gameObject.AddComponent<RoundResults>().Build(arena);
             gameObject.AddComponent<OptionalTutorial>().Build(arena);
+            gameObject.AddComponent<CharacterDrawUI>().Build(arena);
         }
         bool Error(ApiResult result)
         {
@@ -115,8 +116,8 @@ namespace AnimalFootball
                 3 => "목을 크게 휘둘러 넓은 범위를 쳐내요.\n궁극기는 목과 다리를 펼쳐 회전하며 전진해요.",
                 _ => "촉수를 뻗어 첫 상대나 공을 당겨요.\n먹물은 상대를 밀치고 잠시 시야를 가려요."
             };
-            bool owned = i < 2 || (arena.network.Profile?.unlocked != null && Array.IndexOf(arena.network.Profile.unlocked, AnimalInfo.Ids[i]) >= 0);
-            unlock.GetComponentInChildren<Text>().text = owned ? "해금 완료" : (AnimalInfo.Names[i] + " 해금 · " + AnimalInfo.Costs[i] + " C");
+            bool owned = (arena.network.Profile?.unlocked != null && Array.IndexOf(arena.network.Profile.unlocked, AnimalInfo.Ids[i]) >= 0);
+            unlock.GetComponentInChildren<Text>().text = owned ? "해금 완료" : "동물 랜덤 뽑기";
             unlock.interactable = !owned && arena.network.Profile != null;
         }
         public void ShowLobby()
@@ -187,3 +188,4 @@ namespace AnimalFootball
         }
     }
 }
+

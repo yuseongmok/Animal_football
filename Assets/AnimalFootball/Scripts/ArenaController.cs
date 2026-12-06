@@ -77,6 +77,7 @@ namespace AnimalFootball
             gameObject.AddComponent<PenguinPolish>();
             gameObject.AddComponent<RabbitPolish>();
             gameObject.AddComponent<StadiumLobby>();
+            gameObject.AddComponent<JunglePresentation>();gameObject.AddComponent<GlacierPresentation>();gameObject.AddComponent<MushroomPresentation>();gameObject.AddComponent<BeachPresentation>();
         }
         void ResetPreview()
         {
@@ -110,12 +111,18 @@ namespace AnimalFootball
         }
         public void SelectAnimal(int index)
         {
+            if(network.Profile!=null&&(network.Profile.unlocked==null||Array.IndexOf(network.Profile.unlocked,AnimalInfo.Ids[index])<0)){ui.Notify("상점에서 뽑은 동물만 선택할 수 있어요.");return;}
             selectedAnimal = (AnimalKind)index; ui.UpdateSelection(); network.Track("animal_select", AnimalInfo.Ids[index]);
             if (Mode == ArenaMode.Lobby) ResetPreview();
             else if (Mode == ArenaMode.MotionLab) StartMatch(ArenaMode.MotionLab);
         }
+        public void StartBeachPractice(){StartMatch(ArenaMode.Practice);if(Mode==ArenaMode.Practice){Match.mapId="beach";ArenaSimulation.ResetBeach(Match);GetComponent<BeachPresentation>()?.Prepare("beach");}}
+        public void StartMushroomPractice(){StartMatch(ArenaMode.Practice);if(Mode==ArenaMode.Practice){Match.mapId="mushroom";ArenaSimulation.ResetMushroom(Match);GetComponent<MushroomPresentation>()?.Prepare("mushroom");}}
+        public void StartGlacierPractice(){StartMatch(ArenaMode.Practice);if(Mode==ArenaMode.Practice){Match.mapId="glacier";ArenaSimulation.ResetGlacier(Match);GetComponent<GlacierPresentation>()?.Prepare("glacier");}}
+        public void StartJunglePractice(){StartMatch(ArenaMode.Practice);if(Mode==ArenaMode.Practice){Match.mapId="jungle";ArenaSimulation.ResetJungle(Match);GetComponent<JunglePresentation>()?.Prepare("jungle");}}
         public void StartMatch(ArenaMode mode)
         {
+            if(network.Profile!=null&&(network.Profile.unlocked==null||Array.IndexOf(network.Profile.unlocked,AnimalInfo.Ids[(int)selectedAnimal])<0)){ui.GetComponent<CharacterDrawUI>()?.Open();return;}
             network.Disconnect(); Mode = mode; LocalSide = 0; resultShown = false; accumulator = 0; aim = null;
             simulation = new ArenaSimulation(selectedAnimal, opponentAnimal, mode == ArenaMode.MotionLab ? 9999 : matchSeconds); Match = simulation.State; Match.kickoff = mode == ArenaMode.MotionLab ? 0 : 3;
             Match.players[0].name = network.Profile?.name ?? "PLAYER 1";
@@ -298,7 +305,7 @@ namespace AnimalFootball
             for (int i = 0; i < effectPool.Count; i++)
             {
                 var sr = effectPool[i]; sr.enabled = i < Match.effects.Count;
-                if (!sr.enabled) continue; var e = Match.effects[i]; sr.enabled = e.type != "goal"; sr.transform.position = ArenaSimulation.World(e.x, e.y);
+                if (!sr.enabled) continue; var e = Match.effects[i]; sr.enabled = e.type != "goal" && e.type != "icicle_hit"; sr.transform.position = ArenaSimulation.World(e.x, e.y);
                 float size = e.type == "sweep" ? 3.4f : e.type == "burst" ? (1 - e.life) * 3 : (1 - e.life) * 1.5f;
                 if (e.type == "bump_hit") size *= e.quality == "clean" ? 1.8f : e.quality == "glance" ? .75f : .55f;
                 sr.transform.localScale = new Vector3(size, size * .65f, 1);

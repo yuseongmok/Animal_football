@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,8 +26,10 @@ namespace AnimalFootball
         readonly RectTransform[] streaks=new RectTransform[12];
         Text eyebrow,sideLeft,sideRight; RectTransform seal; GameObject previewControls;
         bool preview; string previewMode="teams"; int lastBeat=-1;
-        string editingId;
+        string editingId,mapHint="";
         bool saving, impact;
+        MapArrivalPanel mapArrival;string introMap="stadium";bool introStarted;float waitingSince;
+        public bool PresentationComplete=>!IsShowing||(introStarted&&Time.unscaledTime-began>=duration+MapArrivalPanel.Seconds);
         float began, duration;
         int participants;
         static readonly Color Ink = new Color(.10f, .13f, .23f);
@@ -79,13 +81,22 @@ namespace AnimalFootball
             caption=Text(versusScreen.transform,"선수 입장!",28,new Vector2(0,-283),new Vector2(1000,52),Cream);
             var track=Box(versusScreen.transform,"Ready track",new Vector2(0,-335),new Vector2(460,8),new Color(0,0,0,.3f));
             progress=Box(track,"Progress",Vector2.zero,new Vector2(460,8),new Color(1,.82f,.2f)).GetComponent<Image>();progress.rectTransform.pivot=new Vector2(0,.5f);progress.rectTransform.anchoredPosition=new Vector2(-230,0);
+            mapArrival=new MapArrivalPanel(arena,versusScreen.transform);
             previewControls=new GameObject("Preview controls",typeof(RectTransform));previewControls.transform.SetParent(versusScreen.transform,false);Stretch((RectTransform)previewControls.transform,0);
             var close=Button(previewControls.transform,"닫기",new Vector2(625,320),new Vector2(120,55),ClosePreview);close.GetComponentInChildren<Text>().fontSize=23;
-            var replay=Button(previewControls.transform,"다시 보기",new Vector2(-460,-335),new Vector2(210,52),()=>ShowPreview(previewMode));replay.GetComponentInChildren<Text>().fontSize=23;
-            var change=Button(previewControls.transform,"모드 바꾸기",new Vector2(460,-335),new Vector2(210,52),()=>ShowPreview(previewMode=="teams"?"royale":"teams"));change.GetComponentInChildren<Text>().fontSize=23;
+            var replay=Button(previewControls.transform,"다시 보기",new Vector2(-460,-335),new Vector2(210,52),()=>ShowMapPreview(previewMode,introMap));replay.GetComponentInChildren<Text>().fontSize=23;
+            var change=Button(previewControls.transform,"모드 바꾸기",new Vector2(460,-335),new Vector2(210,52),()=>ShowMapPreview(previewMode=="teams"?"royale":"teams",introMap));change.GetComponentInChildren<Text>().fontSize=23;
+            var nextMap=Button(previewControls.transform,"다음 맵",new Vector2(0,-335),new Vector2(190,52),()=>{var ids=new[]{"stadium","jungle","glacier","mushroom","beach"};ShowMapPreview(previewMode,ids[(Array.IndexOf(ids,introMap)+1)%ids.Length]);});nextMap.GetComponentInChildren<Text>().fontSize=23;
             previewControls.SetActive(false);
             nicknameScreen.SetActive(false);versusScreen.SetActive(false);
             arena.network.Received+=Receive;arena.network.Failed+=Fail;
+        }
+        public string MobileNicknameStatus => nicknameNotice!=null?nicknameNotice.text:"닉네임을 입력해주세요.";
+        public bool MobileNicknameBusy => saving;
+        public void SubmitMobileNickname(string value)
+        {
+            if(arena.network.Profile==null||arena.network.Profile.nicknameSet||saving)return;
+            nickname.text=value;SaveNickname();
         }
         void SaveNickname()
         {
@@ -101,7 +112,9 @@ namespace AnimalFootball
         {
             if(message.type=="start"||message.type=="closed"||message.type=="result")versusScreen.SetActive(false);
             if(message.type!="prepare"||message.roster==null||message.roster.Length<2)return;
-            preview=false;previewControls.SetActive(false);eyebrow.text="MATCH FOUND";lastBeat=-1;
+            preview=false;previewControls.SetActive(false);eyebrow.text="MATCH FOUND · "+ArenaSimulation.MapName(message.mapId);lastBeat=-1;
+            mapHint="경기장으로 입장해요";
+            introMap=string.IsNullOrEmpty(message.mapId)?"stadium":message.mapId;mapArrival.Select(introMap);introStarted=false;waitingSince=Time.unscaledTime;
             participants=Mathf.Min(4,message.roster.Length);began=Time.unscaledTime;duration=Mathf.Clamp(message.introSeconds,1,5);impact=false;
             versusScreen.SetActive(true);versusScreen.transform.SetAsLastSibling();
             previewMode=message.mode;bool teams=message.mode=="teams", royale=message.mode=="royale";
@@ -139,19 +152,24 @@ namespace AnimalFootball
             }
             if(versusScreen.activeSelf)AnimateIntro();
         }
-        public void ShowPreview(string mode)
+        public void ShowPreview(string mode){ShowMapPreview(mode,"stadium");}
+        public void ShowMapPreview(string mode,string mapId)
         {
             if(arena.InMatch||ui.GetComponent<MatchmakingUI>().IsSearching)return;
             previewMode=mode;var roster=new PlayerState[4];string[] sample={"나의 선수","빙판질주","번개토끼","회오리기린"};
             for(int i=0;i<4;i++)roster[i]=new PlayerState{id="preview"+i,side=i,name=sample[i],animal=AnimalInfo.Ids[i]};
             roster[arena.LocalSide].name=arena.network.Profile?.name??"나의 선수";roster[arena.LocalSide].animal=AnimalInfo.Ids[(int)arena.selectedAnimal];
-            Receive(new NetworkEnvelope{type="prepare",mode=mode,introSeconds=3.6f,roster=roster});
+            Receive(new NetworkEnvelope{type="prepare",mode=mode,mapId=mapId,introSeconds=3.6f,roster=roster});
             preview=true;eyebrow.text="연출 미리보기 · 예시 선수";previewControls.SetActive(true);RenderIntro(0,false);
         }
         public void ClosePreview(){if(!preview)return;preview=false;versusScreen.SetActive(false);}
-        void AnimateIntro(){RenderIntro(Time.unscaledTime-began,true);}
+        void AnimateIntro(){
+            if(!introStarted){if(!mapArrival.ArtworkReady&&Time.unscaledTime-waitingSince<8){RenderIntro(0,false);return;}introStarted=true;began=Time.unscaledTime;}
+            RenderIntro(Time.unscaledTime-began,true);
+        }
         public void RenderIntro(float t,bool sound=false)
         {
+            mapArrival.Render(t);t=Mathf.Max(0,t-MapArrivalPanel.Seconds);
             for(int i=0;i<participants;i++){
                 float arrival=Mathf.Clamp01((t-i*.07f)/.5f),ease=1-Mathf.Pow(1-arrival,3),direction=Mathf.Sign(destinations[i].x);
                 cards[i].anchoredPosition=destinations[i]+new Vector2(direction*850*(1-ease),Mathf.Sin(arrival*Mathf.PI)*12);
@@ -166,7 +184,7 @@ namespace AnimalFootball
             if(beat>0){float pulse=1+Mathf.Exp(-((duration-t)%1)*8)*.08f;versus.transform.localScale=Vector3.one*pulse;}
             if(sound&&t>.55f&&!impact){impact=true;UISound.Cue("heavy");}
             if(sound&&beat>0&&beat!=lastBeat){lastBeat=beat;UISound.Cue("ready");}
-            caption.text=t<.85f?"선수 입장!":t<duration?"선수 확인 완료 · 경기장으로!":preview?"미리보기 완료 · 실제 대전은 모두 준비되면 시작해요":"다른 선수의 준비를 기다리는 중…";
+            caption.text=t<.85f?"선수 입장!":t<duration?(preview?"선수 확인 완료 · 경기장으로!":mapHint):preview?"미리보기 완료 · 실제 대전은 모두 준비되면 시작해요":"다른 선수의 준비를 기다리는 중…";
             progress.rectTransform.sizeDelta=new Vector2(460*Mathf.Clamp01(t/duration),8);
         }
         GameObject Cover(string name,Color color)

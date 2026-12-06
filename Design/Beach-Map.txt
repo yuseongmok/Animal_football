@@ -1,0 +1,47 @@
+Beach map — 2026-12-06
+Released pool: stadium / jungle / glacier / mushroom / beach, equal 20% room chance.
+Direct practice: optional tutorial menu, beach practice.
+
+Mechanics:
+- Top/bottom water mesh and foam animate with simulation time.
+- First downward surf at7s, subsequent intervals10–14s. Width290 world units,
+  random X300–1100, warning1.1s, speed360/s, lifetime4s.
+- Contact carries free players downward430/s, with0.3s residual flow and45%
+  normal steering. Grounded ball pushed down up to700/s. Charge is preserved.
+- First crab4s, then6–9s, maximum3, lifetime20s, safe emergence1.2s.
+- Crabs wander at135/s inside the playing field; relative swept collision.
+- Player contact:780 impulse,0.65s stun,0.55s tumble,0.8s knock guard.
+  Per-crab repeat cooldown1.1s. Ultimate immunity and charge retention respected.
+- Ball contact:850 impulse without changing last-touch ownership.
+- Cutins/countdowns pause hazards; scoring resets them. Authoritative server
+  snapshots include surf/crab state for every player and reconnects.
+
+Presentation/performance:
+- Maps/beach-pitch-v1.png loads only on beach entry, with8s timeout and fallback.
+- Pooled meshes, stream warnings, animated crab legs/claws and contact rings.
+- Short synthesized surf/crab sound cues. No video or initial map image load.
+- Art source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-425c5842-6ef7-4ed0-ad1a-e347af564cea.png
+
+Validation:292 server tests pass. BeachValidation C# rules and PC/mobile/four-goal
+fixtures pass; glacier/jungle rules also pass. Physical-device/friend testing
+is not implied by automated checks.
+URL: https://animal-football-arena.ragon--ower.workers.dev/unity/
+
+Release verified:4cdc3f7d-1ae5-4853-99a9-7349d183f096
+BEACH_WEBGL_PASS: actual WebGL browser844x390 and1400x760; startup excludes map
+images and beach entry fetches background. Production smoke passed current
+HTML/four hashes, compression/MIME, account API and beach background SHA-256.
+Package41.85MiB total on disk; map images are loaded on entry.
+
+Visual revision 2026-12-06:
+- Surface mesh has128 columns/12 rows, curved shoulders, side feathering and
+  zero-alpha tail; tapered twin foam crests replace rectangular sheet edges.
+-36 pooled spray drops per ribbon, deterministic clock-driven arcs and fades.
+- Crab shell layered coral shading, cream belly, freckles, eye glints, blush,
+  articulated claws. Speed-driven alternating steps, body bob/squash/lean,
+  independent claw swing and eye stalk sway. No collision/balance changes.
+- No new downloaded artwork/video. Mesh buffers and spray sprites are reused.
+- BeachValidation rules and PC/mobile/royale renders pass.
+Visual revision deployed and verified:815dec02-d07c-4865-b8b0-26d1303bfd46.
+Actual mobile/PC viewport WebGL smoke passed; production HTML/assets/API and
+background hash pass. Package41.86MiB. No physical-device test claimed.

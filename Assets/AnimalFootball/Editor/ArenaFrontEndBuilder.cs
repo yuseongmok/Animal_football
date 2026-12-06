@@ -122,32 +122,49 @@ namespace AnimalFootball.Editor
             ui.accountLabel = T(root, "Legacy account binding", "", 1, new Vector2(0, 1000), new Vector2(1, 1), Color.clear);
             front.settings.transform.SetAsLastSibling();
         }
-        static void BuildShop(RectTransform root)
+        static void BuildShop(RectTransform screen)
         {
-            Decorate(root, new Color(.16f, .41f, .77f));
-            var back = B(root, "Shop back", "‹  로비", new Vector2(-580, 320), new Vector2(170, 58), Cream); Click(back, front, "OpenLobby");
-            T(root, "Shop title", "동물 상점", 42, new Vector2(-300, 320), new Vector2(340, 65), Cream);
-            var wallet = Box(root, "Shop wallet", new Vector2(505, 320), new Vector2(310, 58), Yellow);
-            front.shopBalance = T(wallet, "Shop coins", "0 C", 28, Vector2.zero, new Vector2(280, 50), Ink);
-            front.shopStates = new Text[AnimalInfo.Ids.Length];
-            for (int i = 0; i < AnimalInfo.Ids.Length; i++)
-            {
-                float x = -590 + i % 5 * 128, y = 180 - i / 5 * 180;
-                var card = B(root, "Shop " + AnimalInfo.Ids[i], "", new Vector2(x, y), new Vector2(120, 165), i < 2 ? Mint : new Color(.7f, .77f, 1));
-                Pic(card.transform, "Animal", ui.portraits[i], new Vector2(0, 20), new Vector2(105, 100));
-                T(card.transform, "Name", AnimalInfo.Names[i], 21, new Vector2(0, -42), new Vector2(130, 30), Ink);
-                front.shopStates[i] = T(card.transform, "Price", i < 2 ? "보유" : AnimalInfo.Costs[i] + " C", 14, new Vector2(0, -66), new Vector2(112, 25), Ink);
-                UnityEditor.Events.UnityEventTools.AddIntPersistentListener(card.onClick, front.SelectStore, i);
+            var backdrop=Pic(screen,"Club stadium",Resources.Load<Sprite>("Lobby/stadium"),Vector2.zero,Vector2.zero);backdrop.preserveAspect=false;backdrop.rectTransform.anchorMin=Vector2.zero;backdrop.rectTransform.anchorMax=Vector2.one;backdrop.rectTransform.sizeDelta=Vector2.zero;
+            var shade=Box(screen,"Stadium tint",Vector2.zero,Vector2.zero,new Color(.025f,.21f,.19f,.72f),false);shade.anchorMin=Vector2.zero;shade.anchorMax=Vector2.one;shade.sizeDelta=Vector2.zero;shade.GetComponent<Image>().raycastTarget=false;
+            var root=Box(screen,"Shop safe layout",Vector2.zero,new Vector2(1400,760),Color.clear,false);root.GetComponent<Image>().raycastTarget=false;
+            var presentation=screen.gameObject.AddComponent<ShopPresentation>();presentation.front=front;presentation.layout=root;
+            var back=B(root,"Shop back","<  로비",new Vector2(-590,320),new Vector2(150,64),Cream);Click(back,front,"OpenLobby");
+            T(root,"Shop title","동물 상점",40,new Vector2(-340,323),new Vector2(300,65),Cream);
+            T(root,"Shop subtitle","우리 구단의 다음 스타를 만나세요",22,new Vector2(-5,320),new Vector2(380,55),Cream);
+            var wallet=Box(root,"Shop wallet",new Vector2(370,320),new Vector2(230,64),Yellow);
+            front.shopBalance=T(wallet,"Shop coins","0 C",28,Vector2.zero,new Vector2(215,55),Ink);
+            var ticket=Box(root,"Ticket wallet",new Vector2(590,320),new Vector2(190,64),Cream);presentation.tickets=T(ticket,"Tickets","뽑기권 0",25,Vector2.zero,new Vector2(180,55),Ink);
+            var book=Box(root,"Player collection",new Vector2(-350,-25),new Vector2(630,555),Cream);
+            presentation.collection=T(book,"Collection count","동물 도감",26,new Vector2(-135,235),new Vector2(330,44),Ink);
+            var meter=Box(book,"Collection track",new Vector2(175,235),new Vector2(220,14),new Color(.78f,.86f,.79f));
+            var fill=Pic(meter,"Collection progress",Art("circle"),Vector2.zero,new Vector2(220,14));fill.preserveAspect=false;fill.color=Mint;fill.type=Image.Type.Filled;fill.fillMethod=Image.FillMethod.Horizontal;presentation.progress=fill;
+            front.shopStates=new Text[AnimalInfo.Ids.Length];presentation.cards=new Image[AnimalInfo.Ids.Length];presentation.badges=new Image[AnimalInfo.Ids.Length];
+            for(int i=0;i<AnimalInfo.Ids.Length;i++){
+                var card=B(book,"Shop "+AnimalInfo.Ids[i],"",new Vector2(-240+i%5*120,140-i/5*158),new Vector2(112,148),Cream);presentation.cards[i]=card.GetComponent<Image>();
+                var pad=Pic(card.transform,"Portrait pad",Art("circle"),new Vector2(0,22),new Vector2(96,96));pad.color=new Color(.14f,.65f,.53f,.16f);
+                Pic(card.transform,"Animal",ui.portraits[i],new Vector2(0,25),new Vector2(100,96));
+                T(card.transform,"Name",AnimalInfo.Names[i],24,new Vector2(0,-27),new Vector2(108,30),Ink);
+                var badge=Box(card.transform,"Ownership",new Vector2(0,-57),new Vector2(100,26),Mint);presentation.badges[i]=badge.GetComponent<Image>();
+                front.shopStates[i]=T(badge,"State","미보유",20,Vector2.zero,new Vector2(98,26),Color.white);
+                UnityEditor.Events.UnityEventTools.AddIntPersistentListener(card.onClick,front.SelectStore,i);
             }
-            var detail = Box(root, "Selected animal offer", new Vector2(350, 0), new Vector2(580, 505), Cream);
-            front.shopHero = Pic(detail, "Offer portrait", ui.portraits[0], new Vector2(-145, 70), new Vector2(240, 260));
-            front.shopName = T(detail, "Offer title", "염소", 47, new Vector2(125, 155), new Vector2(260, 70), Ink);
-            front.shopDescription = T(detail, "Offer abilities", "", 23, new Vector2(125, 35), new Vector2(260, 170), Ink);
-            front.purchase = B(detail, "Unlock animal", "", new Vector2(0, -155), new Vector2(520, 70), Yellow);
-            front.shopPrice = front.purchase.GetComponentInChildren<Text>();
-            front.shopNotice = T(detail, "Purchase feedback", "", 17, new Vector2(0, -215), new Vector2(540, 45), Ink);
-            Move(ui.shop.transform, root, new Vector2(380, -315), new Vector2(540, 52)); Style(ui.shop, Mint); ui.shop.GetComponentInChildren<Text>().text = "코인 체험 · 더미 광고 / 모의 결제";
-            T(root, "Shop footer", "선수 영입", 23, new Vector2(-420, -315), new Vector2(450, 45), Cream);
+            var detail=Box(root,"Selected animal offer",new Vector2(345,35),new Vector2(640,445),Cream);
+            var stage=Box(detail,"Player display",new Vector2(-170,40),new Vector2(280,280),new Color(.08f,.46f,.42f));
+            var ring=Pic(stage,"Spotlight",Art("circle"),new Vector2(0,8),new Vector2(240,240));ring.color=new Color(.6f,.95f,.7f,.22f);
+            var ground=Pic(stage,"Player shadow",Art("circle"),new Vector2(0,-108),new Vector2(180,25));ground.preserveAspect=false;ground.color=new Color(.02f,.21f,.16f,.4f);
+            T(stage,"Player label","WILD KICK CLUB",16,new Vector2(0,125),new Vector2(250,28),Cream);
+            front.shopHero=Pic(detail,"Offer portrait",ui.portraits[0],new Vector2(-170,35),new Vector2(245,245));
+            front.shopName=T(detail,"Offer title","염소",42,new Vector2(145,160),new Vector2(310,60),Ink);
+            front.shopDescription=T(detail,"Offer abilities","",24,new Vector2(145,25),new Vector2(310,205),Ink);
+            front.purchase=B(detail,"Unlock animal","",new Vector2(0,-145),new Vector2(580,65),Mint);front.shopPrice=front.purchase.GetComponentInChildren<Text>();front.shopPrice.fontSize=28;
+            front.shopNotice=T(detail,"Purchase feedback","",18,new Vector2(0,-199),new Vector2(600,38),Ink);
+            var recruit=B(root,"Draw recruit button","",new Vector2(345,-270),new Vector2(640,120),Yellow);presentation.draw=recruit;
+            T(recruit.transform,"Draw title","동물 뽑기",37,new Vector2(50,24),new Vector2(440,55),Ink);
+            presentation.drawHint=T(recruit.transform,"Draw cost","300 C · 새 동물 확정",23,new Vector2(50,-25),new Vector2(440,40),Ink);
+            var capsule=Pic(recruit.transform,"Recruit capsule",Art("circle"),new Vector2(-230,0),new Vector2(94,94));capsule.color=new Color(.03f,.52f,.45f);presentation.capsule=capsule.rectTransform;
+            var inner=Pic(capsule.transform,"Cream shell",Art("circle"),Vector2.zero,new Vector2(78,78));inner.color=Cream;T(capsule.transform,"Capsule star","★",45,Vector2.zero,new Vector2(75,75),new Color(.04f,.45f,.4f));
+            T(recruit.transform,"Draw arrow",">",35,new Vector2(285,0),new Vector2(40,65),Ink);
+            Move(ui.shop.transform,root,new Vector2(-350,-340),new Vector2(600,54));Style(ui.shop,Cream);ui.shop.GetComponentInChildren<Text>().text="코인 충전 체험 · 광고 / 모의 결제";ui.shop.GetComponentInChildren<Text>().fontSize=22;
         }
         static void Mode(Transform parent, Button b, string title, string subtitle, Vector2 pos, Vector2 size, Color color, string number)
         {
@@ -229,3 +246,6 @@ namespace AnimalFootball.Editor
         }
     }
 }
+
+
+

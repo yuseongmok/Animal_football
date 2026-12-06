@@ -1,0 +1,23 @@
+Map arrival introduction — 2026-12-06
+
+Prepare flow: selected map artwork loads through existing presentation component;
+2.4s background/name introduction; existing3.6s roster/versus; server waits for
+all client-ready messages; authoritative3s kickoff. No gimmick instructions.
+
+MapArrivalPanel borrows sprites without duplicate downloads or texture copies.
+All five maps use their existing backgrounds. Slight zoom settles while name
+rises and gold rules expand; final0.35s fades into player introductions.
+Artwork wait bounded8s, then safe solid-background/name fallback. Network ready
+waits for complete presentation with14s bound, plus existing bounded art wait.
+Server30s preparation timeout and reconnect behavior unchanged.
+
+Preview: existing matching preview supports Next Map, Replay and Change Mode.
+All5 map names/backgrounds captured on1400x760 and844x390. Transition sequence
+in Validation/Map-Arrival-Preview.gif is a sampled editor capture, not a video
+asset downloaded by the game. Readiness and cleanup assertions pass.
+10 relevant server identity/maps tests passed; no physical-device test implied.
+
+Release verified:75266a12-1fd0-4c7a-86c0-9676338fc934.
+MAP_ARRIVAL_WEBGL_PASS: inspected real browser map-name scene and subsequent
+versus scene at mobile viewport, plus PC capture. Production HTML/current build
+hashes/compression and account API pass. Total package41.86MiB.

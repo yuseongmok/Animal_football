@@ -14,11 +14,15 @@ using System.Threading.Tasks;
 
 namespace AnimalFootball
 {
-    [Serializable] public class AccountProfile { public string id, username, name; public bool nicknameSet; public int coins, played, wins; public string[] unlocked; }
-    [Serializable] public class ApiResult { public AccountProfile user; public string error, code, receipt; public int amount, seconds; }
+    [Serializable] public class CharacterDraw { public string id, animal; public int cost, poolSize; public bool ticketUsed; }
+    [Serializable] public class MailItem { public string id,title,description; public int tickets; public bool claimed; }
+    [Serializable] public class MailBody { public string mailId; }
+    [Serializable] public class DrawBody { public string requestId,payment; }
+    [Serializable] public class AccountProfile { public string id, username, name; public bool nicknameSet; public int coins, played, wins, drawCost,tickets,unreadMail; public string[] unlocked; public CharacterDraw pendingDraw; }
+    [Serializable] public class ApiResult { public AccountProfile user; public string error, code, receipt; public int amount, seconds; public CharacterDraw draw; public MailItem[] mail; }
     [Serializable] public class NetworkEnvelope
     {
-        public string type, id, code, message, reason, mode;
+        public string type, id, code, message, reason, mode, mapId;
         public int count, capacity;
         public RankingEntry[] ranking;
         public PlayerState[] roster;
@@ -126,12 +130,20 @@ namespace AnimalFootball
         public void SetNickname(string name, Action<ApiResult> done) { StartCoroutine(Request("/profile/nickname", JsonUtility.ToJson(new LoginBody { name = name }), done)); }
         IEnumerator ReadyAfterIntro(float seconds)
         {
-            yield return new WaitForSecondsRealtime(Mathf.Clamp(seconds, 0, 5));
+            yield return null; // prepare subscribers must construct their introduction before readiness is inspected.
+            var intro=GetComponent<ArenaController>()?.ui?.GetComponent<IdentityAndMatchIntro>();float introDeadline=Time.realtimeSinceStartup+14;
+            if(intro!=null){while(!intro.PresentationComplete&&Time.realtimeSinceStartup<introDeadline)yield return null;}
+            else yield return new WaitForSecondsRealtime(Mathf.Clamp(seconds,0,5));
+            var beach=GetComponent<BeachPresentation>();var mushroom=GetComponent<MushroomPresentation>();var glacier=GetComponent<GlacierPresentation>();var map=GetComponent<JunglePresentation>();float deadline=Time.realtimeSinceStartup+8;
+            while(((map!=null&&map.IsPreparing)||(glacier!=null&&glacier.IsPreparing)||(mushroom!=null&&mushroom.IsPreparing)||(beach!=null&&beach.IsPreparing))&&Time.realtimeSinceStartup<deadline)yield return null;
             Send("{\"type\":\"ready\"}"); readyRoutine = null;
         }
         public void Logout(Action<ApiResult> done) { StartCoroutine(Request("/auth/logout", "{}", result => { if (result.error == null) { Profile = null; cookie = null; } done?.Invoke(result); })); }
         public void CreateRoom(Action<ApiResult> done, string mode = "duel") { StartCoroutine(Request("/room", JsonUtility.ToJson(new RoomBody { mode = mode }), done)); }
-        public void Unlock(string animal, Action<ApiResult> done) { StartCoroutine(Request("/unlock", JsonUtility.ToJson(new AnimalBody { animal = animal }), done)); }
+        public void Draw(string id, Action<ApiResult> done,string payment=null) { StartCoroutine(Request("/draw", JsonUtility.ToJson(new DrawBody { requestId = id,payment=payment }), done)); }
+        public void Mail(Action<ApiResult> done) { StartCoroutine(Request("/mail",null,done)); }
+        public void ClaimMail(string id,Action<ApiResult> done) { StartCoroutine(Request("/mail/claim",JsonUtility.ToJson(new MailBody{mailId=id}),done)); }
+        public void AcknowledgeDraw(string id, Action<ApiResult> done) { StartCoroutine(Request("/draw/ack", JsonUtility.ToJson(new DrawBody { requestId = id }), done)); }
         public void StartDemo(string kind, Action<ApiResult> done) { StartCoroutine(Request("/demo/start", JsonUtility.ToJson(new DemoBody { kind = kind }), done)); }
         public void CompleteDemo(string receipt, Action<ApiResult> done) { StartCoroutine(Request("/demo/complete", JsonUtility.ToJson(new DemoBody { receipt = receipt }), done)); }
         public void Track(string type, string value) { if (Profile != null) StartCoroutine(Request("/events", JsonUtility.ToJson(new EventBody { type = type, value = value }), null)); }
@@ -236,3 +248,4 @@ namespace AnimalFootball
         void OnDestroy() { Disconnect(); }
     }
 }
+

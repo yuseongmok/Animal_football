@@ -1,0 +1,59 @@
+Jungle arena — 2026-12-05
+
+Released pool: stadium / jungle / glacier / mushroom / beach. Server chooses one with equal probability when
+the room fills. The map stays fixed for the match, including goals and reconnects.
+Beach was added on2026-12-06; see Beach-Map.txt. Mushroom was added on2026-12-06. See Glacier-Arena.txt for glacier.
+The prepare message identifies the map before match entry. Unity starts loading
+the two map images only when jungle is selected, then sends ready after the normal
+intro and a bounded art wait. Missing art falls back to existing turf and simple
+hazard shapes; geometry and mechanics remain identical. No video downloads.
+
+Jungle web rules:
+- First appearance after 6 active seconds; new wave every 14 active seconds.
+- Up to three independently random positions. x=260..1140, y=180..580, at least
+  210 units apart and outside the central 125-unit kickoff area. Goal mouths clear.
+- Warning -> spider descends from top -> silk spreads -> spider retreats.
+- Active after 2 seconds; gone at age 10. Radius 84. Walking movement x0.5;
+  ball and knockback velocity get additional exp(-3.5*dt) drag within the web.
+- Ultimate protection preserved. Timers/animation pause for cutins/countdowns.
+- User revision: thin translucent mesh threads, no opaque raster web or persistent
+  thick warning circle. A shared 608-vertex mesh is reused for each web.
+
+Neutral banana rules:
+- First wave after 3 active seconds, then every random 5..7 seconds.
+- Two mirrored safe-area drops, max 6 present. Warning and fall before activation
+  at age 1.4, expires at age 9.4, consumed once on touch.
+- Neutral trap affects either team. Player speed impulse 520, tumble/stun .4 sec;
+  ball impulse 650. Follows travel direction; preserves last-touch goal ownership.
+- Swept contact catches crossings between ticks. Charging is retained; protected
+  ultimates/airborne or carried entities are not interrupted.
+- All traps reset after a goal before the next 3-2-1 kickoff.
+
+Access: lobby -> practice -> jungle map trial. Existing practice/tutorial remain.
+Online 1v1, 2v2 and royale use the server-selected map. Matching shows map and hint.
+Client movement prediction includes web slowing; server owns placement/collisions.
+
+Art source and prompt record:
+Style reference: Validation/Intro-WebGL-Mobile.png
+Floor source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-e169f498-3713-48ac-b854-0d243e9bf880.png
+Prompt: straight top-down clean casual illustrated jungle soccer clearing, 16:9,
+large empty bright turf center, rounded jungle foliage/flowers/roots only along
+outer border, four edge midpoints open; no field lines, goals, people, ball or text.
+Project file: Assets/StreamingAssets/Maps/jungle-pitch-v1.png
+Spider source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-e1338423-174e-4685-ae77-1d260e964ebc.png
+Prompt: transparent two-cell sprite sheet, cute round plum spider with eight legs,
+cream eyes and smile on left, ivory spiderweb on right, casual flat cel art.
+Project file: Assets/StreamingAssets/Maps/jungle-hazards-v1.png
+Only spider half is used after the user's thin-web revision. Web is rendered as
+native geometry for readability. Existing Monkey/peel sprite is reused.
+Full image generation prompts are preserved in the chat.
+
+Validation: 266 Node tests pass, including 8 map tests for pool, bounded random
+placement, slows, neutral slip, swept collision, freeze/reset and identical four
+participant/reconnect state. Unity JungleValidation verifies local parity,
+prediction and PC/mobile/four-goal presentation. Captures: Validation/Jungle-*.
+WebGL: Tools/test_mobile_account.mjs --jungle verifies that no map image is fetched
+on initial startup and both are fetched after StartJunglePractice; live gameplay
+captured at mobile/PC sizes. Initial package grows to 37.11 MiB on disk, with
+2.70 MB of jungle PNG files loaded on demand rather than in the first engine data.
+

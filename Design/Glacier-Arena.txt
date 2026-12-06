@@ -1,0 +1,45 @@
+Glacier arena — updated 2026-12-06
+
+Random pool: stadium / jungle / glacier / mushroom / beach with equal probability.
+Four ice patches are generated once per match on the authoritative server.
+Each has randomized center, radii, rotation and organic outline phase. Snapshots
+send glacierIce to all players, including reconnects. Goals retain the layout;
+starting a new practice/match creates a new layout. Sampling retries are bounded
+and a randomized non-overlapping fallback guarantees four patches.
+
+Geometry: radius(theta)=1+0.09*sin(3*theta+seed)+0.045*sin(5*theta-seed).
+Both server collision and Unity ice meshes use this same normalized contour.
+Patch sampling leaves the kickoff center clear and rejects overlapping patches.
+The mesh is rebuilt only when its authoritative shape changes, not each frame.
+Ice keeps entry momentum, gradually steers at 360 units/s², coasts with 0.35/s
+friction. Ball drag is 0.1/s on ice (normal 0.65/s). Skills retain prior rules.
+
+Presentation revision:
+- Curved translucent pond surface, soft frost rim, clipped reflective streaks,
+  small air bubbles, fine cracks and clock-driven glints.
+- Faceted tapered icicle with thin dark edge, accelerating cubic descent,
+  central trail and side speed streaks, and a landing countdown arc.
+- Brief impact flash, expanding shockwave, ground fissures, powder puffs,
+  12 varied rotating/bouncing fragments per impact. Existing ice sound/haptic.
+- All environmental animation follows authoritative age/clock and freezes with
+  ultimate cutins. Pooled geometry; no new raster assets or video downloads.
+
+Gameplay timing unchanged: first icicle wave at 7 active seconds, subsequent
+waves every 7–10s; warning at0, descent0.9, impact1.4, clear2.1. Radius64,
+stun0.85s once. Ultimate guard and carried/grabbed players protected; charge
+retained. Kickoff/goal/freeze pauses respected. Goal resets icicles/timer.
+
+Background remains lazy-loaded Maps/glacier-pitch-v1.png, 8-second request bound.
+Source: C:/Users/PC/.codex/generated_images/01a22c3f-4826-7170-b696-894ba34b592c/exec-90e744ad-84d0-43ca-b68e-66ef9f5637b8.png
+
+Validation: 275 server tests pass, including 1,000 unique random layouts,
+contour inside/outside checks, reset persistence and four-peer/reconnect state.
+GlacierValidation checks C# shape/collision, gameplay, mobile/PC/four-goal renders.
+Physical-phone/remote-friend play is not claimed by these automated checks.
+URL: https://animal-football-arena.ragon--ower.workers.dev/unity/
+
+Release: d58fff23-c6f0-425a-9fe1-92ac6b5bac20
+GLACIER_WEBGL_PASS: actual browser at 844x390 and 1400x760, lazy map image load.
+Production smoke passed: current HTML, four build hashes, compression/MIME,
+account API and background SHA-256. Package38.65MiB, no new image downloads.
+

@@ -8,7 +8,7 @@ namespace AnimalFootball
     {
         ArenaController arena; ArenaUI ui; ArenaFrontEnd front;
         GameObject menu, guide; Text heading, description, instruction;
-        Button primary, secondary, next; AnimalKind previousAnimal;
+        Button primary, secondary, next,jungle,glacier,mushroom,beach; AnimalKind previousAnimal;
         bool running, achieved, charged, welcome; int step, startingGoals;
         Vector2 start; string accountKey;
         public bool Running => running;
@@ -25,7 +25,11 @@ namespace AnimalFootball
             description=FlowUI.Label(card,ui,"",30,new Vector2(0,65),new Vector2(900,180));
             primary=FlowUI.Button(card,ui,"바로 플레이",new Vector2(-230,-120),new Vector2(420,94),Primary);
             secondary=FlowUI.Button(card,ui,"조작 배워보기",new Vector2(230,-120),new Vector2(420,94),Begin);
-            FlowUI.Button(card,ui,"닫기",new Vector2(0,-235),new Vector2(260,60),Dismiss);
+            jungle=FlowUI.Button(card,ui,"정글 맵 체험",new Vector2(-345,-235),new Vector2(220,60),()=>{Dismiss();arena.StartJunglePractice();});
+            glacier=FlowUI.Button(card,ui,"빙하 맵 체험",new Vector2(-115,-235),new Vector2(220,60),()=>{Dismiss();arena.StartGlacierPractice();});
+            mushroom=FlowUI.Button(card,ui,"버섯 맵 체험",new Vector2(115,-235),new Vector2(220,60),()=>{Dismiss();arena.StartMushroomPractice();});
+            beach=FlowUI.Button(card,ui,"해변 맵 체험",new Vector2(345,-235),new Vector2(220,60),()=>{Dismiss();arena.StartBeachPractice();});
+            FlowUI.Button(card,ui,"닫기",new Vector2(385,210),new Vector2(150,60),Dismiss);
             menu.SetActive(false);
             var strip=FlowUI.Box(ui.hud.transform,"Tutorial instruction",new Vector2(0,-115),new Vector2(1000,125),FlowUI.Cream);
             strip.anchorMin=strip.anchorMax=new Vector2(.5f,1);guide=strip.gameObject;
@@ -38,6 +42,7 @@ namespace AnimalFootball
         void Offer(bool first)
         {
             welcome=first;heading.text=first?"처음 오셨나요?":"연습하기";
+            jungle.gameObject.SetActive(!first);glacier.gameObject.SetActive(!first);mushroom.gameObject.SetActive(!first);beach.gameObject.SetActive(!first);
             description.text=first?"바로 경기를 즐겨도 좋아요!\n원하면 이동부터 궁극기까지 직접 배워보세요.\n나중에도 연습하기에서 시작할 수 있어요.":"혼자 AI와 연습하거나 조작을 배워보세요.\n튜토리얼은 염소로 진행하며 언제든 나갈 수 있어요.";
             primary.GetComponentInChildren<Text>().text=first?"바로 플레이":"AI와 자유 연습";
             secondary.GetComponentInChildren<Text>().text="조작 배워보기";
@@ -85,7 +90,7 @@ namespace AnimalFootball
             if(running&&arena.Mode!=ArenaMode.Tutorial){Cleanup();return;}
             if(!running){
                 var profile=arena.network.Profile;
-                if(profile!=null&&profile.nicknameSet&&front.home.activeInHierarchy&&!arena.InMatch&&!ui.onlinePanel.activeSelf&&!front.settings.activeSelf){
+                if(profile!=null&&profile.nicknameSet&&profile.unlocked!=null&&profile.unlocked.Length>0&&string.IsNullOrEmpty(profile.pendingDraw?.id)&&front.home.activeInHierarchy&&!arena.InMatch&&!ui.onlinePanel.activeSelf&&!front.settings.activeSelf){
                     if(accountKey!=profile.id){accountKey=profile.id;if(PlayerPrefs.GetInt(SeenKey,0)==0)Offer(true);}
                 }
                 return;
@@ -99,3 +104,4 @@ namespace AnimalFootball
         }
     }
 }
+

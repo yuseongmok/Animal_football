@@ -1,4 +1,5 @@
 import {player,createGame,input,tick,snapshot,finishGame} from '../shared/game.mjs';
+import {chooseMap} from '../shared/maps.mjs';
 export const MODES=['duel','teams','royale'];
 export class Room {
  constructor(code,reward,dispose=()=>{},mode='duel'){
@@ -8,7 +9,7 @@ export class Room {
  send(socket,data){try{if(socket.readyState===1)socket.send(JSON.stringify(data))}catch{}}
  broadcast(data){const raw=JSON.stringify(data);for(const c of this.clients.values())try{if(c.socket.readyState===1)c.socket.send(raw)}catch{}}
  waiting(){this.broadcast({type:'waiting',code:this.code,mode:this.mode,count:this.clients.size,capacity:this.capacity,roster:[...this.clients.values()].map(c=>({side:c.side,name:c.u.name,animal:c.animal}))})}
- preparation(){return {type:'prepare',mode:this.mode,introSeconds:3.6,animals:this.game.players.map(p=>p.animal),roster:this.game.players.map(p=>({id:p.id,side:p.side,name:p.name,animal:p.animal}))}}
+ preparation(){return {type:'prepare',mode:this.mode,mapId:this.game.mapId,introSeconds:3.6,animals:this.game.players.map(p=>p.animal),roster:this.game.players.map(p=>({id:p.id,side:p.side,name:p.name,animal:p.animal}))}}
  join(socket,u,animal){
   let c=this.clients.get(u.id);
   if(this.finished||c?.forfeited){this.send(socket,{type:'error',message:'종료되었거나 복귀 시간이 지난 방이에요.'});socket.close(1000);return false}
@@ -22,7 +23,7 @@ export class Room {
   }
   this.send(socket,{type:'welcome',id:u.id,side:c.side,code:this.code,mode:this.mode,capacity:this.capacity});
   if(this.clients.size===this.capacity&&!this.game){
-   const seats=[...this.clients.values()].sort((a,b)=>a.side-b.side);this.game=createGame(seats.map(c=>player(c.u.id,c.animal,c.side,c.u.name)),120,this.mode);this.game.phase='loading';this.loadingAt=Date.now();
+   const seats=[...this.clients.values()].sort((a,b)=>a.side-b.side);this.game=createGame(seats.map(c=>player(c.u.id,c.animal,c.side,c.u.name)),120,this.mode,chooseMap());this.game.phase='loading';this.loadingAt=Date.now();
    this.broadcast(this.preparation());
   }else if(this.game){if(this.game.phase==='loading')this.send(socket,this.preparation());else this.send(socket,{type:'start',state:snapshot(this.game)})}
   else this.waiting();return true;

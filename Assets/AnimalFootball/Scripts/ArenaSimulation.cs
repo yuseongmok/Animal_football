@@ -24,13 +24,15 @@ namespace AnimalFootball
         public string id, animal, name, mode = "", motion = "Idle";
         public int side, charges, motionId, impactId, inputAck;
         public string rideBy;public float sleighAngle;public bool starFired;public string huntTarget;public int catShots;public bool catFinal;public float stealth;public bool bananaFired;public int bananaShots;
+        public float surfTime;
+        public float springTime,springDuration,springVX,springVY;
         public float shellAway; public bool shellFired;
         public float runSpeed, tumble, knockGuard, bumpCharge, ultGuard, slideTrail;
         public string carriedBy, pulledBy, hookTarget, grabbedBy, grabTarget;
         public float lift, grabX, grabY, leapX, leapY, grabHold, thrownTime, throwX, throwY; public string throwOwner;
         [NonSerialized] public HashSet<string> throwHits=new HashSet<string>(); public bool grabChecked;
         public float hookX, hookY, hookAt, ink; public int inkId; public bool inkFired;
-        public bool bumpReleaseQueued, forfeited;
+        public bool bumpReleaseQueued, forfeited, glacierSliding;
         public float x, y, vx, vy, fx = 1, fy, energy = 25, modeTime, stun, chain;
         public Cooldowns cd = new Cooldowns();
         public V2 input = new V2(), aim = new V2();
@@ -61,6 +63,14 @@ namespace AnimalFootball
         public BallState ball = new BallState();
         public int[] score = new int[2];
         public string mode = "duel";
+        public string mapId="stadium";
+        public float nextJungleWeb=6,nextJungleBanana=3;
+        public List<GlacierIceState> glacierIce=new List<GlacierIceState>();
+        public float nextSurf=7,nextCrab=4;public List<SurfWaveState> surfWaves=new List<SurfWaveState>();public List<CrabState> crabs=new List<CrabState>();
+        public float nextMushroom=4;public List<MushroomState> mushrooms=new List<MushroomState>();
+        public float nextIcicle=7;public List<IcicleState> icicles=new List<IcicleState>();
+        public List<JungleWebState> jungleWebs=new List<JungleWebState>();
+        public List<JunglePeelState> junglePeels=new List<JunglePeelState>();
         public int[] conceded;
         public RankingEntry[] ranking;
         public int goalId, lastScorer = -1, lastGoal = -1, goalToucher = -1;
@@ -265,7 +275,7 @@ namespace AnimalFootball
             if (g.kickoff > 0) { g.kickoff = Mathf.Max(0, g.kickoff - dt); return; }
             g.clock += dt; g.remaining = Mathf.Max(0, g.remaining - dt);
             if (g.remaining == 0) { ReleaseRiders();g.phase = "finished"; g.winner = g.score[0] == g.score[1] ? -1 : g.score[0] > g.score[1] ? 0 : 1; return; }
-            CaptureTreePositions();foreach (var p in g.players) UpdatePlayer(p, dt);
+            UpdateBeach(dt);UpdateMushroom(dt);UpdateJungle(dt);UpdateGlacier(dt);CaptureTreePositions();foreach (var p in g.players) UpdatePlayer(p, dt);
             UpdateOctopus(dt);
             UpdateThrownPlayers(dt);
             UpdateElephants(dt);
@@ -287,7 +297,7 @@ namespace AnimalFootball
             foreach (var i in g.ice) i.life -= dt;
             g.ice.RemoveAll(i => i.life <= 0); if (g.ice.Count > 90) g.ice.RemoveRange(0, g.ice.Count - 90);
             UpdateBall(dt);TreeObstacles();foreach(var p in g.players){p.x=Mathf.Clamp(p.x,Left+24,Right-24);p.y=Mathf.Clamp(p.y,Top+24,Bottom-24);}
-            foreach (var e in g.effects) e.life -= dt; g.effects.RemoveAll(e => e.life <= 0);
+            JungleContacts();MushroomContacts();BeachContacts();foreach (var e in g.effects) e.life -= dt; g.effects.RemoveAll(e => e.life <= 0);
         }
         void UpdatePlayer(PlayerState p, float dt)
         {
@@ -299,7 +309,7 @@ namespace AnimalFootball
             if ((p.input.x != 0 || p.input.y != 0) && p.mode != "satan" && p.mode != "ram" && p.mode != "headbutt" && p.mode != "hook" && p.mode != "ink" && p.mode != "hide" && p.mode != "shellthrow" && p.mode != "mawrun" && p.mode != "mawhold" && p.mode != "mawspit" && p.mode != "roar" && p.mode != "banana_throw" && p.mode != "banana_storm" && p.mode != "tree_cast" && p.mode != "star_cast" && p.mode != "rainbow_cast" && p.mode != "cat_hunt" && p.mode != "cat_recover" && p.mode != "trunk" && p.mode != "eleaim" && p.mode != "eledive" && p.mode != "elerecover") { var n = Unit(p.input.x, p.input.y); p.fx = n.x; p.fy = n.y; }
             bool icy = State.ice.Exists(i => Distance(i.x, i.y, p.x, p.y) < i.r);
             bool ownIce = p.animal == "penguin" && State.ice.Exists(i => i.owner == p.id && Distance(i.x, i.y, p.x, p.y) < i.r);
-            float damping = Mathf.Exp(-(p.thrownTime > 0 ? .65f : p.tumble > 0 ? 3.2f : icy && !ownIce ? 1.3f : 9) * dt); p.vx *= damping; p.vy *= damping;
+            float damping = Mathf.Exp(-(p.thrownTime > 0 ? .65f : p.tumble > 0 ? 3.2f : icy && !ownIce ? 1.3f : OnGlacier(State,p.x,p.y) ? .35f : 9) * dt); p.vx *= damping; p.vy *= damping;
             bool running = p.stun <= 0 && (p.mode == "" || p.mode == "charge") && (p.input.x != 0 || p.input.y != 0);
             p.runSpeed = running ? Mathf.Min(340, Mathf.Max(220, p.runSpeed) + 240 * dt) : 0;
             float speed = p.stun > 0 ? 0 : p.runSpeed, mx = p.input.x, my = p.input.y;
@@ -319,7 +329,11 @@ namespace AnimalFootball
             if (icy && !ownIce && (p.mode == "" || p.mode == "charge") && p.stun <= 0) { p.vx += mx * 240 * dt; p.vy += my * 240 * dt; speed = 30; }
             if (ownIce && (p.mode == "" || p.mode == "charge" || p.mode == "slide")) speed *= 1.35f;
             if(OnRainbow(State,p))speed*=1.25f;
+            float web=p.ultGuard>0?1:WebMultiplier(State,p.x,p.y);speed*=web;if(web<1){p.vx*=Mathf.Exp(-3.5f*dt);p.vy*=Mathf.Exp(-3.5f*dt);}
             if (p.stun > 0) { speed = 0; mx = my = 0; }
+            if(!icy||ownIce)speed=GlacierMove(p,mx,my,speed,dt);else p.glacierSliding=false;
+            if(p.springTime>0&&(string.IsNullOrEmpty(p.mode)||p.mode=="charge"))speed=0;
+            if(p.surfTime>0&&(string.IsNullOrEmpty(p.mode)||p.mode=="charge"))speed*=.45f;
             p.x += (mx * speed + p.vx) * dt; p.y += (my * speed + p.vy) * dt;
             bool wall = p.x < Left + 24 || p.x > Right - 24 || p.y < Top + 24 || p.y > Bottom - 24;
             p.x = Mathf.Clamp(p.x, Left + 24, Right - 24); p.y = Mathf.Clamp(p.y, Top + 24, Bottom - 24);
@@ -354,7 +368,8 @@ namespace AnimalFootball
                 return;
             }
             if (!string.IsNullOrEmpty(b.held)) return;
-            b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= Mathf.Exp(-.65f * dt); b.vy *= Mathf.Exp(-.65f * dt);TreeObstacles();
+            if(b.z<=0&&WebMultiplier(g,b.x,b.y)<1){b.vx*=Mathf.Exp(-3.5f*dt);b.vy*=Mathf.Exp(-3.5f*dt);}
+            b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= Mathf.Exp(-(OnGlacier(g,b.x,b.y)?.1f:.65f) * dt); b.vy *= Mathf.Exp(-(OnGlacier(g,b.x,b.y)?.1f:.65f) * dt);TreeObstacles();
             if (b.y < Top + BallRadius || b.y > Bottom - BallRadius) { b.y = Mathf.Clamp(b.y, Top + BallRadius, Bottom - BallRadius); b.vy = b.y <= Top + BallRadius ? Mathf.Abs(b.vy) * .9f : -Mathf.Abs(b.vy) * .9f; }
             if (b.x < Left + BallRadius || b.x > Right - BallRadius)
             {
@@ -377,7 +392,7 @@ namespace AnimalFootball
         }
         void ResetPositions()
         {
-            ReleaseRiders();State.trees.Clear();
+            ResetJungle(State);ResetGlacier(State);ResetMushroom(State);ResetBeach(State);ReleaseRiders();State.trees.Clear();
             foreach (var p in State.players) { p.x = p.side == 0 ? 530 : 870; p.y = 380; p.vx = p.vy = 0; p.mode = ""; p.stun = p.tumble = p.knockGuard = p.runSpeed = p.bumpCharge = 0; p.bumpReleaseQueued = false; p.ultGuard = 0; p.carriedBy = null; p.pulledBy=null; p.hookTarget=null; p.grabbedBy=p.grabTarget=null;p.lift=p.shellAway=0;p.shellFired=false;p.bananaFired=false;p.bananaShots=0;p.stealth=0;p.huntTarget=null;p.catShots=0;p.catFinal=false;p.grabHold=p.thrownTime=0;p.throwOwner=null;p.throwHits.Clear(); p.ink=0; p.slideTrail = 0; p.input = new V2(); Motion(p, "Idle"); }
             State.ball = new BallState(); State.ice.Clear(); State.projectiles.Clear(); State.shells.Clear();State.bananas.Clear();State.foxClones.Clear();State.foxTrick=null;State.catPaws.Clear();State.vortices.Clear();State.starMeteors.Clear();State.rainbows.Clear();
         }

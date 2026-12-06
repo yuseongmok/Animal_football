@@ -17,8 +17,8 @@ namespace AnimalFootball
             front=f;
             foreach(Transform child in f.opening.transform) child.gameObject.SetActive(false);
             scene=FlowUI.Box(f.opening.transform,"Stadium opening",Vector2.zero,Vector2.zero,Color.clear);FlowUI.Stretch(scene,0);
-            background=Picture(scene,"Stadium",Resources.Load<Sprite>("Lobby/stadium"),Vector2.zero,new Vector2(1550,850));
-            background.GetComponent<Image>().preserveAspect=false;FlowUI.Stretch(background,-16);
+            background=CoverIllustration.Create(scene,"Stadium",Resources.Load<Sprite>("Lobby/stadium")).rectTransform;
+            f.gameObject.AddComponent<IntroArtwork>().Build(f,background.GetComponent<Image>());
             var shade=FlowUI.Box(scene,"Warm vignette",Vector2.zero,Vector2.zero,new Color(.13f,.22f,.12f,.13f));FlowUI.Stretch(shade,0);
             for(int i=0;i<4;i++){f.openingAnimals[i].SetParent(scene,false);f.openingAnimals[i].gameObject.SetActive(true);f.openingAnimals[i].sizeDelta=Vector2.one*(i<2?340:270);}
             f.openingBall.SetParent(scene,false);f.openingBall.gameObject.SetActive(true);

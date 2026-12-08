@@ -1,0 +1,1905 @@
+fileFormatVersion: 2
+guid: d6c647f04cab8eb45b2eba2945ddfae4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7822487364762814850
+    second: club-controls-v3_0
+  - first:
+      213: -5668795431245324910
+    second: club-controls-v3_1
+  - first:
+      213: -5710218523675943351
+    second: club-controls-v3_2
+  - first:
+      213: -4071305263178553982
+    second: club-controls-v3_3
+  - first:
+      213: -9209691776527350925
+    second: club-controls-v3_4
+  - first:
+      213: 1497550277450845363
+    second: club-controls-v3_5
+  - first:
+      213: 1788914777209797648
+    second: club-controls-v3_6
+  - first:
+      213: -7801022808754647021
+    second: club-controls-v3_7
+  - first:
+      213: -5768231221704622825
+    second: club-controls-v3_8
+  - first:
+      213: 2294048972792392621
+    second: club-controls-v3_9
+  - first:
+      213: -8385041246586209020
+    second: club-controls-v3_10
+  - first:
+      213: -4866532333800497426
+    second: club-controls-v3_11
+  - first:
+      213: -4732962647766335507
+    second: club-controls-v3_12
+  - first:
+      213: 2064271574778865371
+    second: club-controls-v3_13
+  - first:
+      213: 1928527103296388608
+    second: club-controls-v3_14
+  - first:
+      213: 402175850442684446
+    second: club-controls-v3_15
+  - first:
+      213: -3717564190491591928
+    second: club-controls-v3_16
+  - first:
+      213: 3259344266856091975
+    second: club-controls-v3_17
+  - first:
+      213: 8362921818421185161
+    second: club-controls-v3_18
+  - first:
+      213: -6410005580190836721
+    second: club-controls-v3_19
+  - first:
+      213: 7452410379886706756
+    second: club-controls-v3_20
+  - first:
+      213: -1519744544998106854
+    second: club-controls-v3_21
+  - first:
+      213: 4730078069614758505
+    second: club-controls-v3_22
+  - first:
+      213: 1286967836753820822
+    second: club-controls-v3_23
+  - first:
+      213: 5327904588210049435
+    second: club-controls-v3_24
+  - first:
+      213: -7353533296835309624
+    second: club-controls-v3_25
+  - first:
+      213: 7180130490881629088
+    second: club-controls-v3_26
+  - first:
+      213: 1946098486343769440
+    second: club-controls-v3_27
+  - first:
+      213: -5380437976713799828
+    second: club-controls-v3_28
+  - first:
+      213: -159052023967011324
+    second: club-controls-v3_29
+  - first:
+      213: 414233894596070503
+    second: club-controls-v3_30
+  - first:
+      213: 6630482913799791664
+    second: club-controls-v3_31
+  - first:
+      213: 7975992191673357462
+    second: club-controls-v3_32
+  - first:
+      213: -7621544913059697344
+    second: club-controls-v3_33
+  - first:
+      213: -1920284125014286204
+    second: club-controls-v3_34
+  - first:
+      213: 8097202462774782095
+    second: club-controls-v3_35
+  - first:
+      213: -4255545460028286703
+    second: club-controls-v3_36
+  - first:
+      213: -3288399378998198118
+    second: club-controls-v3_37
+  - first:
+      213: 1546521086747576739
+    second: club-controls-v3_38
+  - first:
+      213: -1948690931628028639
+    second: club-controls-v3_39
+  - first:
+      213: 6140867592122661311
+    second: club-controls-v3_40
+  - first:
+      213: 408931059200789904
+    second: club-controls-v3_41
+  - first:
+      213: 1821012609588121284
+    second: club-controls-v3_42
+  - first:
+      213: 2450477607052123345
+    second: club-controls-v3_43
+  - first:
+      213: 5591613226529268108
+    second: club-controls-v3_44
+  - first:
+      213: -5478501037616539615
+    second: club-controls-v3_45
+  - first:
+      213: 521677897147799267
+    second: club-controls-v3_46
+  - first:
+      213: 8410044573734590997
+    second: club-controls-v3_47
+  - first:
+      213: 9107294327416971956
+    second: club-controls-v3_48
+  - first:
+      213: -2006302641420205627
+    second: club-controls-v3_49
+  - first:
+      213: 2110764861552231513
+    second: club-controls-v3_50
+  - first:
+      213: 8135120959395982227
+    second: club-controls-v3_51
+  - first:
+      213: -4441198358223388656
+    second: club-controls-v3_52
+  - first:
+      213: -5615608678411342326
+    second: club-controls-v3_53
+  - first:
+      213: 7271714664555439716
+    second: club-controls-v3_54
+  - first:
+      213: 5691611881004961492
+    second: club-controls-v3_55
+  - first:
+      213: 8669232787116638945
+    second: club-controls-v3_56
+  - first:
+      213: 704773995815532569
+    second: club-controls-v3_57
+  - first:
+      213: -5401756259162004933
+    second: club-controls-v3_58
+  - first:
+      213: 2467169751671186617
+    second: club-controls-v3_59
+  - first:
+      213: -8919713856950824124
+    second: club-controls-v3_60
+  - first:
+      213: -4960717705225202516
+    second: club-controls-v3_61
+  - first:
+      213: -6266210605451396308
+    second: club-controls-v3_62
+  - first:
+      213: -1234886745588973531
+    second: club-controls-v3_63
+  - first:
+      213: 6297525523380498332
+    second: club-controls-v3_64
+  - first:
+      213: -740473065858680734
+    second: club-controls-v3_65
+  - first:
+      213: -6970793611480369396
+    second: club-controls-v3_66
+  - first:
+      213: -9146107845400211791
+    second: club-controls-v3_67
+  - first:
+      213: -2339667286422981042
+    second: club-controls-v3_68
+  - first:
+      213: 1774365227696119677
+    second: club-controls-v3_69
+  - first:
+      213: -8031241507489034388
+    second: club-controls-v3_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: club-controls-v3_0
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 945
+        width: 55
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76b453ef21f07390800000000000000
+      internalID: -7822487364762814850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_1
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 979
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29dd34007946451b0800000000000000
+      internalID: -5668795431245324910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_2
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 975
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e907ab18a31c0b0800000000000000
+      internalID: -5710218523675943351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_3
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 901
+        width: 189
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28560101f61df77c0800000000000000
+      internalID: -4071305263178553982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_4
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 991
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3734041df1a903080800000000000000
+      internalID: -9209691776527350925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_5
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 913
+        width: 63
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bcceb00b0e58c410800000000000000
+      internalID: 1497550277450845363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_6
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 903
+        width: 67
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c7905038083d810800000000000000
+      internalID: 1788914777209797648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_7
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 967
+        width: 85
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310957746133db390800000000000000
+      internalID: -7801022808754647021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_8
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 881
+        width: 151
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d7af7e34023ffa0800000000000000
+      internalID: -5768231221704622825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_9
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 957
+        width: 59
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dabe3a8e26916df10800000000000000
+      internalID: 2294048972792392621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_10
+      rect:
+        serializedVersion: 2
+        x: 1354
+        y: 933
+        width: 141
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40dfa3e796952ab80800000000000000
+      internalID: -8385041246586209020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_11
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 913
+        width: 89
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee5edb50aa967cb0800000000000000
+      internalID: -4866532333800497426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_12
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 958
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deff1b45c83215eb0800000000000000
+      internalID: -4732962647766335507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_13
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 913
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd661ae6f04c5ac10800000000000000
+      internalID: 2064271574778865371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_14
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 966
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00eb1b3ce2183ca10800000000000000
+      internalID: 1928527103296388608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_15
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 957
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1870ee1ec0d49500800000000000000
+      internalID: 402175850442684446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_16
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 919
+        width: 59
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b3904b01f886cc0800000000000000
+      internalID: -3717564190491591928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_17
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 959
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741d9aa87548b3d20800000000000000
+      internalID: 3259344266856091975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_18
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 965
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98acb5fc5111f0470800000000000000
+      internalID: 8362921818421185161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_19
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 931
+        width: 65
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f081470f2e51b07a0800000000000000
+      internalID: -6410005580190836721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_20
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 950
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440c49581c74c6760800000000000000
+      internalID: 7452410379886706756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_21
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 958
+        width: 33
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19dc066368c8eae0800000000000000
+      internalID: -1519744544998106854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_22
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 943
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ac04b71fc94a140800000000000000
+      internalID: 4730078069614758505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_23
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 943
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c701bcd6a3cd110800000000000000
+      internalID: 1286967836753820822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_24
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 927
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b911f699ef480f940800000000000000
+      internalID: 5327904588210049435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_25
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 901
+        width: 67
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfcf1e5d6003f990800000000000000
+      internalID: -7353533296835309624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_26
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 931
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab53f5b3a2f4a360800000000000000
+      internalID: 7180130490881629088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_27
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 927
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d1270334ee10b10800000000000000
+      internalID: 1946098486343769440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_28
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 927
+        width: 35
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c67d3fdba28d455b0800000000000000
+      internalID: -5380437976713799828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_29
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 911
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ea3a2e60feacdf0800000000000000
+      internalID: -159052023967011324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_30
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 927
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c435d4887afb500800000000000000
+      internalID: 414233894596070503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_31
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 927
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 034655e8415340c50800000000000000
+      internalID: 6630482913799791664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 445
+        width: 779
+        height: 407
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 694daf3c3aa60be60800000000000000
+      internalID: 7975992191673357462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_33
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 481
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04d24614845da3690800000000000000
+      internalID: -7621544913059697344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_34
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 485
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480a3bc23c7c955e0800000000000000
+      internalID: -1920284125014286204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_35
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 499
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f88eb143dba0f5070800000000000000
+      internalID: 8097202462774782095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_36
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 581
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119dc7173f341f4c0800000000000000
+      internalID: -4255545460028286703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_37
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 481
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a90823fff224d52d0800000000000000
+      internalID: -3288399378998198118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_38
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 519
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a98d3d0cb8567510800000000000000
+      internalID: 1546521086747576739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_39
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 481
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d494b1cebd4f4e0800000000000000
+      internalID: -1948690931628028639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_40
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 500
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9fd211a8eb83550800000000000000
+      internalID: 6140867592122661311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_41
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 625
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d8949b1a0dca500800000000000000
+      internalID: 408931059200789904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_42
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 482
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cec10ef159854910800000000000000
+      internalID: 1821012609588121284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_43
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 503
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc14628668d10220800000000000000
+      internalID: 2450477607052123345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_44
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 483
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8127a89a96699d40800000000000000
+      internalID: 5591613226529268108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_45
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 485
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128d147255478f3b0800000000000000
+      internalID: -5478501037616539615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_46
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 481
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6daa2984f5d3700800000000000000
+      internalID: 521677897147799267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_47
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 513
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ad6a24bfa76b470800000000000000
+      internalID: 8410044573734590997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_48
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 479
+        width: 721
+        height: 397
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b26e9230fb936e70800000000000000
+      internalID: 9107294327416971956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_49
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 469
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c18832a06e2824e0800000000000000
+      internalID: -2006302641420205627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_50
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 477
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95482315571fa4d10800000000000000
+      internalID: 2110764861552231513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_51
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 527
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39be1ad2961c5e070800000000000000
+      internalID: 8135120959395982227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_52
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 512
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0100c09af91bd52c0800000000000000
+      internalID: -4441198358223388656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_53
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 503
+        width: 49
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ee0b5e8a95112b0800000000000000
+      internalID: -5615608678411342326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_54
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 479
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46663d0d5f15ae460800000000000000
+      internalID: 7271714664555439716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_55
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 583
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de81bea9daacfe40800000000000000
+      internalID: 5691611881004961492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_56
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 489
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2c14fc94d4f4870800000000000000
+      internalID: 8669232787116638945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_57
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 485
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9187483173cd7c900800000000000000
+      internalID: 704773995815532569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_58
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 501
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32e7615d4b1905b0800000000000000
+      internalID: -5401756259162004933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_59
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 515
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b423f841d52d3220800000000000000
+      internalID: 2467169751671186617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_60
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 543
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443115a718fc63480800000000000000
+      internalID: -8919713856950824124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_61
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 543
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca49f05b78df72bb0800000000000000
+      internalID: -4960717705225202516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_62
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 481
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2bb84677a2f909a0800000000000000
+      internalID: -6266210605451396308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_63
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 517
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520c45f2c0dccdee0800000000000000
+      internalID: -1234886745588973531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_64
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 465
+        width: 171
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fec09091e456750800000000000000
+      internalID: 6297525523380498332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_65
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 523
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 268bfb77baf49b5f0800000000000000
+      internalID: -740473065858680734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_66
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 474
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c077629a424c24f90800000000000000
+      internalID: -6970793611480369396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_67
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 773
+        height: 442
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bec18d6f5f721180800000000000000
+      internalID: -9146107845400211791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_68
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 39
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46f724cff4d78fd0800000000000000
+      internalID: -2339667286422981042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_69
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 707
+        height: 438
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fd1aa06cfcf9810800000000000000
+      internalID: 1774365227696119677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-controls-v3_70
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 15
+        width: 41
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f4eb8766c4b8090800000000000000
+      internalID: -8031241507489034388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -59,6 +59,7 @@ namespace AnimalFootball
             gameObject.AddComponent<RoundResults>().Build(arena);
             gameObject.AddComponent<OptionalTutorial>().Build(arena);
             gameObject.AddComponent<CharacterDrawUI>().Build(arena);
+            gameObject.AddComponent<ClubPurchaseUI>().Build(arena);
         }
         bool Error(ApiResult result)
         {

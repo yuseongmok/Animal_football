@@ -9,7 +9,8 @@ namespace AnimalFootball
     {
         ArenaController arena; ArenaFrontEnd front; ArenaUI ui;
         RectTransform root; GameObject picker, extras; Sprite rounded, pill; Image avatar;
-        Text record; readonly Text[] ownership=new Text[AnimalInfo.Ids.Length];
+        Text record;
+
         bool built; RectTransform ball, pennantA, pennantB;
         static readonly Color Ink=new Color(.23f,.13f,.07f), Cream=new Color(1,.96f,.83f), Gold=new Color(1,.79f,.12f);
         void Start(){Build(GetComponent<ArenaController>());}
@@ -53,7 +54,7 @@ namespace AnimalFootball
             Button(root,"친구와 1대1",new Vector2(390,-239),new Vector2(400,70),()=>ui.GetComponent<MatchmakingUI>().OpenFriends(),29);
 
             BuildPicker();BuildExtras();
-            var characters=Button(root,"캐릭터",new Vector2(-530,-322),new Vector2(285,86),()=>{Refresh();picker.SetActive(true);picker.transform.SetAsLastSibling();},29);
+            var characters=Button(root,"캐릭터",new Vector2(-530,-322),new Vector2(285,86),()=>{Refresh();PreviewPlayer((int)arena.selectedAnimal);picker.SetActive(true);picker.transform.SetAsLastSibling();},29);
             NavPortrait(characters,ui.portraits[0]);
             var shop=Button(root,"상점",new Vector2(-220,-322),new Vector2(285,86),front.OpenShop,29);ShopIcon(shop.transform);
             var practice=Button(root,"연습하기",new Vector2(90,-322),new Vector2(285,86),()=>ui.GetComponent<OptionalTutorial>().OpenPractice(),29);NavPortrait(practice,ballSprite);
@@ -61,6 +62,7 @@ namespace AnimalFootball
             front.settings.transform.SetAsLastSibling();Refresh();
             gameObject.AddComponent<LobbyLiveOps>().Build(arena,root,rounded);
             gameObject.AddComponent<LobbyPresentation>().Build(arena,root);
+            gameObject.AddComponent<LobbyRefinement>().Build(arena,root);
             gameObject.AddComponent<LobbyAmbience>().Build(front,root,ball);
         }
         void Move(Text text,Transform parent,Vector2 at,Vector2 size){text.transform.SetParent(parent,false);text.gameObject.SetActive(true);FlowUI.Place(text.rectTransform,at,size);}
@@ -77,7 +79,7 @@ namespace AnimalFootball
         {
             var r=Panel(parent,value,at,size,Cream);r.GetComponent<Image>().raycastTarget=true;r.GetComponent<Image>().sprite=pill;
             var b=r.gameObject.AddComponent<Button>();b.targetGraphic=r.GetComponent<Image>();b.onClick.AddListener(action);r.gameObject.AddComponent<UIJuice>();
-            Text(r,value,font,Vector2.zero,size-new Vector2(28,12));return b;
+            Text(r,value,font,Vector2.zero,size-new Vector2(28,12));ClubUISkin.Style(b,false);return b;
         }
         void NavPortrait(Button button,Sprite sprite)
         {
@@ -102,20 +104,13 @@ namespace AnimalFootball
         GameObject Modal(string title,Vector2 size,out RectTransform card)
         {
             var shade=FlowUI.Box(front.home.transform,title,Vector2.zero,Vector2.zero,new Color(.12f,.16f,.1f,.75f));FlowUI.Stretch(shade,0);shade.GetComponent<Image>().raycastTarget=true;
-            card=Panel(shade,"Panel",Vector2.zero,size,Cream);Text(card,title,35,new Vector2(0,size.y*.5f-52),new Vector2(size.x-150,65));
+            card=Panel(shade,"Panel",Vector2.zero,size,Cream);ClubUISkin.Panel(card.GetComponent<Image>(),true);foreach(var shadow in card.GetComponents<Shadow>())shadow.enabled=false;Text(card,title,35,new Vector2(0,size.y*.5f-52),new Vector2(size.x-150,65));
             Button(card,"닫기",new Vector2(size.x*.5f-78,size.y*.5f-50),new Vector2(110,50),()=>shade.gameObject.SetActive(false),22);
             shade.gameObject.SetActive(false);return shade.gameObject;
         }
-        void BuildPicker()
-        {
-            picker=Modal("선수 선택",new Vector2(1100,430),out var card);front.selection=new Image[AnimalInfo.Ids.Length];
-            for(int i=0;i<AnimalInfo.Ids.Length;i++){
-                int index=i;var b=Button(card,"",new Vector2((i-(AnimalInfo.Ids.Length-1)*.5f)*80,-15),new Vector2(74,260),()=>{front.Select(index);Refresh();},24);front.selection[i]=b.GetComponent<Image>();
-                Picture(b.transform,"Portrait",ui.portraits[i],new Vector2(0,35),new Vector2(78,135));
-                Text(b.transform,AnimalInfo.Names[i],24,new Vector2(0,-61),new Vector2(130,40));ownership[i]=Text(b.transform,"",14,new Vector2(0,-100),new Vector2(80,35));
-            }
-            Text(card,"미보유 선수는 상점에서 해금할 수 있어요",20,new Vector2(0,-177),new Vector2(800,38));
-        }
+        RosterPicker roster;
+        void BuildPicker(){roster=gameObject.AddComponent<RosterPicker>();picker=roster.Build(arena,front.home.transform);front.selection=new Image[0];}
+        void PreviewPlayer(int index){roster.OpenPreview(index);}
         void BuildExtras()
         {
             extras=Modal("더 즐기기",new Vector2(700,480),out var card);
@@ -129,7 +124,7 @@ namespace AnimalFootball
             front.Refresh();var p=arena.network.Profile;
             front.identity.text=p?.name??"나의 라커룸";record.text=p==null?"선수 프로필":p.played+"전 · "+p.wins+"승";
             front.balance.text=(p?.coins??0).ToString("N0");avatar.sprite=ui.portraits[(int)arena.selectedAnimal];
-            for(int i=0;i<AnimalInfo.Ids.Length;i++)ownership[i].text=p?.unlocked!=null&&Array.IndexOf(p.unlocked,AnimalInfo.Ids[i])>=0?((int)arena.selectedAnimal==i?"선택 중":"보유"):"뽑기로 영입";
+            if(picker.activeSelf)roster.Refresh();
         }
         float refreshAt;
         static Sprite Round(int radius)
@@ -156,6 +151,9 @@ namespace AnimalFootball
         }
     }
 }
+
+
+
 
 
 

@@ -1,0 +1,980 @@
+fileFormatVersion: 2
+guid: 14b7cd42255bc6b43b3af8c2d318507f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5466303511981438185
+    second: club-merch-v2_0
+  - first:
+      213: -497759905827623144
+    second: club-merch-v2_1
+  - first:
+      213: -2858154737331618255
+    second: club-merch-v2_2
+  - first:
+      213: -7111426735827063862
+    second: club-merch-v2_3
+  - first:
+      213: -2197381635317984323
+    second: club-merch-v2_4
+  - first:
+      213: 4261135842150286338
+    second: club-merch-v2_5
+  - first:
+      213: 3735121895551490656
+    second: club-merch-v2_6
+  - first:
+      213: -7850929406551894161
+    second: club-merch-v2_7
+  - first:
+      213: -444519454740375693
+    second: club-merch-v2_8
+  - first:
+      213: -3065270970406478249
+    second: club-merch-v2_9
+  - first:
+      213: -5536947521724198630
+    second: club-merch-v2_10
+  - first:
+      213: 8492505964459482272
+    second: club-merch-v2_11
+  - first:
+      213: 3571388360353555393
+    second: club-merch-v2_12
+  - first:
+      213: 4800007980429183099
+    second: club-merch-v2_13
+  - first:
+      213: 4600162291068416804
+    second: club-merch-v2_14
+  - first:
+      213: 5771860131884644523
+    second: club-merch-v2_15
+  - first:
+      213: -838141561052155888
+    second: club-merch-v2_16
+  - first:
+      213: 3470037983973648059
+    second: club-merch-v2_17
+  - first:
+      213: 8915277614153983527
+    second: club-merch-v2_18
+  - first:
+      213: 4750706731706721059
+    second: club-merch-v2_19
+  - first:
+      213: -9022044127033142182
+    second: club-merch-v2_20
+  - first:
+      213: -3894113826351445761
+    second: club-merch-v2_21
+  - first:
+      213: 8798152311197419938
+    second: club-merch-v2_22
+  - first:
+      213: -2812496047909752305
+    second: club-merch-v2_23
+  - first:
+      213: -4050392870619176999
+    second: club-merch-v2_24
+  - first:
+      213: -273062698781384340
+    second: club-merch-v2_25
+  - first:
+      213: 3654467978356946174
+    second: club-merch-v2_26
+  - first:
+      213: -11537336931802264
+    second: club-merch-v2_27
+  - first:
+      213: 8623665453300841848
+    second: club-merch-v2_28
+  - first:
+      213: 580856438323170436
+    second: club-merch-v2_29
+  - first:
+      213: -3560845563424784572
+    second: club-merch-v2_30
+  - first:
+      213: 2737364782614885198
+    second: club-merch-v2_31
+  - first:
+      213: 9220767861993484523
+    second: club-merch-v2_32
+  - first:
+      213: 8408961382283444621
+    second: club-merch-v2_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: club-merch-v2_0
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 1162
+        width: 63
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b40e5eae9c324b0800000000000000
+      internalID: -5466303511981438185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_1
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1193
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f66bdb00a9719f0800000000000000
+      internalID: -497759905827623144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_2
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 1185
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ebf38d86bc558d0800000000000000
+      internalID: -2858154737331618255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_3
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 1162
+        width: 28
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acbefcccf032f4d90800000000000000
+      internalID: -7111426735827063862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_4
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 1185
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db397ee7b055181e0800000000000000
+      internalID: -2197381635317984323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_5
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 843
+        width: 453
+        height: 371
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2048d03d878922b30800000000000000
+      internalID: 4261135842150286338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_6
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 789
+        width: 395
+        height: 424
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a51211391d5d330800000000000000
+      internalID: 3735121895551490656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_7
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 892
+        width: 331
+        height: 243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f675ecdfc45eb0390800000000000000
+      internalID: -7850929406551894161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_8
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 859
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377137c39efb4d9f0800000000000000
+      internalID: -444519454740375693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 395
+        width: 403
+        height: 457
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75eda9cfa48f575d0800000000000000
+      internalID: -3065270970406478249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_10
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 825
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1156a3a09fc823b0800000000000000
+      internalID: -5536947521724198630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_11
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 377
+        width: 360
+        height: 440
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac5e70fd217bd570800000000000000
+      internalID: 8492505964459482272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_12
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 789
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c3a6ddaace109130800000000000000
+      internalID: 3571388360353555393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_13
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 781
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b788580a3dd0d9240800000000000000
+      internalID: 4800007980429183099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_14
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 786
+        width: 39
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423b7442b3f07df30800000000000000
+      internalID: 4600162291068416804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_15
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 795
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba839369534c91050800000000000000
+      internalID: 5771860131884644523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_16
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 779
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010befdd0b25e54f0800000000000000
+      internalID: -838141561052155888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_17
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 359
+        width: 405
+        height: 431
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6acdf492d082030800000000000000
+      internalID: 3470037983973648059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_18
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 781
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 726e3a141cd69bb70800000000000000
+      internalID: 8915277614153983527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_19
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 732
+        width: 29
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323af672a96ede140800000000000000
+      internalID: 4750706731706721059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_20
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 708
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a545a44daa24bc280800000000000000
+      internalID: -9022044127033142182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_21
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 471
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff882695b1455f9c0800000000000000
+      internalID: -3894113826351445761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_22
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 440
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a944b499e0591a70800000000000000
+      internalID: 8798152311197419938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_23
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 425
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f023624eeb108f8d0800000000000000
+      internalID: -2812496047909752305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_24
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 425
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df18f1e42d1ac7c0800000000000000
+      internalID: -4050392870619176999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_25
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 15
+        width: 359
+        height: 390
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61e9b51ce2e53cf0800000000000000
+      internalID: -273062698781384340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_26
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 387
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef4710d934747b230800000000000000
+      internalID: 3654467978356946174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_27
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 383
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863a68a6ad207dff0800000000000000
+      internalID: -11537336931802264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_28
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 377
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87dfdc52a0a6da770800000000000000
+      internalID: 8623665453300841848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_29
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 37
+        width: 391
+        height: 336
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c40c76add9f0800800000000000000
+      internalID: 580856438323170436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_30
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 322
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f3a0483d5559ec0800000000000000
+      internalID: -3560845563424784572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_31
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 0
+        width: 412
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43bc6044c21df520800000000000000
+      internalID: 2737364782614885198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_32
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 83
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0b57a448fb6ff70800000000000000
+      internalID: 9220767861993484523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-merch-v2_33
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 75
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d818bf813d1a2b470800000000000000
+      internalID: 8408961382283444621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -8,7 +8,7 @@ namespace AnimalFootball {
   Image art,flash;Text heading,caption,detail,balance;Button action,close,skip,shopEntry;
   readonly RectTransform[] rays=new RectTransform[16],confetti=new RectTransform[32];
   CharacterDraw result;string requestId,accountId,drawPayment;bool busy,animating,revealed,sounded;float began;RectTransform coverRect,layoutRoot;
-  RectTransform lid,bowl,lockBadge,shadow,shockwave;CanvasGroup shellAlpha;bool landed;Sprite idlePose,heroPose,upperShell,lowerShell;
+  bool illustratedCapsule;RectTransform lid,bowl,lockBadge,shadow,shockwave;CanvasGroup shellAlpha;bool landed;Sprite idlePose,heroPose,upperShell,lowerShell;
   readonly RectTransform[] dust=new RectTransform[12];
   DrawCeremony ceremony;
   public bool IsShowing=>screen!=null&&screen.activeSelf;
@@ -23,10 +23,11 @@ namespace AnimalFootball {
    shadow=FlowUI.Box(cover,"Landing shadow",new Vector2(0,-125),new Vector2(245,40),new Color(0,0,0,.3f));shadow.GetComponent<Image>().sprite=a.circleSprite;
    shockwave=FlowUI.Box(cover,"Landing ring",new Vector2(0,-125),new Vector2(230,65),Gold);shockwave.GetComponent<Image>().sprite=a.ringSprite;
    ball=FlowUI.Box(cover,"Scout capsule",new Vector2(0,10),new Vector2(270,270),Color.clear);shellAlpha=ball.gameObject.AddComponent<CanvasGroup>();
-   lid=Shell(ball,true);bowl=Shell(ball,false);
+   illustratedCapsule=Resources.Load<Texture2D>("Lobby/scout-capsule-v2")!=null;lid=Shell(ball,true);bowl=Shell(ball,false);
    var shine=FlowUI.Box(lid,"Shell highlight",new Vector2(-43,78),new Vector2(65,18),Color.white);shine.localRotation=Quaternion.Euler(0,0,32);shine.GetComponent<Image>().sprite=a.circleSprite;
    var gloss=FlowUI.Box(bowl,"Lower shell sheen",new Vector2(43,-38),new Vector2(22,64),new Color(.5f,1,.86f,.5f));gloss.GetComponent<Image>().sprite=a.circleSprite;gloss.localRotation=Quaternion.Euler(0,0,-28);
    lockBadge=FlowUI.Box(ball,"Capsule lock",Vector2.zero,new Vector2(78,78),Gold);lockBadge.GetComponent<Image>().sprite=a.circleSprite;Label(lockBadge,"★",43,Vector2.zero,new Vector2(75,75),Navy);
+   shine.gameObject.SetActive(!illustratedCapsule);gloss.gameObject.SetActive(!illustratedCapsule);
    for(int i=0;i<dust.Length;i++){dust[i]=FlowUI.Box(cover,"Landing puff",Vector2.zero,new Vector2(32,24),Cream);dust[i].GetComponent<Image>().sprite=a.circleSprite;dust[i].gameObject.SetActive(false);}
    portrait=FlowUI.Box(cover,"New animal",new Vector2(0,15),new Vector2(330,300),Color.white);art=portrait.GetComponent<Image>();art.preserveAspect=true;
    for(int i=0;i<confetti.Length;i++){confetti[i]=FlowUI.Box(cover,"Confetti",Vector2.zero,new Vector2(9+i%3*3,18),i%3==0?Gold:i%3==1?new Color(.1f,.85f,.7f):new Color(1,.4f,.39f));}
@@ -41,10 +42,12 @@ namespace AnimalFootball {
    ceremony=screen.AddComponent<DrawCeremony>();ceremony.Build(a,coverRect,layoutRoot);ceremony.Style(heading,caption,detail,balance,action,close,skip,seal);
    screen.SetActive(false);
   }
-  RectTransform Shell(Transform parent,bool top){var r=FlowUI.Box(parent,top?"Opening lid":"Opening bowl",Vector2.zero,new Vector2(270,270),Color.clear);float sign=top?1:-1;var rect=arena.circleSprite.textureRect;rect.height*=.5f;if(top)rect.y+=rect.height;var sprite=Sprite.Create(arena.circleSprite.texture,rect,new Vector2(.5f,.5f),arena.circleSprite.pixelsPerUnit);if(top)upperShell=sprite;else lowerShell=sprite;
+  RectTransform Shell(Transform parent,bool top){var r=FlowUI.Box(parent,top?"Opening lid":"Opening bowl",Vector2.zero,new Vector2(270,270),Color.clear);float sign=top?1:-1;
+   if(illustratedCapsule){var texture=Resources.Load<Texture2D>("Lobby/scout-capsule-v2");var cut=Sprite.Create(texture,new Rect(0,top?texture.height/2:0,texture.width,texture.height/2),new Vector2(.5f,.5f));if(top)upperShell=cut;else lowerShell=cut;var half=FlowUI.Box(r,"Painted capsule shell",new Vector2(0,sign*67.5f),new Vector2(270,135),Color.white);half.GetComponent<Image>().sprite=cut;return r;}
+   var rect=arena.circleSprite.textureRect;rect.height*=.5f;if(top)rect.y+=rect.height;var sprite=Sprite.Create(arena.circleSprite.texture,rect,new Vector2(.5f,.5f),arena.circleSprite.pixelsPerUnit);if(top)upperShell=sprite;else lowerShell=sprite;
    var rim=FlowUI.Box(r,"Gold half shell",new Vector2(0,sign*67.5f),new Vector2(270,135),Gold);rim.GetComponent<Image>().sprite=sprite;
    var face=FlowUI.Box(rim,"Shell surface",new Vector2(0,-sign*5.5f),new Vector2(248,124),top?Cream:new Color(.06f,.66f,.57f));face.GetComponent<Image>().sprite=sprite;return r;}
-  void ResetShell(){lid.anchoredPosition=bowl.anchoredPosition=Vector2.zero;lid.localRotation=bowl.localRotation=Quaternion.identity;shellAlpha.alpha=1;lockBadge.gameObject.SetActive(true);ball.localRotation=Quaternion.identity;ball.anchoredPosition=new Vector2(0,10);shockwave.gameObject.SetActive(false);shadow.gameObject.SetActive(false);foreach(var p in dust)p.gameObject.SetActive(false);}
+  void ResetShell(){lid.anchoredPosition=bowl.anchoredPosition=Vector2.zero;lid.localRotation=bowl.localRotation=Quaternion.identity;shellAlpha.alpha=1;lockBadge.gameObject.SetActive(!illustratedCapsule);ball.localRotation=Quaternion.identity;ball.anchoredPosition=new Vector2(0,10);shockwave.gameObject.SetActive(false);shadow.gameObject.SetActive(false);foreach(var p in dust)p.gameObject.SetActive(false);}
   void LoadPose(string animal){idlePose=ui.portraits[AnimalInfo.Index(animal)];heroPose=idlePose;string suffix=animal switch{"octopus"=>"grab","elephant"=>"grab","turtle"=>"throw","trex"=>"roar","monkey"=>"throw","fox"=>"magic","cat"=>"finish","unicorn"=>"rear","rudolph"=>"cast",_=>null};if(suffix==null)return;string folder=char.ToUpperInvariant(animal[0])+animal.Substring(1);foreach(var s in Resources.LoadAll<Sprite>(folder+"/poses"))if(s.name==animal+"-"+suffix)heroPose=s;}
   void Fit(){if(coverRect==null||layoutRoot==null)return;layoutRoot.localScale=Vector3.one*Mathf.Min(coverRect.rect.width/1400f,coverRect.rect.height/760f);}
   void OnDestroy(){Canvas.willRenderCanvases-=Fit;if(upperShell!=null)Destroy(upperShell);if(lowerShell!=null)Destroy(lowerShell);}
@@ -78,7 +81,7 @@ namespace AnimalFootball {
   public void Render(float t){
    ceremony.Render(t,t>=2.35f,false);
    float opening=Mathf.Clamp01((t-1.15f)/.6f),fly=1-Mathf.Pow(1-opening,3),jump=Mathf.Clamp01((t-1.35f)/1f),landing=Mathf.Clamp01((t-2.35f)/.28f),pose=Mathf.Clamp01((t-2.65f)/.5f);
-   bool visible=t>=1.35f;ball.gameObject.SetActive(t<2.3f);portrait.gameObject.SetActive(visible);lockBadge.gameObject.SetActive(t<1.15f);
+   bool visible=t>=1.35f;ball.gameObject.SetActive(t<2.3f);portrait.gameObject.SetActive(visible);lockBadge.gameObject.SetActive(!illustratedCapsule&&t<1.15f);
    halo.localRotation=Quaternion.Euler(0,0,t*16);halo.localScale=Vector3.one*(1+opening*.12f);
    ball.localRotation=Quaternion.Euler(0,0,opening>0?0:Mathf.Sin(t*36)*t*9);ball.anchoredPosition=new Vector2(opening>0?0:Mathf.Sin(t*42)*t*3,10+Mathf.Sin(Mathf.Min(t,1.15f)*9)*8);
    ball.localScale=new Vector3(1+.06f*Mathf.Sin(t*22)*(1-opening),1-.06f*Mathf.Sin(t*22)*(1-opening),1);

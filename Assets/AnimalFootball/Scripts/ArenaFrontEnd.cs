@@ -74,8 +74,10 @@ namespace AnimalFootball
         {
             if (arena == null) return;
             var p = arena.network.Profile; int selected = (int)arena.selectedAnimal;
+            identity.color=p?.supporter==true?new Color(.83f,.55f,.08f):FlowUI.Ink;
             identity.text = p == null ? "나의 라커룸" : p.name + "   ·   " + p.played + "전 " + p.wins + "승";
-            balance.text = shopBalance.text = (p?.coins ?? 0).ToString("N0") + "  C";
+            balance.text = (p?.coins ?? 0).ToString("N0") + "  C";
+            shopBalance.text = (p?.coins ?? 0).ToString("N0");
             hero.sprite = arena.ui.portraits[selected]; heroName.text = AnimalInfo.Names[selected];
             heroSkill.text = AnimalInfo.Skills[selected] + "  /  " + AnimalInfo.Ultimates[selected];
             for (int i = 0; i < selection.Length; i++) selection[i].color = i == selected ? new Color(1, .79f, .18f) : new Color(.9f, .98f, .93f);

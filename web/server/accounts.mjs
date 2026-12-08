@@ -1,3 +1,5 @@
+import {Payments} from './payments.mjs';
+import {FirebasePurchases} from './firebase-purchases.mjs';
 import {ANIMALS} from '../shared/game.mjs';
 import {DRAW_COST,uniformIndex} from '../shared/draw.mjs';
 const enc=new TextEncoder();
@@ -12,9 +14,9 @@ async function digest(s){return hex(await crypto.subtle.digest('SHA-256',enc.enc
 async function passwordHash(password,salt){const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},key,256))}
 const safeEqual=(a,b)=>{let v=a.length^b.length;for(let i=0;i<a.length;i++)v|=a.charCodeAt(i)^(b.charCodeAt(i)||0);return v===0};
 export function json(value,status=200,headers={}){return new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers}})}
-const profile=u=>({id:u.id,name:u.name,nicknameSet:u.nicknameSet===true,username:u.username,coins:u.coins,unlocked:u.unlocked,played:u.played,wins:u.wins,drawCost:DRAW_COST,pendingDraw:u.pendingDraw||null,tickets:u.tickets||0,unreadMail:mails(u).filter(m=>!m.claimed).length});
+const profile=u=>({id:u.id,name:u.name,nicknameSet:u.nicknameSet===true,supporter:u.supporter===true,starterOwned:u.starterOwned===true,nicknameTickets:u.nicknameTickets||0,username:u.username,coins:u.coins,unlocked:u.unlocked,played:u.played,wins:u.wins,drawCost:DRAW_COST,pendingDraw:u.pendingDraw||null,tickets:u.tickets||0,unreadMail:mails(u).filter(m=>!m.claimed).length});
 export class AccountService{
- constructor(store){this.store=store;this.queue=Promise.resolve()}
+ constructor(store,env={},firebase=new FirebasePurchases(env)){this.store=store;this.queue=Promise.resolve();this.payments=new Payments(store,firebase)}
  run(fn){const p=this.queue.then(fn);this.queue=p.catch(()=>{});return p}
  async user(request){const token=(request.headers.get('cookie')||'').match(/(?:^|;\s*)af_session=([a-f0-9-]+)/)?.[1];if(!token)return null;const session=await this.store.get('session:'+await digest(token));if(!session||session.expires<Date.now())return null;return this.store.get('user:'+session.id)}
  async session(u,request){const token=random()+random();await this.store.put('session:'+await digest(token),{id:u.id,expires:Date.now()+604800000});return json({user:profile(u)},200,{'set-cookie':`af_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=604800${new URL(request.url).protocol==='https:'?'; Secure':''}`})}
@@ -35,11 +37,22 @@ export class AccountService{
   const u=await this.user(request);
   if(path==='/api/me')return json({user:u?profile(u):null});
   if(!u)return json({error:'로그인이 필요해요.'},401);
+  if(path.startsWith('/api/payments/')){if((path.endsWith('/buy')&&request.method!=='POST')||(!path.endsWith('/buy')&&request.method!=='GET'))return json({error:'Method not allowed'},405);const result=await this.payments.route(u,path,body);return json({...result,user:profile(u)})}
   if(path==='/api/mail'&&request.method==='GET')return json({user:profile(u),mail:mails(u)});
   if(path==='/api/mail/claim'&&request.method==='POST'){
    const item=mails(u).find(m=>m.id===body.mailId);if(!item)throw Error('우편을 찾지 못했어요.');
    if(!item.claimed){u.tickets=(u.tickets||0)+item.tickets;u.claimedMail=[...(u.claimedMail||[]),item.id];await this.store.put('user:'+u.id,u);}
    return json({user:profile(u),mail:mails(u)});
+  }
+  if(path==='/api/profile/rename'&&request.method==='POST'){
+   if(!/^[a-zA-Z0-9_-]{16,80}$/.test(body.requestId||''))throw Error('변경 요청을 다시 확인해주세요.');
+   const previous=(u.renameHistory||[]).find(r=>r.id===body.requestId);if(previous)return json({user:profile(u)});
+   const name=String(body.name||'').trim().normalize('NFC');
+   if(!/^[\p{L}\p{N}_]{2,10}$/u.test(name))throw Error('닉네임은 한글·영문·숫자·밑줄 2~10자로 입력해주세요.');
+   if(name===u.name)throw Error('현재와 다른 닉네임을 입력해주세요.');
+   if(!u.nicknameSet)throw Error('첫 닉네임 설정을 먼저 완료해주세요.');
+   if((u.nicknameTickets||0)<1)throw Error('닉네임 변경권이 필요해요.');
+   u.name=name;u.nicknameTickets--;u.renameHistory=[...(u.renameHistory||[]),{id:body.requestId,name}];await this.store.put('user:'+u.id,u);return json({user:profile(u)});
   }
   if(path==='/api/profile/nickname'&&request.method==='POST'){
    const name=String(body.name||'').trim().normalize('NFC');

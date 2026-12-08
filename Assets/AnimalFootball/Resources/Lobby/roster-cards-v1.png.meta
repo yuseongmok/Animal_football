@@ -1,0 +1,905 @@
+fileFormatVersion: 2
+guid: d33cd3ae727b9e44eb7a3749b7af5ffe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1131156541358893590
+    second: roster-cards-v1_0
+  - first:
+      213: 9219197990072801988
+    second: roster-cards-v1_1
+  - first:
+      213: 7963747582089409349
+    second: roster-cards-v1_2
+  - first:
+      213: -3556004892420709541
+    second: roster-cards-v1_3
+  - first:
+      213: 1533471481589865250
+    second: roster-cards-v1_4
+  - first:
+      213: 8518789470958610890
+    second: roster-cards-v1_5
+  - first:
+      213: -8806568409887615080
+    second: roster-cards-v1_6
+  - first:
+      213: 3286597274776395121
+    second: roster-cards-v1_7
+  - first:
+      213: -1939557435942378785
+    second: roster-cards-v1_8
+  - first:
+      213: 4916306908546771165
+    second: roster-cards-v1_9
+  - first:
+      213: -4704861270276510219
+    second: roster-cards-v1_10
+  - first:
+      213: -5472635372413149937
+    second: roster-cards-v1_11
+  - first:
+      213: -3555077631201130436
+    second: roster-cards-v1_12
+  - first:
+      213: -4538838752888160937
+    second: roster-cards-v1_13
+  - first:
+      213: 5802742257535077297
+    second: roster-cards-v1_14
+  - first:
+      213: -8243887828405820790
+    second: roster-cards-v1_15
+  - first:
+      213: -5847092018177462022
+    second: roster-cards-v1_16
+  - first:
+      213: -1879040898817506415
+    second: roster-cards-v1_17
+  - first:
+      213: 7349731366969869974
+    second: roster-cards-v1_18
+  - first:
+      213: 2187309422187596589
+    second: roster-cards-v1_19
+  - first:
+      213: 865802271694658582
+    second: roster-cards-v1_20
+  - first:
+      213: 3698194736820089152
+    second: roster-cards-v1_21
+  - first:
+      213: -5125017197243374125
+    second: roster-cards-v1_22
+  - first:
+      213: -4540152809505176875
+    second: roster-cards-v1_23
+  - first:
+      213: -7815646979071918481
+    second: roster-cards-v1_24
+  - first:
+      213: -2686199392745925513
+    second: roster-cards-v1_25
+  - first:
+      213: -3472193699893119037
+    second: roster-cards-v1_26
+  - first:
+      213: 3348748017329742235
+    second: roster-cards-v1_27
+  - first:
+      213: 696347883866292296
+    second: roster-cards-v1_28
+  - first:
+      213: 1350832963446216586
+    second: roster-cards-v1_29
+  - first:
+      213: -5094482479596765008
+    second: roster-cards-v1_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: roster-cards-v1_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 545
+        width: 727
+        height: 471
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a6e0991eca2bf00800000000000000
+      internalID: 1131156541358893590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_1
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 985
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cad8400abb21ff70800000000000000
+      internalID: 9219197990072801988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 41
+        width: 885
+        height: 963
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543b05f6b3ae48e60800000000000000
+      internalID: 7963747582089409349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_3
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 967
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5366bf046886aec0800000000000000
+      internalID: -3556004892420709541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 251
+        width: 141
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b1b55103cf74510800000000000000
+      internalID: 1533471481589865250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_5
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 515
+        height: 460
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac963dca3e1d83670800000000000000
+      internalID: 8518789470958610890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_6
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 359
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897d87eb0b8c8c580800000000000000
+      internalID: -8806568409887615080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_7
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 362
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d50daeec65c9d20800000000000000
+      internalID: 3286597274776395121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_8
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 95
+        width: 339
+        height: 332
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd2ef29c9ce4515e0800000000000000
+      internalID: -1939557435942378785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_9
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 344
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8aabae51b3a3440800000000000000
+      internalID: 4916306908546771165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_10
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 303
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fdeca32a99f4beb0800000000000000
+      internalID: -4704861270276510219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_11
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 303
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d9312cf1b4d04b0800000000000000
+      internalID: -5472635372413149937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_12
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 207
+        width: 43
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38c153eab3d9aec0800000000000000
+      internalID: -3555077631201130436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_13
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 209
+        width: 17
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75df259b33ec201c0800000000000000
+      internalID: -4538838752888160937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_14
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 213
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bbc687c65b778050800000000000000
+      internalID: 5802742257535077297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_15
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 103
+        width: 85
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8264b3b2b3d79d80800000000000000
+      internalID: -8243887828405820790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_16
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 173
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0b287e9c4fadea0800000000000000
+      internalID: -5847092018177462022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_17
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 153
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1934d83124e4ce5e0800000000000000
+      internalID: -1879040898817506415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_18
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 143
+        width: 41
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69609cadcbd7ff560800000000000000
+      internalID: 7349731366969869974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_19
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 135
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b4b53a452ea5e10800000000000000
+      internalID: 2187309422187596589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_20
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 117
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c16123492f30c00800000000000000
+      internalID: 865802271694658582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_21
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 75
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041716ee480a25330800000000000000
+      internalID: 3698194736820089152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_22
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 29
+        width: 43
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d56a8a330840e8b0800000000000000
+      internalID: -5125017197243374125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_23
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 77
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d2c37313132ef0c0800000000000000
+      internalID: -4540152809505176875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_24
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 17
+        width: 35
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6e309a4b7e398390800000000000000
+      internalID: -7815646979071918481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_25
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 55
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774528762e3b8bad0800000000000000
+      internalID: -2686199392745925513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_26
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 18
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c77586f93a40dfc0800000000000000
+      internalID: -3472193699893119037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_27
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 29
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91ab3f4494297e20800000000000000
+      internalID: 3348748017329742235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 17
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84002f106bce9a900800000000000000
+      internalID: 696347883866292296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_29
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 17
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8799195c6f1fb210800000000000000
+      internalID: 1350832963446216586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roster-cards-v1_30
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 13
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b00f213d23cc49b0800000000000000
+      internalID: -5094482479596765008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

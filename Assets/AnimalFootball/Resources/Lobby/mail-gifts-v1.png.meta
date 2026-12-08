@@ -1,0 +1,1330 @@
+fileFormatVersion: 2
+guid: 0d264577f63d44247bccac94271b5d4d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2762781529570460970
+    second: mail-gifts-v1_0
+  - first:
+      213: -6425967509535172871
+    second: mail-gifts-v1_1
+  - first:
+      213: -7649134955339439962
+    second: mail-gifts-v1_2
+  - first:
+      213: -6140383397649485170
+    second: mail-gifts-v1_3
+  - first:
+      213: -9192317458252607604
+    second: mail-gifts-v1_4
+  - first:
+      213: -8054635554421014703
+    second: mail-gifts-v1_5
+  - first:
+      213: -9160098228690226239
+    second: mail-gifts-v1_6
+  - first:
+      213: -7457990457306944412
+    second: mail-gifts-v1_7
+  - first:
+      213: -7079653448482555102
+    second: mail-gifts-v1_8
+  - first:
+      213: -6647319990529102499
+    second: mail-gifts-v1_9
+  - first:
+      213: 6729620990511191406
+    second: mail-gifts-v1_10
+  - first:
+      213: -7437597126360756203
+    second: mail-gifts-v1_11
+  - first:
+      213: 3967370227664298860
+    second: mail-gifts-v1_12
+  - first:
+      213: -8652656920113806989
+    second: mail-gifts-v1_13
+  - first:
+      213: 2103258884317120522
+    second: mail-gifts-v1_14
+  - first:
+      213: -532848525262214048
+    second: mail-gifts-v1_15
+  - first:
+      213: -6967164741884529731
+    second: mail-gifts-v1_16
+  - first:
+      213: 1448668216055828500
+    second: mail-gifts-v1_17
+  - first:
+      213: -4759100705044319386
+    second: mail-gifts-v1_18
+  - first:
+      213: -8110639079027766429
+    second: mail-gifts-v1_19
+  - first:
+      213: 8280059304774225146
+    second: mail-gifts-v1_20
+  - first:
+      213: 4609160812371833413
+    second: mail-gifts-v1_21
+  - first:
+      213: 497552819170998224
+    second: mail-gifts-v1_22
+  - first:
+      213: 1349391452898885288
+    second: mail-gifts-v1_23
+  - first:
+      213: 7128814819354079397
+    second: mail-gifts-v1_24
+  - first:
+      213: 2242291243409788201
+    second: mail-gifts-v1_25
+  - first:
+      213: -8387246403584068823
+    second: mail-gifts-v1_26
+  - first:
+      213: 6765275588582500156
+    second: mail-gifts-v1_27
+  - first:
+      213: 2690576954989358489
+    second: mail-gifts-v1_28
+  - first:
+      213: -1907399031987577978
+    second: mail-gifts-v1_29
+  - first:
+      213: -4225112908448676518
+    second: mail-gifts-v1_30
+  - first:
+      213: 726855357847274028
+    second: mail-gifts-v1_31
+  - first:
+      213: 5691488479498457008
+    second: mail-gifts-v1_32
+  - first:
+      213: 5091413359808653668
+    second: mail-gifts-v1_33
+  - first:
+      213: -1882280062811731458
+    second: mail-gifts-v1_34
+  - first:
+      213: 6594594193160391205
+    second: mail-gifts-v1_35
+  - first:
+      213: 9015244634376222844
+    second: mail-gifts-v1_36
+  - first:
+      213: 6609821571295070399
+    second: mail-gifts-v1_37
+  - first:
+      213: 4377267792339770204
+    second: mail-gifts-v1_38
+  - first:
+      213: 8170090866623865333
+    second: mail-gifts-v1_39
+  - first:
+      213: 7806448343854435328
+    second: mail-gifts-v1_40
+  - first:
+      213: 5396259310671075772
+    second: mail-gifts-v1_41
+  - first:
+      213: -9033072298578565444
+    second: mail-gifts-v1_42
+  - first:
+      213: 2790257696944994875
+    second: mail-gifts-v1_43
+  - first:
+      213: -2232673368714536940
+    second: mail-gifts-v1_44
+  - first:
+      213: 5685548242414202710
+    second: mail-gifts-v1_45
+  - first:
+      213: -6064767139072536114
+    second: mail-gifts-v1_46
+  - first:
+      213: 1791120951834925741
+    second: mail-gifts-v1_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mail-gifts-v1_0
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 455
+        width: 705
+        height: 517
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da31f136d0a8a9d0800000000000000
+      internalID: -2762781529570460970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_1
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 958
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f654f7a89062d6a0800000000000000
+      internalID: -6425967509535172871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_2
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 957
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a028f3f840d8d590800000000000000
+      internalID: -7649134955339439962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_3
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 965
+        width: 59
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82756e35d9f8caa0800000000000000
+      internalID: -6140383397649485170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_4
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 967
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f4b3689f35e6080800000000000000
+      internalID: -9192317458252607604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_5
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 967
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ff08773af283090800000000000000
+      internalID: -8054635554421014703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_6
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 975
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c3fb3b713bc0e080800000000000000
+      internalID: -9160098228690226239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_7
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 969
+        width: 35
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c67f57135ef7890800000000000000
+      internalID: -7457990457306944412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_8
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 981
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22bf35eb2b400cd90800000000000000
+      internalID: -7079653448482555102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_9
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 959
+        width: 39
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5de82800b9ffb3a0800000000000000
+      internalID: -6647319990529102499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_10
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 967
+        width: 51
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e659e64c2aa646d50800000000000000
+      internalID: 6729620990511191406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_11
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 963
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5101dc4d1d858c890800000000000000
+      internalID: -7437597126360756203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_12
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 959
+        width: 85
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c632468b33eee0730800000000000000
+      internalID: 3967370227664298860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_13
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 875
+        width: 133
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3718a49ff569be780800000000000000
+      internalID: -8652656920113806989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_14
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 367
+        width: 755
+        height: 643
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08086ecfc6403d10800000000000000
+      internalID: 2103258884317120522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_15
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 949
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ca7a4e611fa98f0800000000000000
+      internalID: -532848525262214048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_16
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 943
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3b854b498af4f90800000000000000
+      internalID: -6967164741884529731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_17
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 933
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410186f2114ba1410800000000000000
+      internalID: 1448668216055828500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_18
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 921
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 663b581af1744fdb0800000000000000
+      internalID: -4759100705044319386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_19
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 885
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36b0629cab8317f80800000000000000
+      internalID: -8110639079027766429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_20
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 834
+        width: 13
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc4c3c611ea8e270800000000000000
+      internalID: 8280059304774225146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_21
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 863
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 542f216a65707ff30800000000000000
+      internalID: 4609160812371833413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_22
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 863
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d77ea327a9a7e600800000000000000
+      internalID: 497552819170998224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_23
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 855
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae7cf480600ab210800000000000000
+      internalID: 1349391452898885288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_24
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 807
+        width: 35
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0f321ee43aee260800000000000000
+      internalID: 7128814819354079397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_25
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 847
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92dc86671083e1f10800000000000000
+      internalID: 2242291243409788201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_26
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 822
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 923f2be55d38a9b80800000000000000
+      internalID: -8387246403584068823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_27
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 831
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37e419cd4613ed50800000000000000
+      internalID: 6765275588582500156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_28
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 803
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d2efa3c79d65520800000000000000
+      internalID: 2690576954989358489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_29
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 791
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68bd47dafae8785e0800000000000000
+      internalID: -1907399031987577978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_30
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 759
+        width: 42
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55cff302326d55c0800000000000000
+      internalID: -4225112908448676518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_31
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 663
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22839fc81f461a00800000000000000
+      internalID: 726855357847274028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_32
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 609
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfcbb70e9a3cfe40800000000000000
+      internalID: 5691488479498457008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_33
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 498
+        width: 43
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469a21ca97558a640800000000000000
+      internalID: 5091413359808653668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_34
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 497
+        width: 61
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef98e40714cc0e5e0800000000000000
+      internalID: -1882280062811731458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_35
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 535
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52acd21aa74b48b50800000000000000
+      internalID: 6594594193160391205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_36
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 499
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78bd3bea359c1d70800000000000000
+      internalID: 9015244634376222844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_37
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 505
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8c1c1e2bdcabb50800000000000000
+      internalID: 6609821571295070399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_38
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 505
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b9b298ddd2fbc30800000000000000
+      internalID: 4377267792339770204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_39
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 487
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f167cf2b5ef16170800000000000000
+      internalID: 8170090866623865333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_40
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 837
+        height: 444
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c41ec8863165c60800000000000000
+      internalID: 7806448343854435328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_41
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 389
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb99170a04d53ea40800000000000000
+      internalID: 5396259310671075772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_42
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 24
+        width: 371
+        height: 407
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6adcc8a9414a280800000000000000
+      internalID: -9033072298578565444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_43
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 361
+        width: 37
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ab43a879cf8b620800000000000000
+      internalID: 2790257696944994875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_44
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 199
+        width: 97
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4189b4e7663f301e0800000000000000
+      internalID: -2232673368714536940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_45
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 367
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65fe17ec00027ee40800000000000000
+      internalID: 5685548242414202710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_46
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 133
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec19e166b6e95dba0800000000000000
+      internalID: -6064767139072536114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mail-gifts-v1_47
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 21
+        width: 161
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa51e314075bd810800000000000000
+      internalID: 1791120951834925741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

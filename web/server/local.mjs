@@ -12,7 +12,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),dbPat
 await fs.mkdir(path.dirname(dbPath),{recursive:true});let db={};try{db=JSON.parse(await fs.readFile(dbPath,'utf8'))}catch(e){if(e.code!=='ENOENT')throw e}
 let writes=Promise.resolve();const save=()=>{const data=JSON.stringify(db);writes=writes.then(async()=>{await fs.writeFile(dbPath+'.tmp',data);await fs.rename(dbPath+'.tmp',dbPath)});return writes};
 const store={get:async k=>db[k]?structuredClone(db[k]):undefined,put:async(k,v)=>{db[k]=structuredClone(v);await save()},delete:async k=>{delete db[k];await save()}};
-const accounts=new AccountService(store),rooms=new Map();
+const accounts=new AccountService(store,process.env),rooms=new Map();
 const matcher=new MatchQueue(async(mode,members)=>{const code=crypto.randomUUID().slice(0,6).toUpperCase();const release=()=>matcher.release(code);const room=new Room(code,(...args)=>accounts.reward(...args),()=>{rooms.delete(code);void release()},mode);room.reserved=members;room.onFinished=release;rooms.set(code,room);return code});
 const matchTimer=setInterval(()=>matcher.sweep(),5000);
 const MIME={'.html':'text/html; charset=utf-8','.css':'text/css','.mjs':'text/javascript','.js':'text/javascript','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json'};

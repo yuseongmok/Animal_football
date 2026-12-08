@@ -1,0 +1,1355 @@
+fileFormatVersion: 2
+guid: 3f0c15fe0d87e9543a431825d6e8c71f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4110579572226517534
+    second: recruit-stage-v1_0
+  - first:
+      213: 1314318995274129341
+    second: recruit-stage-v1_1
+  - first:
+      213: 2370466247998167734
+    second: recruit-stage-v1_2
+  - first:
+      213: -3508955290329808085
+    second: recruit-stage-v1_3
+  - first:
+      213: 8353818528328290434
+    second: recruit-stage-v1_4
+  - first:
+      213: 8422922669247842338
+    second: recruit-stage-v1_5
+  - first:
+      213: -5882317704221753885
+    second: recruit-stage-v1_6
+  - first:
+      213: 7455550241657282036
+    second: recruit-stage-v1_7
+  - first:
+      213: 1335623019345957634
+    second: recruit-stage-v1_8
+  - first:
+      213: -6645832683588224020
+    second: recruit-stage-v1_9
+  - first:
+      213: -6341629350765961170
+    second: recruit-stage-v1_10
+  - first:
+      213: -7092395378754910044
+    second: recruit-stage-v1_11
+  - first:
+      213: 328900027043830981
+    second: recruit-stage-v1_12
+  - first:
+      213: -692570243999606616
+    second: recruit-stage-v1_13
+  - first:
+      213: -8875872028703989141
+    second: recruit-stage-v1_14
+  - first:
+      213: -5415593885857463369
+    second: recruit-stage-v1_15
+  - first:
+      213: -8673178203204288060
+    second: recruit-stage-v1_16
+  - first:
+      213: -8812053932752844988
+    second: recruit-stage-v1_17
+  - first:
+      213: 1452906025225255659
+    second: recruit-stage-v1_18
+  - first:
+      213: 2417663039541920529
+    second: recruit-stage-v1_19
+  - first:
+      213: 8713223472873024840
+    second: recruit-stage-v1_20
+  - first:
+      213: -2527494401484058688
+    second: recruit-stage-v1_21
+  - first:
+      213: 7032390442496278135
+    second: recruit-stage-v1_22
+  - first:
+      213: 7457287232785959836
+    second: recruit-stage-v1_23
+  - first:
+      213: 6885723750328950409
+    second: recruit-stage-v1_24
+  - first:
+      213: 842338043844361177
+    second: recruit-stage-v1_25
+  - first:
+      213: -8856610281596166540
+    second: recruit-stage-v1_26
+  - first:
+      213: -5309828600151759558
+    second: recruit-stage-v1_27
+  - first:
+      213: 6073814121748933530
+    second: recruit-stage-v1_28
+  - first:
+      213: 5328392545953235629
+    second: recruit-stage-v1_29
+  - first:
+      213: -6163975142617553339
+    second: recruit-stage-v1_30
+  - first:
+      213: -5680160189504108080
+    second: recruit-stage-v1_31
+  - first:
+      213: 4966875468551209206
+    second: recruit-stage-v1_32
+  - first:
+      213: -3944479468290830195
+    second: recruit-stage-v1_33
+  - first:
+      213: -2105285738015813792
+    second: recruit-stage-v1_34
+  - first:
+      213: -6791583727688131086
+    second: recruit-stage-v1_35
+  - first:
+      213: 1168887849517088036
+    second: recruit-stage-v1_36
+  - first:
+      213: -5181888440425880161
+    second: recruit-stage-v1_37
+  - first:
+      213: 2198377218147205414
+    second: recruit-stage-v1_38
+  - first:
+      213: -8054174251927456323
+    second: recruit-stage-v1_39
+  - first:
+      213: 1928491876005180908
+    second: recruit-stage-v1_40
+  - first:
+      213: 1409850571888845560
+    second: recruit-stage-v1_41
+  - first:
+      213: 5008279217421393370
+    second: recruit-stage-v1_42
+  - first:
+      213: -3459810604632898537
+    second: recruit-stage-v1_43
+  - first:
+      213: -7618036746755528954
+    second: recruit-stage-v1_44
+  - first:
+      213: 6347417489781291217
+    second: recruit-stage-v1_45
+  - first:
+      213: -4365041145276428869
+    second: recruit-stage-v1_46
+  - first:
+      213: 4062813247623286166
+    second: recruit-stage-v1_47
+  - first:
+      213: 960926628322140532
+    second: recruit-stage-v1_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: recruit-stage-v1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 367
+        width: 1521
+        height: 654
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ae9879756bb0930800000000000000
+      internalID: 4110579572226517534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_1
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 991
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbfdcd2a9266d3210800000000000000
+      internalID: 1314318995274129341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_2
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 997
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6badbf74e7695e020800000000000000
+      internalID: 2370466247998167734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_3
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 973
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b230a2331cfad4fc0800000000000000
+      internalID: -3508955290329808085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_4
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 969
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 280951be0b9bee370800000000000000
+      internalID: 8353818528328290434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_5
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 951
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2284a178a8b34e470800000000000000
+      internalID: 8422922669247842338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_6
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 943
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3edfedfb63fcd5ea0800000000000000
+      internalID: -5882317704221753885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_7
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 905
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd5f0f817f677760800000000000000
+      internalID: 7455550241657282036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_8
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 469
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20353f54f06198210800000000000000
+      internalID: 1335623019345957634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_9
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 457
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cebfa0aa26245c3a0800000000000000
+      internalID: -6645832683588224020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_10
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 393
+        width: 107
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20676274b10ef7a0800000000000000
+      internalID: -6341629350765961170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_11
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 385
+        width: 297
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a801baeaffb29d90800000000000000
+      internalID: -7092395378754910044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_12
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 385
+        width: 205
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc509ef4dc709400800000000000000
+      internalID: 328900027043830981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_13
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 469
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8d560580f7366f0800000000000000
+      internalID: -692570243999606616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_14
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 469
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62e5419a6192d480800000000000000
+      internalID: -8875872028703989141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_15
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 385
+        width: 213
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b340b9cd02f7d4b0800000000000000
+      internalID: -5415593885857463369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_16
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 445
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c1095c606ea2a780800000000000000
+      internalID: -8673178203204288060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_17
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 453
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 447ceace2ab45b580800000000000000
+      internalID: -8812053932752844988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_18
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 443
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea73950552c92410800000000000000
+      internalID: 1452906025225255659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_19
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 449
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113cc72a9b34d8120800000000000000
+      internalID: 2417663039541920529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_20
+      rect:
+        serializedVersion: 2
+        x: 1306
+        y: 441
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84d213d75969be870800000000000000
+      internalID: 8713223472873024840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_21
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 445
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf01cbab398cecd0800000000000000
+      internalID: -2527494401484058688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_22
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 455
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77eb7d629d1189160800000000000000
+      internalID: 7032390442496278135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_23
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 431
+        width: 48
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b43425a3b9d7760800000000000000
+      internalID: 7457287232785959836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_24
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 394
+        width: 133
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ed3dfc4410f8f50800000000000000
+      internalID: 6885723750328950409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_25
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 441
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dbf32cecf590bb00800000000000000
+      internalID: 842338043844361177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_26
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 437
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e536b8fdff61580800000000000000
+      internalID: -8856610281596166540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_27
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 409
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35aeb55503bf46b0800000000000000
+      internalID: -5309828600151759558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_28
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 387
+        width: 59
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ba89663c58a4450800000000000000
+      internalID: 6073814121748933530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_29
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 420
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2c16d1ac042f940800000000000000
+      internalID: 5328392545953235629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_30
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 405
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54661f31449257aa0800000000000000
+      internalID: -6163975142617553339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_31
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 407
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9ca4507640c21b0800000000000000
+      internalID: -5680160189504108080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_32
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 389
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f0c89a4ce2ede440800000000000000
+      internalID: 4966875468551209206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_33
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 407
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8014b482d46249c0800000000000000
+      internalID: -3944479468290830195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_34
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 381
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06f0fda86c588c2e0800000000000000
+      internalID: -2105285738015813792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_35
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 391
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd53d045927fb1a0800000000000000
+      internalID: -6791583727688131086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_36
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 392
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d7cbc5e49b83010800000000000000
+      internalID: 1168887849517088036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_37
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 383
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9566b21beb3618b0800000000000000
+      internalID: -5181888440425880161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_38
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 378
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621c9f1be64328e10800000000000000
+      internalID: 2198377218147205414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_39
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 377
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db534c2d033d93090800000000000000
+      internalID: -8054174251927456323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_40
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 13
+        width: 1511
+        height: 344
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5f385c42163ca10800000000000000
+      internalID: 1928491876005180908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_41
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 47
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2e0db10abc09310800000000000000
+      internalID: 1409850571888845560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_42
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add9f5ac96bf08540800000000000000
+      internalID: 5008279217421393370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_43
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 18
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7140ab006984cffc0800000000000000
+      internalID: -3459810604632898537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_44
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 47
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 607a3cfd0fb474690800000000000000
+      internalID: -7618036746755528954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_45
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 55
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8f38fa39e861850800000000000000
+      internalID: 6347417489781291217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_46
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 23
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbd85d194324c63c0800000000000000
+      internalID: -4365041145276428869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_47
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 39
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d465d7f13026830800000000000000
+      internalID: 4062813247623286166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recruit-stage-v1_48
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 54
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471ea506da5e55d00800000000000000
+      internalID: 960926628322140532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

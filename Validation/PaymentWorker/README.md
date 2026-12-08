@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "animal-football-arena" generated at 2026-12-08T05:10:25.544Z.

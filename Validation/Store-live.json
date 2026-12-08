@@ -1,0 +1,89 @@
+{
+  "verifiedAt": "2026-12-08T05:48:22.872Z",
+  "origin": "https://animal-football-arena.ragon--ower.workers.dev",
+  "accountId": "b93f502e-691a-4e8f-9807-0f0edd8c7138",
+  "checks": [
+    "seven products",
+    "four coin amounts",
+    "starter two rewards",
+    "starter replay and once-only",
+    "supporter independent",
+    "rename validation and once-only consumption",
+    "login restore",
+    "Firebase seven receipts"
+  ],
+  "receipts": {
+    "150c838a-6b60-42ea-8774-fa3f772690d3": {
+      "coins": 0,
+      "entitlement": "club_supporter",
+      "mode": "simulation",
+      "nicknameTickets": 0,
+      "product": "club_supporter",
+      "state": "Success",
+      "tickets": 0,
+      "time": 1796708899785,
+      "transactionId": "150c838a-6b60-42ea-8774-fa3f772690d3"
+    },
+    "20ac8987-34bd-469e-97b3-4f8fa484cd35": {
+      "coins": 600,
+      "mode": "simulation",
+      "nicknameTickets": 0,
+      "product": "coin_600",
+      "state": "Success",
+      "tickets": 0,
+      "time": 1796708897434,
+      "transactionId": "20ac8987-34bd-469e-97b3-4f8fa484cd35"
+    },
+    "6470d9ff-0730-4595-9945-5447e8811d29": {
+      "coins": 0,
+      "mode": "simulation",
+      "nicknameTickets": 1,
+      "product": "nickname_ticket",
+      "state": "Success",
+      "tickets": 0,
+      "time": 1796708900467,
+      "transactionId": "6470d9ff-0730-4595-9945-5447e8811d29"
+    },
+    "bb23cb77-6567-42b4-8e62-d5e003d74eb5": {
+      "coins": 120,
+      "mode": "simulation",
+      "nicknameTickets": 0,
+      "product": "coin_120",
+      "state": "Success",
+      "tickets": 0,
+      "time": 1796708895124,
+      "transactionId": "bb23cb77-6567-42b4-8e62-d5e003d74eb5"
+    },
+    "d323cc92-8165-487e-a2bb-5ccb1fe11dbe": {
+      "coins": 1000,
+      "mode": "simulation",
+      "nicknameTickets": 0,
+      "product": "coin_1000",
+      "state": "Success",
+      "tickets": 0,
+      "time": 1796708898115,
+      "transactionId": "d323cc92-8165-487e-a2bb-5ccb1fe11dbe"
+    },
+    "e2cfcbde-74ea-4712-b3d9-904ef75a18c1": {
+      "coins": 300,
+      "entitlement": "starter_pack",
+      "mode": "simulation",
+      "nicknameTickets": 0,
+      "product": "starter_pack",
+      "state": "Success",
+      "tickets": 1,
+      "time": 1796708898824,
+      "transactionId": "e2cfcbde-74ea-4712-b3d9-904ef75a18c1"
+    },
+    "f7d15eac-1f42-4839-8ae6-2e9cfd72d27c": {
+      "coins": 300,
+      "mode": "simulation",
+      "nicknameTickets": 0,
+      "product": "coin_300",
+      "state": "Success",
+      "tickets": 0,
+      "time": 1796708896360,
+      "transactionId": "f7d15eac-1f42-4839-8ae6-2e9cfd72d27c"
+    }
+  }
+}

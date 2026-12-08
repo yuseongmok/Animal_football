@@ -21,3 +21,16 @@ Release verified:75266a12-1fd0-4c7a-86c0-9676338fc934.
 MAP_ARRIVAL_WEBGL_PASS: inspected real browser map-name scene and subsequent
 versus scene at mobile viewport, plus PC capture. Production HTML/current build
 hashes/compression and account API pass. Total package41.86MiB.
+
+2026-12-07 visual polish:
+- Fast title slide/scale with damped squash/settle, readable outline and shadow.
+- Angled dark banner, theme-colored accent rules, impact ring/speed lines,
+  short low-opacity gleam and one heavy sound cue when title lands.
+- Background camera zoom/drift with30 pooled foreground particles:
+  jungle leaves, glacier snow, mushroom spores, beach foam, stadium confetti.
+- Same2.4s map segment and readiness gate. No new downloaded image/video assets.
+- Particle motion uses presentation time; deterministic preview frames available.
+Visual polish release verified:c0efc372-6a46-4eb5-9af9-3b6f6ae90a42.
+All5 map preview assertions passed,36 sampled frames captured. Actual browser
+mobile/PC map-to-versus smoke passed. Production current hashes/MIME/compression
+and account API verified. Total package41.86MiB; physical-device test not implied.

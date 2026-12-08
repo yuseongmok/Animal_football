@@ -24,7 +24,7 @@ namespace AnimalFootball.Editor
     Check(map.Find("Arena name").GetComponent<Text>().text==ArenaSimulation.MapName(Maps[index]),"wrong map title");
     Check(map.Find("Selected arena background").GetComponent<Image>().sprite!=null,"missing background");
     Check(!intro.PresentationComplete,"ready before intro complete");
-    if(index==4){for(int k=0;k<16;k++)Capture("Map-Arrival-Sequence-"+k.ToString("D2"),k*.3f,844,390);Capture("Map-Arrival-To-Versus",3.5f);}
+    if(index==4){for(int k=0;k<36;k++)Capture("Map-Arrival-Sequence-"+k.ToString("D2"),k*.13f,844,390);Capture("Map-Arrival-To-Versus",3.5f);}
     intro.RenderIntro(3.5f);Check(!map.gameObject.activeSelf,"map obstructs versus");
     typeof(IdentityAndMatchIntro).GetField("introStarted",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(intro,true);typeof(IdentityAndMatchIntro).GetField("began",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(intro,Time.unscaledTime-7);Check(intro.PresentationComplete,"ready after intro completion");
     intro.ClosePreview();Check(!intro.IsShowing,"preview did not close");selected=false;index++;if(index<Maps.Length)return;

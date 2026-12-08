@@ -1,0 +1,3042 @@
+fileFormatVersion: 2
+guid: 306f1fc15a5d0c74abd81525cf830b20
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2022302632333561565
+    second: club-ui-v2_0
+  - first:
+      213: -5510446564902630980
+    second: club-ui-v2_1
+  - first:
+      213: -5247752908579960843
+    second: club-ui-v2_2
+  - first:
+      213: 7077349364221076900
+    second: club-ui-v2_3
+  - first:
+      213: -755875627886433091
+    second: club-ui-v2_4
+  - first:
+      213: -426439147975005661
+    second: club-ui-v2_5
+  - first:
+      213: 7494326193827151090
+    second: club-ui-v2_6
+  - first:
+      213: -5582789401651387146
+    second: club-ui-v2_7
+  - first:
+      213: 8935334781144378954
+    second: club-ui-v2_8
+  - first:
+      213: 372838733394159662
+    second: club-ui-v2_9
+  - first:
+      213: 1796199027725880798
+    second: club-ui-v2_10
+  - first:
+      213: -3262390570489528273
+    second: club-ui-v2_11
+  - first:
+      213: -1746757100971000667
+    second: club-ui-v2_12
+  - first:
+      213: -6654382967780340627
+    second: club-ui-v2_13
+  - first:
+      213: 6126627678365246280
+    second: club-ui-v2_14
+  - first:
+      213: 588889317355708903
+    second: club-ui-v2_15
+  - first:
+      213: 5837887656412189346
+    second: club-ui-v2_16
+  - first:
+      213: 469786762772499118
+    second: club-ui-v2_17
+  - first:
+      213: 1783893445870101299
+    second: club-ui-v2_18
+  - first:
+      213: -1185314313554729548
+    second: club-ui-v2_19
+  - first:
+      213: 1563422971709304721
+    second: club-ui-v2_20
+  - first:
+      213: -1017780818277412673
+    second: club-ui-v2_21
+  - first:
+      213: -3577646661697589549
+    second: club-ui-v2_22
+  - first:
+      213: -4241153510161725785
+    second: club-ui-v2_23
+  - first:
+      213: -421893589010565188
+    second: club-ui-v2_24
+  - first:
+      213: 2887732927732034195
+    second: club-ui-v2_25
+  - first:
+      213: -613026195458750931
+    second: club-ui-v2_26
+  - first:
+      213: -2122121726758714717
+    second: club-ui-v2_27
+  - first:
+      213: -7999612538180739575
+    second: club-ui-v2_28
+  - first:
+      213: -5468921337836405681
+    second: club-ui-v2_29
+  - first:
+      213: 3525752232576354094
+    second: club-ui-v2_30
+  - first:
+      213: -6614587754533854218
+    second: club-ui-v2_31
+  - first:
+      213: 6058850956010442611
+    second: club-ui-v2_32
+  - first:
+      213: -407459236611931179
+    second: club-ui-v2_33
+  - first:
+      213: -8826446181574455286
+    second: club-ui-v2_34
+  - first:
+      213: 6444025140705835224
+    second: club-ui-v2_35
+  - first:
+      213: -2754870194144697645
+    second: club-ui-v2_36
+  - first:
+      213: -1251973450242372473
+    second: club-ui-v2_37
+  - first:
+      213: 7560592620254595651
+    second: club-ui-v2_38
+  - first:
+      213: 2862590734510931835
+    second: club-ui-v2_39
+  - first:
+      213: 4694111354538671521
+    second: club-ui-v2_40
+  - first:
+      213: 6915440297160534902
+    second: club-ui-v2_41
+  - first:
+      213: -365377761558704791
+    second: club-ui-v2_42
+  - first:
+      213: -7398007698835538485
+    second: club-ui-v2_43
+  - first:
+      213: 1417500444323398516
+    second: club-ui-v2_44
+  - first:
+      213: 7719951082989474761
+    second: club-ui-v2_45
+  - first:
+      213: 6385502611136739218
+    second: club-ui-v2_46
+  - first:
+      213: 488919383144960679
+    second: club-ui-v2_47
+  - first:
+      213: -4206347021915575395
+    second: club-ui-v2_48
+  - first:
+      213: -5407375948891048712
+    second: club-ui-v2_49
+  - first:
+      213: -1986710917086453028
+    second: club-ui-v2_50
+  - first:
+      213: 4954498005301778465
+    second: club-ui-v2_51
+  - first:
+      213: 4378215676478847885
+    second: club-ui-v2_52
+  - first:
+      213: -3031527674177531464
+    second: club-ui-v2_53
+  - first:
+      213: -3622896588256544031
+    second: club-ui-v2_54
+  - first:
+      213: -3737946293189348658
+    second: club-ui-v2_55
+  - first:
+      213: -3549823447717841871
+    second: club-ui-v2_56
+  - first:
+      213: -1823954481094468227
+    second: club-ui-v2_57
+  - first:
+      213: 4283030866031569502
+    second: club-ui-v2_58
+  - first:
+      213: -5102719951212892777
+    second: club-ui-v2_59
+  - first:
+      213: 2652979432722175378
+    second: club-ui-v2_60
+  - first:
+      213: 1291250390560094982
+    second: club-ui-v2_61
+  - first:
+      213: -579406144885620980
+    second: club-ui-v2_62
+  - first:
+      213: 468839697428613489
+    second: club-ui-v2_63
+  - first:
+      213: 3395169991894992518
+    second: club-ui-v2_64
+  - first:
+      213: 9120992491637921104
+    second: club-ui-v2_65
+  - first:
+      213: 3602987281352907920
+    second: club-ui-v2_66
+  - first:
+      213: -5548637124783739904
+    second: club-ui-v2_67
+  - first:
+      213: -4210211203066125169
+    second: club-ui-v2_68
+  - first:
+      213: -4908054290102948735
+    second: club-ui-v2_69
+  - first:
+      213: -4179150438282237216
+    second: club-ui-v2_70
+  - first:
+      213: -5501606766920296287
+    second: club-ui-v2_71
+  - first:
+      213: 4396731042603500302
+    second: club-ui-v2_72
+  - first:
+      213: -2897875767534046128
+    second: club-ui-v2_73
+  - first:
+      213: -8812458209132352517
+    second: club-ui-v2_74
+  - first:
+      213: -699733400601396474
+    second: club-ui-v2_75
+  - first:
+      213: 3950330647490244595
+    second: club-ui-v2_76
+  - first:
+      213: 1909549124768402119
+    second: club-ui-v2_77
+  - first:
+      213: -4526403428337377481
+    second: club-ui-v2_78
+  - first:
+      213: 3029753320783456205
+    second: club-ui-v2_79
+  - first:
+      213: 299792646731219340
+    second: club-ui-v2_80
+  - first:
+      213: -7036162853242426515
+    second: club-ui-v2_81
+  - first:
+      213: 8228152634830453273
+    second: club-ui-v2_82
+  - first:
+      213: 3976239874320684707
+    second: club-ui-v2_83
+  - first:
+      213: 6260128610627862510
+    second: club-ui-v2_84
+  - first:
+      213: 4784020762083182415
+    second: club-ui-v2_85
+  - first:
+      213: -853645797616286467
+    second: club-ui-v2_86
+  - first:
+      213: -7690538714559592144
+    second: club-ui-v2_87
+  - first:
+      213: -4483835089709090947
+    second: club-ui-v2_88
+  - first:
+      213: 261460782747538049
+    second: club-ui-v2_89
+  - first:
+      213: 6340298723258142521
+    second: club-ui-v2_90
+  - first:
+      213: 4644258863582862287
+    second: club-ui-v2_91
+  - first:
+      213: -3160814269272733510
+    second: club-ui-v2_92
+  - first:
+      213: 8634344297845281227
+    second: club-ui-v2_93
+  - first:
+      213: -7246868133460851493
+    second: club-ui-v2_94
+  - first:
+      213: 148946815874410888
+    second: club-ui-v2_95
+  - first:
+      213: -7344145738575976745
+    second: club-ui-v2_96
+  - first:
+      213: 3493728301531293300
+    second: club-ui-v2_97
+  - first:
+      213: -6347221044877415589
+    second: club-ui-v2_98
+  - first:
+      213: -4011335771640961655
+    second: club-ui-v2_99
+  - first:
+      213: -1883662092048992797
+    second: club-ui-v2_100
+  - first:
+      213: -7779503832190171009
+    second: club-ui-v2_101
+  - first:
+      213: 1581862953146287623
+    second: club-ui-v2_102
+  - first:
+      213: -7448642503308862534
+    second: club-ui-v2_103
+  - first:
+      213: 8022153855062854160
+    second: club-ui-v2_104
+  - first:
+      213: -3360605116399240182
+    second: club-ui-v2_105
+  - first:
+      213: -8633329795884115875
+    second: club-ui-v2_106
+  - first:
+      213: 7505686697179829683
+    second: club-ui-v2_107
+  - first:
+      213: 1698278446443154469
+    second: club-ui-v2_108
+  - first:
+      213: -5425480469992052900
+    second: club-ui-v2_109
+  - first:
+      213: 2946739334336751170
+    second: club-ui-v2_110
+  - first:
+      213: -8214122883797109018
+    second: club-ui-v2_111
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: club-ui-v2_0
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 955
+        width: 83
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321bb6378765fe3e0800000000000000
+      internalID: -2022302632333561565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_1
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 957
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb905397b06f683b0800000000000000
+      internalID: -5510446564902630980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_2
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 992
+        width: 27
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f7811f888c3c27b0800000000000000
+      internalID: -5247752908579960843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_3
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 997
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a5ebb5dfbbc73260800000000000000
+      internalID: 7077349364221076900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_4
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 1006
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbc24790f179285f0800000000000000
+      internalID: -755875627886433091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_5
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 1009
+        width: 25
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32a21a2badbf41af0800000000000000
+      internalID: -426439147975005661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_6
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 955
+        width: 19
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fcf8f577f1310860800000000000000
+      internalID: 7494326193827151090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_7
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 863
+        width: 283
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f4e0ca3e92f582b0800000000000000
+      internalID: -5582789401651387146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_8
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 1009
+        width: 37
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ead4b54afa00c70800000000000000
+      internalID: 8935334781144378954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_9
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 1001
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2827764ad69c2500800000000000000
+      internalID: 372838733394159662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_10
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1009
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eddc081cf716de810800000000000000
+      internalID: 1796199027725880798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 395
+        width: 773
+        height: 589
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f20436f9f09a9b2d0800000000000000
+      internalID: -3262390570489528273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_12
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 957
+        width: 53
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac7bbfdba542c7e0800000000000000
+      internalID: -1746757100971000667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_13
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 973
+        width: 37
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c0b0e72f1e6a3a0800000000000000
+      internalID: -6654382967780340627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_14
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 935
+        width: 77
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8436908c967260550800000000000000
+      internalID: 6126627678365246280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_15
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 905
+        width: 125
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1620dc6b72c2800800000000000000
+      internalID: 588889317355708903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_16
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 957
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2161f94e7540150800000000000000
+      internalID: 5837887656412189346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_17
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 887
+        width: 41
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa4c3b5294058600800000000000000
+      internalID: 469786762772499118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_18
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 913
+        width: 57
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3332c3633a9a1c810800000000000000
+      internalID: 1783893445870101299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_19
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 951
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5626179eaec8fe0800000000000000
+      internalID: -1185314313554729548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_20
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 957
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f2b6ec8e462b510800000000000000
+      internalID: 1563422971709304721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_21
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 923
+        width: 52
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb05e5bfcbd10e1f0800000000000000
+      internalID: -1017780818277412673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_22
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 927
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de27adf055a95ec0800000000000000
+      internalID: -3577646661697589549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_23
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 904
+        width: 30
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a6c8e46a556425c0800000000000000
+      internalID: -4241153510161725785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_24
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 861
+        width: 71
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb7b20e1402252af0800000000000000
+      internalID: -421893589010565188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_25
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 937
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39aaaa34cc9431820800000000000000
+      internalID: 2887732927732034195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_26
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 941
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d260ca55ce71e77f0800000000000000
+      internalID: -613026195458750931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_27
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 930
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a288627885bc82e0800000000000000
+      internalID: -2122121726758714717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_28
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 929
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ed9f0c7caabf090800000000000000
+      internalID: -7999612538180739575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_29
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 932
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cf4b1d40d7a14b0800000000000000
+      internalID: -5468921337836405681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_30
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 903
+        width: 49
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2701cca9fcfde030800000000000000
+      internalID: 3525752232576354094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_31
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 927
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f36c5b9b734434a0800000000000000
+      internalID: -6614587754533854218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_32
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 895
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37fc904e7dc551450800000000000000
+      internalID: 6058850956010442611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_33
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 901
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d34b4dabf9685af0800000000000000
+      internalID: -407459236611931179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_34
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 881
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00d62e56f9228580800000000000000
+      internalID: -8826446181574455286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_35
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 903
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8357b39b6cd6950800000000000000
+      internalID: 6444025140705835224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_36
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 903
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2a1b3872cb4c9d0800000000000000
+      internalID: -2754870194144697645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_37
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 879
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c451eb7c810aee0800000000000000
+      internalID: -1251973450242372473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_38
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 871
+        width: 50
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a07bd2eee9ce860800000000000000
+      internalID: 7560592620254595651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_39
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 463
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7f39db3b17f9b720800000000000000
+      internalID: 2862590734510931835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_40
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 543
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1adb76f0865d42140800000000000000
+      internalID: 4694111354538671521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_41
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 437
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67beca98f4498ff50800000000000000
+      internalID: 6915440297160534902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_42
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 533
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d47799cdaedeaf0800000000000000
+      internalID: -365377761558704791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_43
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 527
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd7d49b13ff45990800000000000000
+      internalID: -7398007698835538485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_44
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 483
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473cad4d429fba310800000000000000
+      internalID: 1417500444323398516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_45
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 439
+        width: 63
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3daf0ab96c22b60800000000000000
+      internalID: 7719951082989474761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_46
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 537
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29772210bccdd9850800000000000000
+      internalID: 6385502611136739218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_47
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 523
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2982ca69df8c600800000000000000
+      internalID: 488919383144960679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_48
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 527
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9b23b47bad00a5c0800000000000000
+      internalID: -4206347021915575395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_49
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 511
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f4bb57593425f4b0800000000000000
+      internalID: -5407375948891048712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_50
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 409
+        width: 305
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2ebab62f8cd64e0800000000000000
+      internalID: -1986710917086453028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_51
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 543
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128d46e8fa9e1c440800000000000000
+      internalID: 4954498005301778465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_52
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 510
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b719206fb82cc30800000000000000
+      internalID: 4378215676478847885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_53
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 501
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b1d1ed54a9dde5d0800000000000000
+      internalID: -3031527674177531464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_54
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 517
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea7ef67fb2e8bdc0800000000000000
+      internalID: -3622896588256544031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_55
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 517
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2f5fc96a5202cc0800000000000000
+      internalID: -3737946293189348658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_56
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 511
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134fc6fc16e7cbec0800000000000000
+      internalID: -3549823447717841871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_57
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 511
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7dd1eb201300b6e0800000000000000
+      internalID: -1823954481094468227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_58
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 535
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a68d351e1607b30800000000000000
+      internalID: 4283030866031569502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_59
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 537
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d28af5d3f7f29b0800000000000000
+      internalID: -5102719951212892777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_60
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 508
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29592dbecb641d420800000000000000
+      internalID: 2652979432722175378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_61
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 543
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b3b6d83617be110800000000000000
+      internalID: 1291250390560094982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_62
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 518
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ff9695e2985f7f0800000000000000
+      internalID: -579406144885620980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_63
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 509
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17985d58837a18600800000000000000
+      internalID: 468839697428613489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_64
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 543
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68687f68e111e1f20800000000000000
+      internalID: 3395169991894992518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_65
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 525
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05555179856449e70800000000000000
+      internalID: 9120992491637921104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_66
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 449
+        width: 77
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c5a4bc7d1600230800000000000000
+      internalID: 3602987281352907920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_67
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 535
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c68b5dee74ff2b0800000000000000
+      internalID: -5548637124783739904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_68
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 447
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84afdba7335295c0800000000000000
+      internalID: -4210211203066125169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_69
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 537
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ce41c80a613ebb0800000000000000
+      internalID: -4908054290102948735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_70
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 451
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eae44781dca006c0800000000000000
+      internalID: -4179150438282237216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_71
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 457
+        width: 739
+        height: 407
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a894d35bcd56a3b0800000000000000
+      internalID: -5501606766920296287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_72
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 493
+        width: 39
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03805f9693540d30800000000000000
+      internalID: 4396731042603500302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_73
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 504
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 054bbe0d75da8c7d0800000000000000
+      internalID: -2897875767534046128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_74
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 489
+        width: 25
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfbe0bef2fbd3b580800000000000000
+      internalID: -8812458209132352517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_75
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 553
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b7da3fd2c0a46f0800000000000000
+      internalID: -699733400601396474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_76
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 573
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ffaefc4bc462d630800000000000000
+      internalID: 3950330647490244595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_77
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 495
+        width: 35
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca8afecfc4108a10800000000000000
+      internalID: 1909549124768402119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_78
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 479
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f17d7501cfe21c0800000000000000
+      internalID: -4526403428337377481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_79
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 489
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7ab5ac798db0a20800000000000000
+      internalID: 3029753320783456205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_80
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 483
+        width: 57
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8140b6e2d3192400800000000000000
+      internalID: 299792646731219340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_81
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 547
+        width: 59
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6bafa60a278a5e90800000000000000
+      internalID: -7036162853242426515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_82
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 509
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a73cc0a35403270800000000000000
+      internalID: 8228152634830453273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_83
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 555
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a6d0a249117e2730800000000000000
+      internalID: 3976239874320684707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_84
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 509
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eefbbb4cdc170e650800000000000000
+      internalID: 6260128610627862510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_85
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 541
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47cf0a4981446240800000000000000
+      internalID: 4784020762083182415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_86
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 485
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4831d7bad3724f0800000000000000
+      internalID: -853645797616286467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_87
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 516
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039494b09c7b54590800000000000000
+      internalID: -7690538714559592144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_88
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 559
+        width: 41
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7735760eb736c1c0800000000000000
+      internalID: -4483835089709090947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_89
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 474
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182dc565235e0a300800000000000000
+      internalID: 261460782747538049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_90
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 517
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f0aa1b8144df750800000000000000
+      internalID: 6340298723258142521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_91
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 551
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcbd0d084d8b37040800000000000000
+      internalID: 4644258863582862287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_92
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 509
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab843073b288224d0800000000000000
+      internalID: -3160814269272733510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_93
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 493
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1dc75646a53d770800000000000000
+      internalID: 8634344297845281227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_94
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 550
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd4c7f204d3fd6b90800000000000000
+      internalID: -7246868133460851493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_95
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 485
+        width: 29
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889ae92075a211200800000000000000
+      internalID: 148946815874410888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_96
+      rect:
+        serializedVersion: 2
+        x: 1324
+        y: 509
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6ea799c5a541a90800000000000000
+      internalID: -7344145738575976745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_97
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 549
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476608231673c7030800000000000000
+      internalID: 3493728301531293300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_98
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 550
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ba235b6142ae7a0800000000000000
+      internalID: -6347221044877415589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_99
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 501
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985e5806e5fd458c0800000000000000
+      internalID: -4011335771640961655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_100
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 503
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5fc8eae43ebd5e0800000000000000
+      internalID: -1883662092048992797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_101
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 487
+        width: 29
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78c3817b76a90490800000000000000
+      internalID: -7779503832190171009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_102
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 423
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70682ad89f7e3f510800000000000000
+      internalID: 1581862953146287623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_103
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 421
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abb166b9b1b11a890800000000000000
+      internalID: -7448642503308862534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_104
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 729
+        height: 446
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a4d809d6a645f60800000000000000
+      internalID: 8022153855062854160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_105
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 402
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0cb9aea37bbc51d0800000000000000
+      internalID: -3360605116399240182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_106
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 397
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d58188fba40403880800000000000000
+      internalID: -8633329795884115875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_107
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 407
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b557c4c84e892860800000000000000
+      internalID: 7505686697179829683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_108
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 406
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52c42f9cf3f719710800000000000000
+      internalID: 1698278446443154469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_109
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 29
+        width: 714
+        height: 368
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57ed4a0242d4b4b0800000000000000
+      internalID: -5425480469992052900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_110
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 343
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24620d4efcbe4e820800000000000000
+      internalID: 2946739334336751170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: club-ui-v2_111
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 31
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e6bdd9e1c2910e80800000000000000
+      internalID: -8214122883797109018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      club-ui-v2_0: -2022302632333561565
+      club-ui-v2_1: -5510446564902630980
+      club-ui-v2_10: 1796199027725880798
+      club-ui-v2_100: -1883662092048992797
+      club-ui-v2_101: -7779503832190171009
+      club-ui-v2_102: 1581862953146287623
+      club-ui-v2_103: -7448642503308862534
+      club-ui-v2_104: 8022153855062854160
+      club-ui-v2_105: -3360605116399240182
+      club-ui-v2_106: -8633329795884115875
+      club-ui-v2_107: 7505686697179829683
+      club-ui-v2_108: 1698278446443154469
+      club-ui-v2_109: -5425480469992052900
+      club-ui-v2_11: -3262390570489528273
+      club-ui-v2_110: 2946739334336751170
+      club-ui-v2_111: -8214122883797109018
+      club-ui-v2_12: -1746757100971000667
+      club-ui-v2_13: -6654382967780340627
+      club-ui-v2_14: 6126627678365246280
+      club-ui-v2_15: 588889317355708903
+      club-ui-v2_16: 5837887656412189346
+      club-ui-v2_17: 469786762772499118
+      club-ui-v2_18: 1783893445870101299
+      club-ui-v2_19: -1185314313554729548
+      club-ui-v2_2: -5247752908579960843
+      club-ui-v2_20: 1563422971709304721
+      club-ui-v2_21: -1017780818277412673
+      club-ui-v2_22: -3577646661697589549
+      club-ui-v2_23: -4241153510161725785
+      club-ui-v2_24: -421893589010565188
+      club-ui-v2_25: 2887732927732034195
+      club-ui-v2_26: -613026195458750931
+      club-ui-v2_27: -2122121726758714717
+      club-ui-v2_28: -7999612538180739575
+      club-ui-v2_29: -5468921337836405681
+      club-ui-v2_3: 7077349364221076900
+      club-ui-v2_30: 3525752232576354094
+      club-ui-v2_31: -6614587754533854218
+      club-ui-v2_32: 6058850956010442611
+      club-ui-v2_33: -407459236611931179
+      club-ui-v2_34: -8826446181574455286
+      club-ui-v2_35: 6444025140705835224
+      club-ui-v2_36: -2754870194144697645
+      club-ui-v2_37: -1251973450242372473
+      club-ui-v2_38: 7560592620254595651
+      club-ui-v2_39: 2862590734510931835
+      club-ui-v2_4: -755875627886433091
+      club-ui-v2_40: 4694111354538671521
+      club-ui-v2_41: 6915440297160534902
+      club-ui-v2_42: -365377761558704791
+      club-ui-v2_43: -7398007698835538485
+      club-ui-v2_44: 1417500444323398516
+      club-ui-v2_45: 7719951082989474761
+      club-ui-v2_46: 6385502611136739218
+      club-ui-v2_47: 488919383144960679
+      club-ui-v2_48: -4206347021915575395
+      club-ui-v2_49: -5407375948891048712
+      club-ui-v2_5: -426439147975005661
+      club-ui-v2_50: -1986710917086453028
+      club-ui-v2_51: 4954498005301778465
+      club-ui-v2_52: 4378215676478847885
+      club-ui-v2_53: -3031527674177531464
+      club-ui-v2_54: -3622896588256544031
+      club-ui-v2_55: -3737946293189348658
+      club-ui-v2_56: -3549823447717841871
+      club-ui-v2_57: -1823954481094468227
+      club-ui-v2_58: 4283030866031569502
+      club-ui-v2_59: -5102719951212892777
+      club-ui-v2_6: 7494326193827151090
+      club-ui-v2_60: 2652979432722175378
+      club-ui-v2_61: 1291250390560094982
+      club-ui-v2_62: -579406144885620980
+      club-ui-v2_63: 468839697428613489
+      club-ui-v2_64: 3395169991894992518
+      club-ui-v2_65: 9120992491637921104
+      club-ui-v2_66: 3602987281352907920
+      club-ui-v2_67: -5548637124783739904
+      club-ui-v2_68: -4210211203066125169
+      club-ui-v2_69: -4908054290102948735
+      club-ui-v2_7: -5582789401651387146
+      club-ui-v2_70: -4179150438282237216
+      club-ui-v2_71: -5501606766920296287
+      club-ui-v2_72: 4396731042603500302
+      club-ui-v2_73: -2897875767534046128
+      club-ui-v2_74: -8812458209132352517
+      club-ui-v2_75: -699733400601396474
+      club-ui-v2_76: 3950330647490244595
+      club-ui-v2_77: 1909549124768402119
+      club-ui-v2_78: -4526403428337377481
+      club-ui-v2_79: 3029753320783456205
+      club-ui-v2_8: 8935334781144378954
+      club-ui-v2_80: 299792646731219340
+      club-ui-v2_81: -7036162853242426515
+      club-ui-v2_82: 8228152634830453273
+      club-ui-v2_83: 3976239874320684707
+      club-ui-v2_84: 6260128610627862510
+      club-ui-v2_85: 4784020762083182415
+      club-ui-v2_86: -853645797616286467
+      club-ui-v2_87: -7690538714559592144
+      club-ui-v2_88: -4483835089709090947
+      club-ui-v2_89: 261460782747538049
+      club-ui-v2_9: 372838733394159662
+      club-ui-v2_90: 6340298723258142521
+      club-ui-v2_91: 4644258863582862287
+      club-ui-v2_92: -3160814269272733510
+      club-ui-v2_93: 8634344297845281227
+      club-ui-v2_94: -7246868133460851493
+      club-ui-v2_95: 148946815874410888
+      club-ui-v2_96: -7344145738575976745
+      club-ui-v2_97: 3493728301531293300
+      club-ui-v2_98: -6347221044877415589
+      club-ui-v2_99: -4011335771640961655
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

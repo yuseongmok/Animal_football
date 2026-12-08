@@ -1,0 +1,7 @@
+(()=>{
+const nav=document.querySelector('.section-nav'),links=[...nav.querySelectorAll('.guide-links a')],sections=links.map(a=>document.querySelector(a.getAttribute('href'))),current=nav.querySelector('#guide-current'),counter=nav.querySelector('#guide-count'),bar=nav.querySelector('.guide-progress span');let queued=false,active=-1;
+function update(){queued=false;const edge=nav.getBoundingClientRect().height+45;let index=0;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=edge)index=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)index=sections.length-1;
+if(index!==active){active=index;links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});current.textContent=links[index].dataset.title;counter.textContent=String(index+1).padStart(2,'0')+' / '+String(links.length).padStart(2,'0');const strip=nav.querySelector('.guide-links'),a=links[index];strip.scrollLeft=Math.max(0,a.offsetLeft-strip.offsetLeft-(strip.clientWidth-a.offsetWidth)/2)}
+const range=document.documentElement.scrollHeight-innerHeight;bar.style.width=(range>0?Math.min(100,Math.max(0,scrollY/range*100)):100)+'%';}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('load',schedule);document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',schedule));update();
+})();

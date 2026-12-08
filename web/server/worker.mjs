@@ -6,8 +6,9 @@ import {ANIMALS} from '../shared/game.mjs';
 const accountsFor=env=>env.ACCOUNTS.get(env.ACCOUNTS.idFromName('accounts'));
 const matcherFor=env=>env.MATCHMAKER.get(env.MATCHMAKER.idFromName('casual-v1'),{locationHint:'apac-ne'});
 export class Accounts extends DurableObject{
- constructor(ctx,env){super(ctx,env);this.service=new AccountService(ctx.storage)}
- fetch(request){return this.service.handle(request)}
+ constructor(ctx,env){super(ctx,env);this.ctx=ctx;this.service=new AccountService(ctx.storage,env)}
+ async fetch(request){if(new URL(request.url).pathname.startsWith('/api/payments/'))await this.ctx.storage.setAlarm(Date.now()+30000);return this.service.handle(request)}
+ async alarm(){await this.ctx.storage.setAlarm(Date.now()+60000);const count=await this.service.run(()=>this.service.payments.retry());if(!count)await this.ctx.storage.deleteAlarm()}
  user(request){return this.service.user(request)}
  reward(id,receipt,won,eligible){return this.service.reward(id,receipt,won,eligible)}
 }

@@ -1,0 +1,60 @@
+{
+  "verifiedAt": "2026-12-08T05:26:35.573Z",
+  "origin": "https://animal-football-arena.ragon--ower.workers.dev",
+  "accountId": "5d002af9-dcc0-41cc-9a6f-d510b2800fcf",
+  "username": "paycheckmxe9azpb",
+  "checks": [
+    "coin300",
+    "duplicate replay",
+    "supporter once",
+    "cancelled",
+    "failed",
+    "pending completion",
+    "draw spending",
+    "login restore",
+    "Firebase authenticated readback"
+  ],
+  "receipts": {
+    "19c772f3-8b74-4e87-ae29-40617c405200": {
+      "coins": 300,
+      "mode": "simulation",
+      "product": "coin_300",
+      "state": "Success",
+      "time": 1796707587293,
+      "transactionId": "19c772f3-8b74-4e87-ae29-40617c405200"
+    },
+    "28a9a34f-43fa-4f07-91aa-02de9bb1b2a1": {
+      "coins": 0,
+      "entitlement": "club_supporter",
+      "mode": "simulation",
+      "product": "club_supporter",
+      "state": "Success",
+      "time": 1796707585393,
+      "transactionId": "28a9a34f-43fa-4f07-91aa-02de9bb1b2a1"
+    },
+    "89c9f1b0-1355-43b7-96be-afaad5f896c1": {
+      "coins": 300,
+      "mode": "simulation",
+      "product": "coin_300",
+      "state": "Cancelled",
+      "time": 1796707586346,
+      "transactionId": "89c9f1b0-1355-43b7-96be-afaad5f896c1"
+    },
+    "af6e8abc-1594-46ad-9995-0cab749bfee6": {
+      "coins": 300,
+      "mode": "simulation",
+      "product": "coin_300",
+      "state": "Success",
+      "time": 1796707583852,
+      "transactionId": "af6e8abc-1594-46ad-9995-0cab749bfee6"
+    },
+    "bd514a93-d9f7-4695-a94a-1e9753be5fa9": {
+      "coins": 300,
+      "mode": "simulation",
+      "product": "coin_300",
+      "state": "Failed",
+      "time": 1796707586922,
+      "transactionId": "bd514a93-d9f7-4695-a94a-1e9753be5fa9"
+    }
+  }
+}

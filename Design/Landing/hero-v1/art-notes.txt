@@ -1,0 +1,31 @@
+Landing hero art v1 — 2026-12-07
+Created with built-in image generation, not CLI.
+
+Reference inputs: existing Cutins/goat-character.png, rabbit-character.png,
+penguin-character.png, giraffe-character.png. These are our game references.
+
+Prompt set:
+1. Wide16:9 cute animal football hero. Preserve reference designs, thin brown
+outlines and2D cel shading. Goat lower left/rabbit upper left, belly-sliding
+penguin lower right/giraffe upper right; football bottom center. Sunny green
+stadium and cream sky, middle40% width and upper central65% height quiet for
+live logo/copy. Joyful rivalry, complete silhouettes, no text/logos/UI/watermark.
+2. Extract stadium background from composite, remove four animals/ball/dust,
+fill with matching turf/stands/sky. Preserve viewpoint,horizon,goal,palette.
+3. Extract left goat/rabbit grouping, preserve character design,pose,stacking,
+portrait full silhouettes and transparent margins. No scenery/dust/ball/text.
+4. Extract right giraffe/penguin grouping, same invariants and actual alpha.
+5. Extract complete football, centered square with12% margins, same cream/brown
+panels andcel shading. Actual alpha, no turf/animals/shadow/text.
+
+Deliverables:
+hero-composite.png: art direction reference, NOT the layer-composited website.
+hero-background.png: opaque empty stadium.
+hero-left.png: transparent rabbit + goat group.
+hero-right.png: transparent giraffe + penguin group.
+hero-ball.png: transparent football.
+
+Foregrounds generated as groups, not individual animal layers. Small redraw
+variations versus the composite are present. All PNGs visually inspected;
+alpha checked. Keep live HTML text/buttons separate. Web-optimized exports and
+responsive placement are next implementation steps; no website deployed here.

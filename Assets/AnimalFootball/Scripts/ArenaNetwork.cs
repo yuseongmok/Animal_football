@@ -18,8 +18,8 @@ namespace AnimalFootball
     [Serializable] public class MailItem { public string id,title,description; public int tickets; public bool claimed; }
     [Serializable] public class MailBody { public string mailId; }
     [Serializable] public class DrawBody { public string requestId,payment; }
-    [Serializable] public class AccountProfile { public string id, username, name; public bool nicknameSet; public int coins, played, wins, drawCost,tickets,unreadMail; public string[] unlocked; public CharacterDraw pendingDraw; }
-    [Serializable] public class ApiResult { public AccountProfile user; public string error, code, receipt; public int amount, seconds; public CharacterDraw draw; public MailItem[] mail; }
+    [Serializable] public class AccountProfile { public string id, username, name; public bool nicknameSet, supporter, starterOwned; public int coins, played, wins, drawCost,tickets,unreadMail,nicknameTickets; public string[] unlocked; public CharacterDraw pendingDraw; }
+    [Serializable] public class ApiResult { public AccountProfile user; public string error, code, receipt; public int amount, seconds; public CharacterDraw draw; public MailItem[] mail; public ShopProduct[] products; public PaymentOrder order; public PaymentOrder[] orders; public bool paymentReady; }
     [Serializable] public class NetworkEnvelope
     {
         public string type, id, code, message, reason, mode, mapId;
@@ -35,6 +35,10 @@ namespace AnimalFootball
     [Serializable] class RoomBody { public string mode; }
     [Serializable] class LoginBody { public string username, password, name; }
     [Serializable] class AnimalBody { public string animal; }
+    [Serializable] public class ShopProduct { public string id,title,price,description; public int coins,tickets,nicknameTickets; public bool consumable; }
+    [Serializable] public class PaymentOrder { public string id,productId,state; public int coins,tickets,nicknameTickets; public bool synced; }
+    [Serializable] class RenameBody { public string name,requestId; }
+    [Serializable] class PurchaseBody { public string productId,requestId,testMode; }
     [Serializable] class DemoBody { public string kind, receipt; }
     [Serializable] class EventBody { public string type, value; }
     [Serializable] class InputMessage { public string type = "input", action; public int seq; public float x, y; public V2 aim; }
@@ -144,6 +148,10 @@ namespace AnimalFootball
         public void Mail(Action<ApiResult> done) { StartCoroutine(Request("/mail",null,done)); }
         public void ClaimMail(string id,Action<ApiResult> done) { StartCoroutine(Request("/mail/claim",JsonUtility.ToJson(new MailBody{mailId=id}),done)); }
         public void AcknowledgeDraw(string id, Action<ApiResult> done) { StartCoroutine(Request("/draw/ack", JsonUtility.ToJson(new DrawBody { requestId = id }), done)); }
+        public void Rename(string name,string requestId,Action<ApiResult> done) { StartCoroutine(Request("/profile/rename",JsonUtility.ToJson(new RenameBody{name=name,requestId=requestId}),done)); }
+        public void PaymentCatalog(Action<ApiResult> done) { StartCoroutine(Request("/payments/catalog", null, done)); }
+        public void PaymentStatus(Action<ApiResult> done) { StartCoroutine(Request("/payments/status", null, done)); }
+        public void PurchaseProduct(string productId,string requestId,string testMode,Action<ApiResult> done) { StartCoroutine(Request("/payments/buy",JsonUtility.ToJson(new PurchaseBody{productId=productId,requestId=requestId,testMode=testMode}),done)); }
         public void StartDemo(string kind, Action<ApiResult> done) { StartCoroutine(Request("/demo/start", JsonUtility.ToJson(new DemoBody { kind = kind }), done)); }
         public void CompleteDemo(string receipt, Action<ApiResult> done) { StartCoroutine(Request("/demo/complete", JsonUtility.ToJson(new DemoBody { receipt = receipt }), done)); }
         public void Track(string type, string value) { if (Profile != null) StartCoroutine(Request("/events", JsonUtility.ToJson(new EventBody { type = type, value = value }), null)); }

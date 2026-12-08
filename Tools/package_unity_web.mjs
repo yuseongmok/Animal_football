@@ -16,6 +16,7 @@ await fs.cp(source,path.join(dest,'unity'),{recursive:true});
 const indexPath=path.join(dest,'unity/index.html');
 let html=await fs.readFile(indexPath,'utf8');
 for(const name of await fs.readdir(oldBuild)){
+ if(!html.includes(name)&&/^[a-f0-9]{32}\./.test(name)){await fs.unlink(path.join(oldBuild,name));continue;}
  if(!name.endsWith('.br'))continue;
  const renamed=createHash('sha256').update('cf-manual-br-v1:'+name).digest('hex').slice(0,32)+name.slice(32);
  await fs.rename(path.join(oldBuild,name),path.join(oldBuild,renamed));

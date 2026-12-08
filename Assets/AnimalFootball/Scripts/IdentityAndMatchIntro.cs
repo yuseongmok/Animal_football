@@ -169,7 +169,7 @@ namespace AnimalFootball
         }
         public void RenderIntro(float t,bool sound=false)
         {
-            mapArrival.Render(t);t=Mathf.Max(0,t-MapArrivalPanel.Seconds);
+            mapArrival.Render(t,sound);t=Mathf.Max(0,t-MapArrivalPanel.Seconds);
             for(int i=0;i<participants;i++){
                 float arrival=Mathf.Clamp01((t-i*.07f)/.5f),ease=1-Mathf.Pow(1-arrival,3),direction=Mathf.Sign(destinations[i].x);
                 cards[i].anchoredPosition=destinations[i]+new Vector2(direction*850*(1-ease),Mathf.Sin(arrival*Mathf.PI)*12);

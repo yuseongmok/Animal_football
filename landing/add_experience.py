@@ -1,0 +1,17 @@
+from pathlib import Path
+p=Path(__file__).with_name('index.html')
+s=p.read_text(encoding='utf-8')
+html='''
+<section class="section try-match" id="try-match" aria-label="한 판의 흐름 체험">
+<div class="try-heading"><div><div class="kicker">YOUR FIRST GOAL</div><h2>읽는 대신,<br>한 골 넣어 볼래?</h2><p>달려들고, 뒤집고, 넣는다.<br>세 번의 선택으로 맛보는 와일드 킥.</p></div><span class="demo-tag">로그인 없이 · 미니 체험</span></div>
+<div class="mini-pitch" role="img" aria-label="염소가 펭귄을 피해 오른쪽 골문으로 슛하는 미니 경기장"><div class="pitch-lines"></div><div class="mini-goal"></div><div class="demo-score">나 0 : 0 상대</div><img id="demo-goat" class="demo-sprite" loading="lazy" src="images/goat.webp" alt="" style="--x:20%;--y:65%"><img id="demo-rival" class="demo-sprite" loading="lazy" src="images/penguin.webp" alt="" style="--x:55%;--y:46%"><img id="demo-ball" class="demo-sprite demo-ball" loading="lazy" src="images/ball.webp" alt="" style="--x:40%;--y:58%"><div class="demo-burst" aria-hidden="true">GOAL!</div></div>
+<div class="demo-panel"><div><div class="demo-steps"><span aria-current="step">01 공 쟁탈</span><span>02 스킬 사용</span><span>03 슛</span></div><div aria-live="polite" aria-atomic="true"><h3 id="demo-title">01. 달려든다</h3><p id="demo-copy">빈 공을 먼저 차지해 봐. 아래 버튼을 누르면 출발!</p></div></div><div class="demo-controls"><div class="shot-meter" hidden aria-hidden="true"><span class="shot-zone"></span><span class="shot-marker"></span></div><button class="demo-action">공을 향해 달려가기</button><button class="demo-reset">처음부터 다시</button></div></div><p class="demo-note">게임의 흐름을 간단히 표현한 소개용 체험이야. 실제 경기에서는 자유롭게 이동하고 스킬과 박치기를 조작해.</p><noscript><p>체험에는 JavaScript가 필요해. 실제 게임은 아래 바로 플레이에서 시작할 수 있어.</p></noscript></section>
+<section class="section" id="roadmap"><div class="kicker">GROWING TOGETHER</div><h2>한 판씩, 더 즐거워지는 경기장.</h2><p>지금 즐길 수 있는 것부터, 앞으로 다듬어 갈 것까지.</p><div class="roadmap-list"><article><small>01 · 지금</small><h3>경기장은 열려 있어</h3><p>13종 동물, 다섯 가지 맵.<br>친구 또는 자동 매칭으로 플레이.</p></article><article><small>02 · 다음</small><h3>더 편한 한 판</h3><p>플레이 피드백을 바탕으로 조작감과 모바일 경험을 다듬을 예정이야.</p></article><article><small>03 · 정식 출시</small><h3>차근차근 준비 중</h3><p>정식 출시 일정과 범위는 아직 미정이야.</p></article><article><small>04 · 그 이후</small><h3>함께 정할 다음 경기</h3><p>후속 업데이트는 실제 플레이 의견을 모아 결정할게.</p></article></div><p class="creator-note">유승목의 개인 개발 프로젝트 · 동물들의 개성으로 승부가 뒤집히는 축구 게임을 만들고 있어요.</p></section>
+<section class="section faq" id="faq"><div class="kicker">BEFORE THE KICKOFF</div><h2>경기 전에, 궁금한 것들.</h2><details><summary>어떤 게임이야?</summary><p>동물마다 다른 스킬을 활용해 공을 다루고 골을 넣는 멀티플레이 축구 게임이야. 자동 매칭은 2대2 또는 4인 배틀로얄, 친구와는 1대1 친선전도 즐길 수 있어.</p></details><details><summary>한 판은 얼마나 걸려?</summary><p>기본 경기 타이머는 2분이야. 매칭 대기와 로딩, 경기 중 연출에 따라 실제 소요 시간은 달라질 수 있어.</p></details><details><summary>휴대폰으로도 할 수 있어?</summary><p>PC와 모바일 브라우저에서 플레이하도록 만들었어. 모바일은 가로 화면을 권장해. 기기와 브라우저에 따라 실행 성능은 달라질 수 있어.</p></details><details><summary>언제부터 플레이할 수 있어?</summary><p>지금 바로 플레이 버튼으로 접속할 수 있어. 정식 출시 일정은 아직 정해지지 않았어.</p></details><details><summary>결제해야 해?</summary><p>현재 실제 유료 결제나 외부 광고는 없어. 게임 안의 광고·결제 항목은 과제용 모의 체험이야.</p></details></section>
+'''
+if 'id="try-match"' not in s:
+ s=s.replace('<section class="final-call">',html+'<section class="final-call">')
+ s=s.replace('</head>','<link rel="stylesheet" href="try-match.css">\n</head>')
+ s=s.replace('</body>','<script src="try-match.js" defer></script>\n</body>')
+ s=s.replace('<a href="#maps">경기장</a>','<a href="#maps">경기장</a><a href="#try-match">한 골 체험</a>')
+ p.write_text(s,encoding='utf-8')

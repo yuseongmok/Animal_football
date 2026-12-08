@@ -17,8 +17,8 @@ namespace AnimalFootball
         {
             if(built)return;built=true;this.front=front;this.root=root;this.ball=ball;hero=front.hero.rectTransform;heroAt=hero.anchoredPosition;ballAt=ball.anchoredPosition;
             var sky=new GameObject("Living stadium",typeof(RectTransform),typeof(Canvas));var layer=(RectTransform)sky.transform;layer.SetParent(root,false);FlowUI.Stretch(layer,0);layer.SetSiblingIndex(1);
-            for(int i=0;i<3;i++){var g=Graphic(layer,"Drifting cloud "+i,new Vector2(-450+i*420,235+i%2*35),new Vector2(180+i*30,65));g.cloud=true;g.color=new Color(1,.98f,.9f,.8f);clouds.Add(g.rectTransform);}
-            for(int i=0;i<2;i++){var g=Graphic(layer,"Waving stadium flag "+i,new Vector2(i==0?-635:635,85),new Vector2(72,100));g.color=i==0?new Color(.18f,.67f,.45f):new Color(1,.66f,.1f);flags.Add(g);}
+            // The painted sky stays behind the controls; no procedural cloud overlays.
+            // Illustrated match pennant supplies the motion; no standalone flag overlays.
             foreach(RectTransform child in root){if(child==layer||child.name=="Stadium background")continue;var fade=child.gameObject.AddComponent<CanvasGroup>();float delay=child==hero?.12f:child.anchoredPosition.y>250?.04f:child.anchoredPosition.y< -280?.36f:child.anchoredPosition.x>0?.26f:.18f;entries.Add(new Entry{rect=child,at=child.anchoredPosition,fade=fade,delay=delay});}
         }
         static LobbyWindGraphic Graphic(Transform parent,string name,Vector2 at,Vector2 size){var go=new GameObject(name,typeof(RectTransform),typeof(CanvasRenderer),typeof(LobbyWindGraphic));go.transform.SetParent(parent,false);FlowUI.Place((RectTransform)go.transform,at,size);var g=go.GetComponent<LobbyWindGraphic>();g.raycastTarget=false;return g;}
